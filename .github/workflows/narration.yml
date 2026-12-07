@@ -27,6 +27,7 @@ jobs:
           SPEC="${{ github.event.inputs.spec }}"
           if [ -z "$SPEC" ]; then SPEC=$(cat narration/ACTIVE 2>/dev/null || echo audition.json); fi
           python narration/generate.py "narration/$SPEC" 2>&1 | tee narration/last-run.txt
+          if [ "$SPEC" = "snippets.json" ]; then python narration/fx.py 2>&1 | tee -a narration/last-run.txt; fi
       - name: Commit audio
         if: always()
         run: |

@@ -44,7 +44,7 @@ if "voices" in spec and "tracks" in spec:
         v = spec["voices"][vid]
         for tid, tr in spec["tracks"].items():
             spec["jobs"].append({"id": f"{vid}/{tid}", "lang": v["lang"], "voice": v["voice"], "speed": v.get("speed", 1.0),
-                                 "lead": tr.get("lead", 0.3), "segments": tr["segments"]})
+                                 "lead": tr.get("lead", 0.3), "segments": tr["segments"], "breath": spec.get("breath")})
         os.makedirs(f"{OUT}/{vid}", exist_ok=True)
 
 log = []
@@ -59,8 +59,16 @@ for job in spec["jobs"]:
         t = lead
         cues = []
         for seg in job["segments"]:
-            parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(seg["say"], voice=voice, speed=speed) if a is not None]
-            a = trim(np.concatenate(parts)) if parts else np.zeros(1, dtype=np.float32)
+            # Optional "breath": render each sentence alone and join with a short pause (Hindi needs it; Kokoro runs sentences together).
+            breath = job.get("breath")
+            sents = [x for x in re.split(r"(?<=[.!?।])\s+", seg["say"].strip()) if x] if breath else [seg["say"]]
+            pieces = []
+            for sent in sents:
+                parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(sent, voice=voice, speed=speed) if a is not None]
+                if not parts: continue
+                if pieces: pieces.append(np.zeros(int(SR * breath), dtype=np.float32))
+                pieces.append(trim(np.concatenate(parts)))
+            a = np.concatenate(pieces) if pieces else np.zeros(1, dtype=np.float32)
             start = t
             audio.append(a); t += len(a) / SR
             cues.append({"id": seg.get("id"), "text": seg.get("caption", seg["say"]), "start": round(start, 3), "end": round(t, 3)})

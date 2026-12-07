@@ -1,0 +1,15 @@
+{
+ "id": "v1/margin-2",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 3.262,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Tap Buy, then buy what you can afford.",
+   "start": 0.3,
+   "end": 2.962
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "v1/rising-fast-0",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 7.4,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Which option is moving, right now?",
+   "start": 0.3,
+   "end": 2.204
+  },
+  {
+   "id": "f",
+   "text": "Scanning the chain strike by strike is too slow. The move is gone by then.",
+   "start": 2.704,
+   "end": 7.0
+  }
+ ]
+}

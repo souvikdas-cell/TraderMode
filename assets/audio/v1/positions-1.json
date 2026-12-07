@@ -1,0 +1,33 @@
+{
+ "id": "v1/positions-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 11.472,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Every position, with live P&L.",
+   "start": 0.3,
+   "end": 2.514
+  },
+  {
+   "id": "s2",
+   "text": "Orders shows every order, by status.",
+   "start": 3.014,
+   "end": 5.331
+  },
+  {
+   "id": "s3",
+   "text": "Exit one position, or exit them all.",
+   "start": 5.831,
+   "end": 8.285
+  },
+  {
+   "id": "s4",
+   "text": "Closed. And your chart is still right here.",
+   "start": 8.785,
+   "end": 11.072
+  }
+ ]
+}

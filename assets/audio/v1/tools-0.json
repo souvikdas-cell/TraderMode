@@ -1,0 +1,21 @@
+{
+ "id": "v1/tools-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 7.74,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Sometimes you need the chart, the chain and a strategy, all at once.",
+   "start": 0.3,
+   "end": 4.116
+  },
+  {
+   "id": "f",
+   "text": "Usually, each tool means leaving the last one.",
+   "start": 4.616,
+   "end": 7.34
+  }
+ ]
+}

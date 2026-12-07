@@ -1,0 +1,21 @@
+{
+ "id": "v1/builder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 6.701,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Same view on Nifty, but with the worst case capped.",
+   "start": 0.3,
+   "end": 3.083
+  },
+  {
+   "id": "f",
+   "text": "Working out the maximum loss by hand is slow.",
+   "start": 3.583,
+   "end": 6.301
+  }
+ ]
+}

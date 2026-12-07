@@ -1,0 +1,15 @@
+{
+ "id": "v1/tools-2",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 3.79,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Open Strategy finder from the plus button.",
+   "start": 0.3,
+   "end": 3.49
+  }
+ ]
+}

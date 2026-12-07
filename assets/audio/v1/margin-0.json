@@ -1,0 +1,21 @@
+{
+ "id": "v1/margin-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 5.541,
+ "cues": [
+  {
+   "id": "m",
+   "text": "The order is bigger than the funds.",
+   "start": 0.3,
+   "end": 2.35
+  },
+  {
+   "id": "f",
+   "text": "A rejected order loses the moment.",
+   "start": 2.85,
+   "end": 5.141
+  }
+ ]
+}

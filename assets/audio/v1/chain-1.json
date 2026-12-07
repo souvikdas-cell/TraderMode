@@ -1,0 +1,33 @@
+{
+ "id": "v1/chain-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 10.728,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "With Strategy on, tap a price to add a leg.",
+   "start": 0.3,
+   "end": 2.925
+  },
+  {
+   "id": "s2",
+   "text": "Choose Buy, or Sell.",
+   "start": 3.425,
+   "end": 4.7
+  },
+  {
+   "id": "s3",
+   "text": "Your legs are marked right on the chain.",
+   "start": 5.2,
+   "end": 7.313
+  },
+  {
+   "id": "s4",
+   "text": "Open Basket, and the legs move across.",
+   "start": 7.813,
+   "end": 10.328
+  }
+ ]
+}

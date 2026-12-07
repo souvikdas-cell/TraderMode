@@ -1,0 +1,51 @@
+{
+ "id": "v1/builder-1",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 20.168,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Pick your view of the market.",
+   "start": 0.3,
+   "end": 1.995
+  },
+  {
+   "id": "s2",
+   "text": "Tap a ready made strategy. The legs fill in.",
+   "start": 2.495,
+   "end": 5.229
+  },
+  {
+   "id": "s3",
+   "text": "Here is the best case, and the worst case.",
+   "start": 5.729,
+   "end": 8.105
+  },
+  {
+   "id": "s4",
+   "text": "Then the breakeven, and the funds you need.",
+   "start": 8.605,
+   "end": 11.003
+  },
+  {
+   "id": "s5",
+   "text": "Payoff shows profit and loss at every Nifty level.",
+   "start": 11.503,
+   "end": 14.353
+  },
+  {
+   "id": "s6",
+   "text": "Move Nifty. The P&L follows.",
+   "start": 14.853,
+   "end": 17.019
+  },
+  {
+   "id": "s7",
+   "text": "Proceed takes you straight to the basket.",
+   "start": 17.519,
+   "end": 19.768
+  }
+ ]
+}

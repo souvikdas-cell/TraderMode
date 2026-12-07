@@ -1,0 +1,15 @@
+{
+ "id": "v1/order-2",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 3.179,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Switch to limit, and raise the price.",
+   "start": 0.3,
+   "end": 2.879
+  }
+ ]
+}

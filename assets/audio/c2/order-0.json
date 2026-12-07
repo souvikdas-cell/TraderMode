@@ -1,0 +1,21 @@
+{
+ "id": "v1/order-0",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 6.64,
+ "cues": [
+  {
+   "id": "m",
+   "text": "How much, at what price, and for how long?",
+   "start": 0.3,
+   "end": 2.522
+  },
+  {
+   "id": "f",
+   "text": "A blind price, or the wrong product, means the wrong order.",
+   "start": 3.022,
+   "end": 6.24
+  }
+ ]
+}

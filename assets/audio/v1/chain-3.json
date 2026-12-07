@@ -1,0 +1,15 @@
+{
+ "id": "v1/chain-3",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 4.284,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Add a Buy leg and a Sell leg, then open the basket.",
+   "start": 0.3,
+   "end": 3.984
+  }
+ ]
+}

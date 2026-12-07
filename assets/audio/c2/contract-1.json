@@ -1,0 +1,39 @@
+{
+ "id": "v1/contract-1",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 15.272,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "The Buy button shows what one lot costs.",
+   "start": 0.3,
+   "end": 2.698
+  },
+  {
+   "id": "s2",
+   "text": "One strike higher. The cost changes before you commit.",
+   "start": 3.198,
+   "end": 6.502
+  },
+  {
+   "id": "s3",
+   "text": "The chart and the tab follow the new strike.",
+   "start": 7.002,
+   "end": 9.37
+  },
+  {
+   "id": "s4",
+   "text": "Tap the expiry for weekly and monthly options.",
+   "start": 9.87,
+   "end": 12.598
+  },
+  {
+   "id": "s5",
+   "text": "Pick one. Everything updates.",
+   "start": 13.098,
+   "end": 14.872
+  }
+ ]
+}

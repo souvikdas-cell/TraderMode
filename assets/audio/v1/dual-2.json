@@ -1,0 +1,15 @@
+{
+ "id": "v1/dual-2",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 3.46,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Turn the second chart off, then on again.",
+   "start": 0.3,
+   "end": 3.16
+  }
+ ]
+}

@@ -32,7 +32,8 @@
 
     "enter-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "You're on the F n O tab, ready to trade.", "caption": "You're on the F&O tab, ready to trade.", "pause": 0.5 },
-      { "id": "f", "say": "But the chart, the order and your positions sit on separate screens.", "pause": 0.4 } ] },
+      { "id": "f", "say": "But the chart, the order and your positions sit on separate screens.", "pause": 0.6 },
+      { "id": "h", "say": "That is why Trader Mode is your all in one trading hub. A command centre, with chart, order and positions on one screen.", "caption": "That is why Trader Mode is your all-in-one trading hub. A command centre: chart, order and positions on one screen.", "pause": 0.4 } ] },
     "enter-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Open the F n O tab.", "caption": "Open the F&O tab.", "pause": 0.5 },
       { "id": "s2", "say": "Find Trade from the Chart, just under Funds.", "pause": 0.5 },
@@ -185,7 +186,7 @@
       { "id": "s3", "say": "Grot P and L counts this session only.", "caption": "Grot P&L counts this session only.", "pause": 0.4 } ] },
 
     "end": { "lead": 0.4, "segments": [
-      { "id": "e1", "say": "That's Trader Mode. Chart, order and exits, on one screen.", "pause": 0.6 },
+      { "id": "e1", "say": "That's Trader Mode. Your all in one trading command centre. Chart, order and positions, on one screen.", "caption": "That's Trader Mode. Your all-in-one trading command centre. Chart, order and positions, on one screen.", "pause": 0.6 },
       { "id": "e2", "say": "Show it to your next customer.", "pause": 0.4 } ] }
   }
 }

@@ -40,13 +40,28 @@
     <button class="h-cta btn pri">Start the guide</button>
     <button class="h-skip btn ghost" id="hero-skip">Skip intro</button>
     <div class="h-gate" hidden>
-      <div class="h-lang" role="radiogroup" aria-label="Narration language">
-        <button role="radio" data-lang="en" aria-checked="true">English</button>
-        <button role="radio" data-lang="hi" aria-checked="false" lang="hi">हिंदी</button>
+      <div class="g-card" role="group" aria-label="Set up the guide">
+        <div class="g-kick">Set up your guide</div>
+        <div class="g-row">
+          <div class="g-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Language</span></div>
+          <div class="g-seg h-lang" role="radiogroup" aria-label="Narration language" data-pick="0">
+            <button role="radio" data-lang="en" aria-checked="true"><b>English</b><small>EN</small></button>
+            <button role="radio" data-lang="hi" aria-checked="false" lang="hi"><b>हिंदी</b><small>Hindi</small></button>
+          </div>
+        </div>
+        <div class="g-row">
+          <div class="g-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M21 12h0"/></svg><span>Voice</span></div>
+          <div class="g-seg h-voice" role="radiogroup" aria-label="Narration voice" data-pick="0">
+            <button role="radio" data-voice="natural" aria-checked="true"><b>Natural</b><small>Clear, human</small></button>
+            <button role="radio" data-voice="cyborg" aria-checked="false"><b>Cyborg</b><small>Synthetic edge</small></button>
+          </div>
+        </div>
+        <div class="g-actions">
+          <button class="g-go" data-sound="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5c1.9 1.9 1.9 5.1 0 7M19 6c3.2 3.3 3.2 8.7 0 12"/></svg>Start with sound</button>
+          <button class="g-quiet" data-sound="off">Watch without sound</button>
+        </div>
+        <p class="g-note">Captions show either way. Change language or voice anytime from the bar below.</p>
       </div>
-      <button class="btn pri" data-sound="on">Start with sound</button>
-      <button class="btn" data-sound="off">Watch without sound</button>
-      <p>Captions show either way.</p>
     </div>
     <div class="xstage" aria-hidden="true"></div>
   </section>
@@ -94,6 +109,7 @@
     <div class="grp">
       <button id="btn-voice" class="txt" aria-pressed="false" title="Narration voice">Voice off</button>
       <button id="btn-lang" class="txt" title="Narration language: English or Hindi" aria-label="Narration language">EN</button>
+      <button id="btn-style" class="txt" title="Narration voice: Natural or Cyborg" aria-label="Narration voice">Natural</button>
       <button id="btn-cc" class="ic" aria-pressed="true" aria-label="Captions" title="Captions"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 11a2 2 0 100 2M16 11a2 2 0 100 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       <button id="btn-sfx" class="ic" aria-pressed="true" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <button id="btn-menu" class="txt" aria-expanded="false">Chapters</button>

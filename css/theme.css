@@ -134,15 +134,6 @@ body[data-kind="end"] .caption { display: none; }
 /* Sound choice: centred on the empty start screen. The full-stage box passes clicks through to Skip intro. */
 .h-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; z-index: 3; pointer-events: none; }
 .h-gate[hidden] { display: none; }
-.h-gate .btn { height: 56px; font-size: 18px; padding: 0 26px; pointer-events: auto; }
-.h-gate p { width: 100%; margin: 6px 0 0; font-size: 15px; color: var(--sub); text-align: center; }
-/* Language choice: a two-way switch above the sound buttons. */
-.h-lang { width: 100%; display: flex; justify-content: center; margin-bottom: 14px; pointer-events: none; }
-.h-lang button { pointer-events: auto; height: 40px; min-width: 112px; padding: 0 18px; border: 1px solid var(--line, #d9d9e3); background: #fff; color: var(--sub);
-  font: 600 15px/1 Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: .02em; cursor: pointer; }
-.h-lang button:first-child { border-radius: 2px 0 0 2px; } .h-lang button:last-child { border-radius: 0 2px 2px 0; margin-left: -1px; }
-.h-lang button[aria-checked="true"] { background: #0F0E16; border-color: #0F0E16; color: #fff; }
-.h-lang button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* Hindi captions: Onest has no Devanagari, so fall back to a system Devanagari face. */
 .caption, [lang="hi"] { font-family: Onest, "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; }
 body[data-lang="hi"] .caption { line-height: 1.55; }
@@ -174,3 +165,56 @@ body[data-lang="hi"] .caption { line-height: 1.55; }
 .story-in .where { margin-top: 26px; }
 /* The core motive line in chapter 1: stands apart from the problem line without a new colour. */
 .beat.intro .big.hub { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink, #0F0E16); font-weight: 800; color: var(--ink, #0F0E16); }
+
+/* ---------- start screen: one setup card ---------- */
+.g-card { pointer-events: auto; position: relative; width: 600px; padding: 30px 32px 24px; background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(15, 14, 22, .12); border-radius: 4px;
+  box-shadow: -28px 40px 80px -46px rgba(27, 20, 100, .45), 0 1px 0 #fff inset; }
+/* chamfered corner brackets, as on the phone frame */
+.g-card::before, .g-card::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid #0F0E16; pointer-events: none; }
+.g-card::before { left: -1px; top: -1px; border-right: 0; border-bottom: 0; }
+.g-card::after { right: -1px; bottom: -1px; border-left: 0; border-top: 0; }
+.g-kick { font-size: 12px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--blue); margin-bottom: 18px; }
+.g-row { display: grid; grid-template-columns: 132px 1fr; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(15, 14, 22, .07); }
+.g-lab { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #6F6E73; }
+.g-lab svg { width: 20px; height: 20px; fill: none; stroke: #0F0E16; stroke-width: 1.6; stroke-linecap: round; flex: none; }
+
+/* two-way switch with a sliding marker */
+.g-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; background: #F2F2F6; border: 1px solid rgba(15, 14, 22, .08); border-radius: 4px; }
+.g-seg::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); background: #0F0E16; border-radius: 3px;
+  box-shadow: 0 6px 16px -8px rgba(15, 14, 22, .6); transition: transform .38s cubic-bezier(.2, .9, .2, 1); }
+.g-seg[data-pick="1"]::before { transform: translateX(100%); }
+.g-seg button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 54px; padding: 0 10px;
+  border: 0; background: none; cursor: pointer; color: #0F0E16; font-family: Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; transition: color .25s; }
+.g-seg button b { font-size: 16px; font-weight: 700; line-height: 1.1; }
+.g-seg button small { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #6F6E73; transition: color .25s; }
+.g-seg button[aria-checked="true"] { color: #fff; }
+.g-seg button[aria-checked="true"] small { color: rgba(255, 255, 255, .7); }
+.g-seg button:hover:not([aria-checked="true"]) b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.g-seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+
+.g-actions { display: flex; gap: 12px; margin-top: 18px; }
+.g-go { flex: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--blue, #2777F3); color: #fff; font: 700 17px Onest, sans-serif; letter-spacing: .01em;
+  box-shadow: 0 14px 30px -14px rgba(39, 119, 243, .8); transition: transform .15s, box-shadow .2s; }
+.g-go svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.g-go:hover { transform: translateY(-1px); box-shadow: 0 18px 34px -14px rgba(39, 119, 243, .9); }
+.g-go:active { transform: translateY(1px); }
+.g-quiet { flex: 1; height: 58px; border: 1px solid rgba(15, 14, 22, .16); border-radius: 4px; background: #fff; cursor: pointer; color: #0F0E16; font: 600 15px Onest, sans-serif; transition: border-color .2s; }
+.g-quiet:hover { border-color: #0F0E16; }
+.g-go:focus-visible, .g-quiet:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.g-note { margin: 14px 0 0; font-size: 13px; color: #6F6E73; text-align: center; }
+
+.stage.narrow .g-card { width: min(560px, 92vw); padding: 22px 18px 18px; }
+.stage.narrow .g-row { grid-template-columns: 1fr; gap: 8px; }
+.stage.narrow .g-actions { flex-direction: column; }
+.stage.narrow .g-go, .stage.narrow .g-quiet { flex: none; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .g-seg::before { transition: none; } }
+.reduced .g-seg::before { transition: none; }
+
+/* control bar: language and voice as compact chips with a caption */
+.controls #btn-lang, .controls #btn-style { position: relative; min-width: 84px; padding: 14px 12px 0; flex-direction: column; gap: 0; font: 700 12px/1 Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: .08em; }
+.controls #btn-lang::before, .controls #btn-style::before { position: absolute; top: 7px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .2em; color: #6F6E73; }
+.controls #btn-lang::before { content: "LANGUAGE"; }
+.controls #btn-style::before { content: "VOICE"; }

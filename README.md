@@ -40,7 +40,7 @@ Static site. On Vercel: framework preset Other, root `./`, no build command, no 
 
 ## Narration
 
-English and Hindi, one voice: Kokoro-82M `hf_beta` (Apache 2.0) with a semi-robotic "C2" treatment baked in by ffmpeg. The viewer picks the language on the start screen; the EN / हिंदी button in the control bar switches mid-guide.
+English and Hindi, one speaker in two voices: Kokoro-82M `hf_beta` (Apache 2.0). **Natural** (default) is the clean take (`assets/audio/v1`, `v1hi`); **Cyborg** adds the semi-robotic "C2" treatment baked in by ffmpeg (`c2`, `c2-hi`). Same script, pronunciation and timing in both. The start screen sets language and voice; the bar below switches either mid-guide. The viewer picks the language on the start screen; the EN / हिंदी button in the control bar switches mid-guide.
 
 - Scripts: `narration/chapters.json` (English) and `narration/hi.json` (Hindi). Track key = `<chapter id>-<scene index>`. Demo lines are `s1..sN`, one per on-screen callout, in order: a callout appears as its line starts and the voice waits for the scene (it never runs ahead).
 - Delivery: a breath between sentences, extra room between lines, speed 0.88. English T and D are said the Indian way (hard ट and ड, `hard_td: r1`); Hindi words keep their own sounds. Hindi is everyday Hinglish: product and trading terms in Latin, numbers as Hindi words.

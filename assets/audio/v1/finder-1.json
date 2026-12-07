@@ -1,0 +1,39 @@
+{
+ "id": "v1/finder-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 18.931,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Tell Finder your view of Nifty.",
+   "start": 0.3,
+   "end": 2.191
+  },
+  {
+   "id": "s2",
+   "text": "Each card says when to choose it, and what you can make or lose.",
+   "start": 2.941,
+   "end": 6.632
+  },
+  {
+   "id": "s3",
+   "text": "Sort them by what matters to you.",
+   "start": 7.382,
+   "end": 9.346
+  },
+  {
+   "id": "s4",
+   "text": "Switch to a neutral view. The list changes.",
+   "start": 10.096,
+   "end": 13.591
+  },
+  {
+   "id": "s5",
+   "text": "Open any card. It arrives priced, in the builder.",
+   "start": 14.341,
+   "end": 18.281
+  }
+ ]
+}

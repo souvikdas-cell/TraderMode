@@ -1,0 +1,21 @@
+{
+ "id": "v1/positions-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 6.66,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Time to check everything, and get out.",
+   "start": 0.3,
+   "end": 2.487
+  },
+  {
+   "id": "f",
+   "text": "Leaving for Portfolio means losing the chart.",
+   "start": 3.237,
+   "end": 6.01
+  }
+ ]
+}

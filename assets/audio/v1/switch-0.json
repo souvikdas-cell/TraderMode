@@ -1,0 +1,21 @@
+{
+ "id": "v1/switch-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 7.702,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Your view flips. Now you want the put.",
+   "start": 0.3,
+   "end": 3.294
+  },
+  {
+   "id": "f",
+   "text": "Searching for the contract again loses the moment.",
+   "start": 4.044,
+   "end": 7.052
+  }
+ ]
+}

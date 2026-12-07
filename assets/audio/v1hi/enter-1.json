@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/enter-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 11.625,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "F&O tab \u0916\u094b\u0932\u093f\u090f\u0964",
+   "start": 0.3,
+   "end": 1.902
+  },
+  {
+   "id": "s2",
+   "text": "Funds \u0915\u0947 \u0920\u0940\u0915 \u0928\u0940\u091a\u0947, Trade from the Chart \u0922\u0942\u0901\u0922\u093f\u090f\u0964",
+   "start": 2.652,
+   "end": 5.902
+  },
+  {
+   "id": "s3",
+   "text": "\u090f\u0915 tap, \u0914\u0930 \u0906\u092a \u0905\u0902\u0926\u0930\u0964 \u090a\u092a\u0930 chart, \u0928\u0940\u091a\u0947 trade panel\u0964",
+   "start": 6.652,
+   "end": 10.975
+  }
+ ]
+}

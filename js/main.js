@@ -16,16 +16,19 @@ const director = new Director({ stage, fx, phoneVP: $("#vp"), phoneZoom: $("#zoo
 /* ---------- narration ---------- */
 const narrator = new Narrator();
 director.narrator = narrator; director.sfx = SFX;
-const VOICE = new URLSearchParams(location.search).get("voice") || localStorage.getItem("tmg-voice") || "c2"; // c2: the chosen cyborg voice, effect baked into the files
+// Two voices, same speaker and pronunciation. Natural is the clean take (default); Cyborg adds the baked C2 effect.
+const VOICES = { natural: { name: "Natural", en: "v1", hi: "v1hi" }, cyborg: { name: "Cyborg", en: "c2", hi: "c2-hi" } };
+const pickVoice = (v) => (VOICES[v] ? v : "natural");
+let VOICE = pickVoice(new URLSearchParams(location.search).get("voice") || localStorage.getItem("tmg-voice-style"));
 // Intro bed "Neural link" (picked 7 Dec). Built so its last note lands 1.8 s in, where the first word starts in the source mix.
 const introBed = Object.assign(new Audio("assets/audio/sfx/intro-c.mp3"), { preload: "auto", volume: 0.9 });
 const BED_FIRST_WORD = 1.8;
 const bedStop = () => { try { introBed.pause(); } catch (_) {} };
 // Narration language: English or Hindi, same C2 voice. Hindi audio lives in <voice>-hi, its script in narration/hi.json.
 let LANG = new URLSearchParams(location.search).get("lang") || localStorage.getItem("tmg-lang") || "en";
-const audioDir = () => (LANG === "hi" ? `${VOICE}-hi` : VOICE);
+const audioDir = () => VOICES[VOICE][LANG === "hi" ? "hi" : "en"];
 // Bump whenever narration audio is regenerated: audio and its timing file must always come from the same build.
-const AUDIO_V = "2026-12-07d";
+const AUDIO_V = "2026-12-07e";
 const SCRIPTS = {};
 let gestured = false;
 async function loadScript() {
@@ -495,7 +498,7 @@ async function runBoot(dead) {
   const hi = LANG === "hi";
   const steps = [
     { l: "Interface", run: () => document.fonts.ready.then(() => "ok") },
-    { l: hi ? "आवाज़ / हिंदी" : "Voice / English", lang: hi ? "hi" : "en",
+    { l: `${VOICES[VOICE].name} voice / ${hi ? "हिंदी" : "English"}`, lang: hi ? "hi" : "en",
       run: async () => { const t = await trackFor("opening"); if (!t || !t.src) return "captions"; return mediaReady(t.src); } },
     { l: "Intro sound", run: () => mediaReady(introBed) },
     { l: "Chapter 01", run: () => trackFor("enter-0").then((t) => (t ? "ok" : "captions")) },
@@ -575,7 +578,7 @@ async function runHero(runId) {
     }
     const tr = await (trP || trackFor("opening"));
     if (dead()) throw CANCEL;
-    narrator.load(tr); narrator.setCinematic(VOICE !== "c2"); // c2 already carries its treatment
+    narrator.load(tr); narrator.setCinematic(false); // both voices carry their own treatment in the files; no live effect
     if (narrator.sound && SFX.on) {
       const l1 = narrator.cueById("l1");
       introBed.currentTime = Math.max(0, BED_FIRST_WORD - (l1 ? l1.start : BED_FIRST_WORD));
@@ -663,7 +666,7 @@ const unlockVoice = () => {
 };
 window.addEventListener("pointerdown", unlockVoice, true);
 window.addEventListener("keydown", unlockVoice, true);
-window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG };
+window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG, setVoice, getVoice: () => VOICE, VOICES };
 if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => (new URLSearchParams(location.search).get("evals") === "flow" ? m.flow : m.run)(window.__guide));
 
 /* Region marker: names the product area in view, so the HUD label always means something. */
@@ -692,7 +695,22 @@ function syncSoundChrome() {
   if (lb) { lb.textContent = LANG === "hi" ? "हिंदी" : "EN"; lb.setAttribute("lang", LANG === "hi" ? "hi" : "en"); }
   document.querySelectorAll(".h-lang [data-lang]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === LANG)));
   document.body.dataset.lang = LANG;
+  const sb = $("#btn-style");
+  if (sb) sb.textContent = VOICES[VOICE].name;
+  document.querySelectorAll(".h-voice [data-voice]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.voice === VOICE)));
+  document.querySelectorAll(".g-seg.h-lang").forEach((s) => (s.dataset.pick = LANG === "hi" ? "1" : "0"));
+  document.querySelectorAll(".g-seg.h-voice").forEach((s) => (s.dataset.pick = VOICE === "cyborg" ? "1" : "0"));
 }
+/* Switching voice works like switching language: the current scene restarts in the new voice. */
+function setVoice(v, restart = true) {
+  v = pickVoice(v);
+  if (v === VOICE) return;
+  VOICE = v; localStorage.setItem("tmg-voice-style", v);
+  syncSoundChrome();
+  if (restart && BEATS[P.i].kind !== "hero") go(P.i);
+}
+document.querySelectorAll(".h-voice [data-voice]").forEach((b) => (b.onclick = () => setVoice(b.dataset.voice, false)));
+$("#btn-style").onclick = () => { setVoice(VOICE === "natural" ? "cyborg" : "natural"); toast(`${VOICES[VOICE].name} voice.`); };
 /* Switching language restarts the current scene so voice, captions and demo stay in step. */
 function setLang(l, restart = true) {
   if (l === LANG) return;

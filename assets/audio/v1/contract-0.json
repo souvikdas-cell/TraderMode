@@ -1,0 +1,21 @@
+{
+ "id": "v1/contract-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 7.552,
+ "cues": [
+  {
+   "id": "m",
+   "text": "One strike higher would fit the budget better.",
+   "start": 0.3,
+   "end": 2.862
+  },
+  {
+   "id": "f",
+   "text": "Typing strikes and picking expiries slows the decision.",
+   "start": 3.612,
+   "end": 6.902
+  }
+ ]
+}

@@ -2,9 +2,7 @@
 Thumbs.db
 *.log
 
-# Voice drafts and auditions live on the narration branch; the guide ships only c2, c2-hi and sfx.
-assets/audio/v1/
-assets/audio/v1hi/
+# Voice drafts and auditions live on the narration branch; the guide ships v1, v1hi (Natural), c2, c2-hi (Cyborg) and sfx.
 assets/audio/v2/
 assets/audio/v3/
 assets/audio/v4/

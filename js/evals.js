@@ -217,7 +217,7 @@ export async function run(G) {
    sped up, through every scene in English and Hindi with Play on. Real files expose what a simulated clock hides:
    end-of-file timing, decoding, gating. Flags any scene that stops moving and says why. */
 export async function flow(G) {
-  const { go, BEATS, director, P, narrator, setLang } = G;
+  const { go, BEATS, director, P, narrator, setLang, setVoice } = G;
   const RATE = 3;
   const results = [];
   const pass = (scene, check) => results.push({ scene, check, ok: true });
@@ -233,7 +233,7 @@ export async function flow(G) {
       `${n.gate != null ? ` at ${n.gate.toFixed(2)}` : ""}, file ended ${n.el.ended}, demo running ${!!P.directorActive}, demo done ${!!P.demoDone}`;
   };
   /* Every narration file must match its timing file: a stale or mismatched pair stalls or drifts. */
-  for (const dir of ["c2", "c2-hi"]) {
+  for (const dir of ["v1", "v1hi", "c2", "c2-hi"]) {
     const keys = [...new Set(BEATS.map((b) => b.audio).filter(Boolean)), "opening"];
     const bad = [];
     for (const key of keys) {
@@ -250,8 +250,8 @@ export async function flow(G) {
     bad.length ? fail(`Audio files ${dir}`, "every file matches its timing file", bad.join("; ")) : pass(`Audio files ${dir}`, "every file matches its timing file");
   }
 
-  for (const lang of ["en", "hi"]) {
-    setLang(lang, false);
+  for (const [voice, lang] of [["natural", "en"], ["natural", "hi"], ["cyborg", "en"], ["cyborg", "hi"]]) {
+    setVoice(voice, false); setLang(lang, false);
     Object.assign(narrator, { sound: true, forceMute: true, failed: false, rate: RATE });
     director.speed = 1.35 * RATE;
     P.playing = true;
@@ -261,7 +261,7 @@ export async function flow(G) {
     const t0 = performance.now();
     while (P.i < BEATS.length - 1) {
       await sleep(200);
-      panel.textContent = `Real-audio flow (${lang}): ${name(BEATS[P.i])} (${P.i}/${BEATS.length - 1})`;
+      panel.textContent = `Real-audio flow (${voice}, ${lang}): ${name(BEATS[P.i])} (${P.i}/${BEATS.length - 1})`;
       if (P.i !== last) { last = P.i; since = performance.now(); continue; }
       const b = BEATS[P.i];
       if (b.audio && narrator.track && narrator.track.key === b.audio && (narrator.failed || !narrator.track.src)) silent.add(name(b));
@@ -271,8 +271,8 @@ export async function flow(G) {
       if (!P.playing) { stuck = `Play turned off at ${name(b)}`; break; }
       if (performance.now() - t0 > 12 * 60 * 1000) { stuck = "took over 12 minutes"; break; }
     }
-    stuck ? fail(`Flow ${lang}`, "plays from chapter 1 to the wrap-up without a tap", stuck) : pass(`Flow ${lang}`, "plays from chapter 1 to the wrap-up without a tap");
-    silent.size ? fail(`Flow ${lang}`, "every scene plays its real audio file", [...silent].join(", ")) : pass(`Flow ${lang}`, "every scene plays its real audio file");
+    stuck ? fail(`Flow ${voice} ${lang}`, "plays from chapter 1 to the wrap-up without a tap", stuck) : pass(`Flow ${voice} ${lang}`, "plays from chapter 1 to the wrap-up without a tap");
+    silent.size ? fail(`Flow ${voice} ${lang}`, "every scene plays its real audio file", [...silent].join(", ")) : pass(`Flow ${voice} ${lang}`, "every scene plays its real audio file");
     P.playing = false; director.cancel(); narrator.stop();
   }
   Object.assign(narrator, { forceMute: false, rate: 1 });

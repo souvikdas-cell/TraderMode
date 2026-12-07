@@ -1,0 +1,27 @@
+{
+ "id": "v1/margin-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 13.737,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "This order needs more than the funds available.",
+   "start": 0.3,
+   "end": 2.895
+  },
+  {
+   "id": "s2",
+   "text": "Trader Mode stops it, and offers the quantity you can afford.",
+   "start": 3.645,
+   "end": 7.406
+  },
+  {
+   "id": "s3",
+   "text": "Or add funds. The deposit opens with the exact gap filled in.",
+   "start": 8.156,
+   "end": 13.087
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "v1/finder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 7.001,
+ "cues": [
+  {
+   "id": "m",
+   "text": "You have a view, but no strategy in mind.",
+   "start": 0.3,
+   "end": 2.582
+  },
+  {
+   "id": "f",
+   "text": "Comparing strategies one by one takes expertise.",
+   "start": 3.332,
+   "end": 6.351
+  }
+ ]
+}

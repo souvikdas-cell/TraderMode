@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/tools-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 9.215,
+ "cues": [
+  {
+   "id": "m",
+   "text": "\u0915\u092d\u0940 \u0915\u092d\u0940 chart, chain \u0914\u0930 strategy, \u0924\u0940\u0928\u094b\u0902 \u090f\u0915 \u0938\u093e\u0925 \u091a\u093e\u0939\u093f\u090f\u0964",
+   "start": 0.3,
+   "end": 4.3
+  },
+  {
+   "id": "f",
+   "text": "\u0906\u092e\u0924\u094c\u0930 \u092a\u0930, \u0939\u0930 tool \u0915\u0947 \u0932\u093f\u090f \u092a\u093f\u091b\u0932\u093e \u091b\u094b\u0921\u093c\u0928\u093e \u092a\u0921\u093c\u0924\u093e \u0939\u0948\u0964",
+   "start": 5.05,
+   "end": 8.565
+  }
+ ]
+}

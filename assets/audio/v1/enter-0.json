@@ -1,0 +1,27 @@
+{
+ "id": "v1/enter-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 16.774,
+ "cues": [
+  {
+   "id": "m",
+   "text": "You're on the F&O tab, ready to trade.",
+   "start": 0.3,
+   "end": 2.866
+  },
+  {
+   "id": "f",
+   "text": "But the chart, the order and your positions sit on separate screens.",
+   "start": 3.616,
+   "end": 7.51
+  },
+  {
+   "id": "h",
+   "text": "That is why Trader Mode is your all-in-one trading hub. A command centre: chart, order and positions on one screen.",
+   "start": 8.36,
+   "end": 16.124
+  }
+ ]
+}

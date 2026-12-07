@@ -2,50 +2,50 @@
  "id": "v1hi/builder-1",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 24.352,
+ "speed": 0.88,
+ "duration": 27.071,
  "cues": [
   {
    "id": "s1",
    "text": "Market \u092a\u0930 \u0905\u092a\u0928\u093e view \u091a\u0941\u0928\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 2.278
+   "end": 2.391
   },
   {
    "id": "s2",
    "text": "\u090f\u0915 \u0924\u0948\u092f\u093e\u0930 strategy \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964 Legs \u0905\u092a\u0928\u0947 \u0906\u092a \u092d\u0930 \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964",
-   "start": 2.778,
-   "end": 7.334
+   "start": 3.141,
+   "end": 8.006
   },
   {
    "id": "s3",
    "text": "\u092f\u0939 \u0939\u0948 best case, \u0914\u0930 worst case\u0964",
-   "start": 7.834,
-   "end": 9.872
+   "start": 8.756,
+   "end": 10.888
   },
   {
    "id": "s4",
    "text": "\u092b\u093f\u0930 breakeven, \u0914\u0930 \u091c\u093c\u0930\u0942\u0930\u0940 funds\u0964",
-   "start": 10.372,
-   "end": 12.589
+   "start": 11.638,
+   "end": 13.867
   },
   {
    "id": "s5",
    "text": "Payoff \u0939\u0930 NIFTY level \u092a\u0930 profit \u0914\u0930 loss \u0926\u093f\u0916\u093e\u0924\u093e \u0939\u0948\u0964",
-   "start": 13.089,
-   "end": 16.543
+   "start": 14.617,
+   "end": 18.168
   },
   {
    "id": "s6",
    "text": "NIFTY \u0939\u093f\u0932\u093e\u0907\u090f\u0964 P&L \u0938\u093e\u0925 \u091a\u0932\u0924\u093e \u0939\u0948\u0964",
-   "start": 17.043,
-   "end": 20.471
+   "start": 18.918,
+   "end": 22.651
   },
   {
    "id": "s7",
    "text": "Proceed \u0906\u092a\u0915\u094b \u0938\u0940\u0927\u0947 basket \u092a\u0930 \u0932\u0947 \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
-   "start": 20.971,
-   "end": 23.952
+   "start": 23.401,
+   "end": 26.421
   }
  ]
 }

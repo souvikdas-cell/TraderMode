@@ -2,20 +2,20 @@
  "id": "v1hi/order-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 7.575,
+ "speed": 0.88,
+ "duration": 8.31,
  "cues": [
   {
    "id": "m",
    "text": "कितना, किस कीमत पर, और कितने समय के लिए?",
    "start": 0.3,
-   "end": 3.141
+   "end": 3.277
   },
   {
    "id": "f",
    "text": "अंदाज़े की कीमत, या गलत product, यानी गलत order।",
-   "start": 3.641,
-   "end": 7.175
+   "start": 4.027,
+   "end": 7.66
   }
  ]
 }

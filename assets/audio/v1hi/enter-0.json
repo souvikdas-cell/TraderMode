@@ -2,20 +2,20 @@
  "id": "v1hi/enter-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.46,
+ "speed": 0.88,
+ "duration": 9.175,
  "cues": [
   {
    "id": "m",
    "text": "\u0906\u092a F&O tab \u092a\u0930 \u0939\u0948\u0902, trade \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930\u0964",
    "start": 0.3,
-   "end": 3.24
+   "end": 3.388
   },
   {
    "id": "f",
    "text": "\u0932\u0947\u0915\u093f\u0928 chart, order \u0914\u0930 positions, \u0905\u0932\u0917 \u0905\u0932\u0917 screens \u092a\u0930 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902\u0964",
-   "start": 3.74,
-   "end": 8.06
+   "start": 4.138,
+   "end": 8.525
   }
  ]
 }

@@ -2,20 +2,20 @@
  "id": "v1hi/switch-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.195,
+ "speed": 0.88,
+ "duration": 9.12,
  "cues": [
   {
    "id": "m",
    "text": "\u0906\u092a\u0915\u093e view \u092c\u0926\u0932 \u0917\u092f\u093e\u0964 \u0905\u092c \u0906\u092a\u0915\u094b put \u091a\u093e\u0939\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 3.933
+   "end": 4.181
   },
   {
    "id": "f",
    "text": "Contract \u0926\u094b\u092c\u093e\u0930\u093e \u0922\u0942\u0901\u0922\u0928\u0947 \u092e\u0947\u0902, \u092e\u094c\u0915\u093e \u0928\u093f\u0915\u0932 \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
-   "start": 4.433,
-   "end": 7.795
+   "start": 4.931,
+   "end": 8.47
   }
  ]
 }

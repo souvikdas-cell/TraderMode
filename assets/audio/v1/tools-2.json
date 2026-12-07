@@ -2,14 +2,14 @@
  "id": "v1/tools-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 3.79,
+ "speed": 0.88,
+ "duration": 5.068,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Open Strategy finder from the plus button.",
    "start": 0.3,
-   "end": 3.49
+   "end": 4.518
   }
  ]
 }

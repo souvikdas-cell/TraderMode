@@ -2,14 +2,14 @@
  "id": "v1/contract-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 2.538,
+ "speed": 0.88,
+ "duration": 3.823,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Step two strikes up.",
    "start": 0.3,
-   "end": 2.238
+   "end": 3.273
   }
  ]
 }

@@ -2,20 +2,20 @@
  "id": "v1hi/builder-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.08,
+ "speed": 0.88,
+ "duration": 8.892,
  "cues": [
   {
    "id": "m",
    "text": "NIFTY \u092a\u0930 \u0935\u0939\u0940 view, \u0932\u0947\u0915\u093f\u0928 \u0938\u092c\u0938\u0947 \u092c\u0921\u093c\u0947 \u0928\u0941\u0915\u0938\u093e\u0928 \u0915\u0940 \u0938\u0940\u092e\u093e \u0915\u0947 \u0938\u093e\u0925\u0964",
    "start": 0.3,
-   "end": 4.453
+   "end": 4.69
   },
   {
    "id": "f",
    "text": "Maximum loss \u0939\u093e\u0925 \u0938\u0947 \u0928\u093f\u0915\u093e\u0932\u0928\u093e \u0927\u0940\u092e\u093e \u0939\u0948\u0964",
-   "start": 4.953,
-   "end": 7.68
+   "start": 5.44,
+   "end": 8.242
   }
  ]
 }

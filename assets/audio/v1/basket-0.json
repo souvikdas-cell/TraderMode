@@ -2,20 +2,20 @@
  "id": "v1/basket-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 6.326,
+ "speed": 0.88,
+ "duration": 7.712,
  "cues": [
   {
    "id": "m",
    "text": "All the legs are ready. Place them together.",
    "start": 0.3,
-   "end": 2.74
+   "end": 3.591
   },
   {
    "id": "f",
    "text": "Legs placed one by one can fill unevenly.",
-   "start": 3.24,
-   "end": 5.926
+   "start": 4.341,
+   "end": 7.062
   }
  ]
 }

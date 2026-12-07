@@ -2,14 +2,14 @@
  "id": "v1/grot-3",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 2.768,
+ "speed": 0.88,
+ "duration": 4.074,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Change the step, then start.",
    "start": 0.3,
-   "end": 2.468
+   "end": 3.524
   }
  ]
 }

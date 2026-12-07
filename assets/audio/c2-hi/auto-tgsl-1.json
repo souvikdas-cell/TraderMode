@@ -2,56 +2,56 @@
  "id": "v1hi/auto-tgsl-1",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 26.522,
+ "speed": 0.88,
+ "duration": 29.707,
  "cues": [
   {
    "id": "look",
    "text": "Chart देखिए।",
    "start": 0.3,
-   "end": 1.595
+   "end": 1.664
   },
   {
    "id": "lines",
    "text": "आपका target और stop loss पहले से बना है। Order से पहले ही।",
-   "start": 1.945,
-   "end": 6.594
+   "start": 2.264,
+   "end": 7.189
   },
   {
    "id": "chip",
    "text": "TG SL बटन पर tap कीजिए।",
-   "start": 7.294,
-   "end": 9.603
+   "start": 8.139,
+   "end": 10.571
   },
   {
    "id": "auto",
    "text": "Auto TG / SL चालू रखिए।",
-   "start": 10.203,
-   "end": 12.374
+   "start": 11.421,
+   "end": 13.654
   },
   {
    "id": "tg",
    "text": "Target दस प्रतिशत रखिए।",
-   "start": 12.874,
-   "end": 14.885
+   "start": 14.404,
+   "end": 16.454
   },
   {
    "id": "sl",
    "text": "और stop loss पाँच प्रतिशत।",
-   "start": 15.385,
-   "end": 17.353
+   "start": 17.204,
+   "end": 19.22
   },
   {
    "id": "pts",
    "text": "Points में चाहिए? यहाँ बदल सकते हैं।",
-   "start": 17.953,
-   "end": 21.097
+   "start": 20.07,
+   "end": 23.509
   },
   {
    "id": "save",
    "text": "Save कीजिए। अब यह हर नए order पर लागू होगा।",
-   "start": 21.697,
-   "end": 25.522
+   "start": 24.359,
+   "end": 28.457
   }
  ]
 }

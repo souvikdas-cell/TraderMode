@@ -2,14 +2,14 @@
  "id": "v1/enter-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 2.67,
+ "speed": 0.88,
+ "duration": 4.0,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Tap Enter Trader Mode.",
    "start": 0.3,
-   "end": 2.37
+   "end": 3.45
   }
  ]
 }

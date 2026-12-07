@@ -2,20 +2,20 @@
  "id": "v1hi/rising-fast-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.314,
+ "speed": 0.88,
+ "duration": 9.273,
  "cues": [
   {
    "id": "m",
    "text": "अभी कौन सा option चल रहा है?",
    "start": 0.3,
-   "end": 2.46
+   "end": 2.599
   },
   {
    "id": "f",
    "text": "Chain में एक एक strike देखना बहुत धीमा है। तब तक move निकल जाता है।",
-   "start": 2.96,
-   "end": 7.914
+   "start": 3.349,
+   "end": 8.623
   }
  ]
 }

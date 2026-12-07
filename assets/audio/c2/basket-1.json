@@ -2,32 +2,32 @@
  "id": "v1/basket-1",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 11.723,
+ "speed": 0.88,
+ "duration": 13.684,
  "cues": [
   {
    "id": "s1",
    "text": "Every leg, on one screen.",
    "start": 0.3,
-   "end": 2.014
+   "end": 2.032
   },
   {
    "id": "s2",
    "text": "Funds needed, right next to funds available.",
-   "start": 2.514,
-   "end": 5.183
+   "start": 2.782,
+   "end": 5.519
   },
   {
    "id": "s3",
    "text": "Add too many lots, and you're warned before you place.",
-   "start": 5.683,
-   "end": 8.374
+   "start": 6.269,
+   "end": 9.019
   },
   {
    "id": "s4",
    "text": "Place all. Every leg goes in one tap.",
-   "start": 8.874,
-   "end": 11.323
+   "start": 9.769,
+   "end": 13.034
   }
  ]
 }

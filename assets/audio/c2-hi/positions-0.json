@@ -2,20 +2,20 @@
  "id": "v1hi/positions-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 7.014,
+ "speed": 0.88,
+ "duration": 7.733,
  "cues": [
   {
    "id": "m",
    "text": "सब कुछ देखने, और बाहर निकलने का समय।",
    "start": 0.3,
-   "end": 3.179
+   "end": 3.257
   },
   {
    "id": "f",
    "text": "Portfolio पर जाने का मतलब है, chart छोड़ना।",
-   "start": 3.679,
-   "end": 6.614
+   "start": 4.007,
+   "end": 7.083
   }
  ]
 }

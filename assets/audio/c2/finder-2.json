@@ -2,14 +2,14 @@
  "id": "v1/finder-2",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 3.236,
+ "speed": 0.88,
+ "duration": 4.406,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Pick Down, then open the top card.",
    "start": 0.3,
-   "end": 2.936
+   "end": 3.856
   }
  ]
 }

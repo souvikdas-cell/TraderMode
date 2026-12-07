@@ -2,14 +2,14 @@
  "id": "v1/rising-fast-2",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 3.08,
+ "speed": 0.88,
+ "duration": 4.298,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Tap any row on the Movers card.",
    "start": 0.3,
-   "end": 2.78
+   "end": 3.748
   }
  ]
 }

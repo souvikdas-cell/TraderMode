@@ -2,26 +2,26 @@
  "id": "v1hi/margin-1",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 14.963,
+ "speed": 0.88,
+ "duration": 16.305,
  "cues": [
   {
    "id": "s1",
    "text": "इस order को उपलब्ध funds से ज़्यादा चाहिए।",
    "start": 0.3,
-   "end": 3.349
+   "end": 3.387
   },
   {
    "id": "s2",
    "text": "Trader Mode उसे रोकता है, और उतनी quantity बताता है जितनी आप ले सकते हैं।",
-   "start": 3.849,
-   "end": 8.922
+   "start": 4.137,
+   "end": 9.445
   },
   {
    "id": "s3",
    "text": "या funds जोड़िए। Deposit में ठीक उतनी कमी पहले से भरी होती है।",
-   "start": 9.422,
-   "end": 14.563
+   "start": 10.195,
+   "end": 15.655
   }
  ]
 }

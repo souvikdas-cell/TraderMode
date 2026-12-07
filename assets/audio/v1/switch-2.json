@@ -2,14 +2,14 @@
  "id": "v1/switch-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 2.901,
+ "speed": 0.88,
+ "duration": 4.195,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Switch to the put, then to Spot.",
    "start": 0.3,
-   "end": 2.601
+   "end": 3.645
   }
  ]
 }

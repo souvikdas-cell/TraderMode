@@ -2,20 +2,20 @@
  "id": "v1hi/grot-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 9.456,
+ "speed": 0.88,
+ "duration": 10.286,
  "cues": [
   {
    "id": "m",
    "text": "अभी थोड़ा खरीदिए, गिरावट पर और, और हर उछाल पर book कीजिए।",
    "start": 0.3,
-   "end": 4.681
+   "end": 4.889
   },
   {
    "id": "f",
    "text": "हर step हाथ से करने का मतलब है, पूरा दिन screen देखना।",
-   "start": 5.181,
-   "end": 9.056
+   "start": 5.639,
+   "end": 9.636
   }
  ]
 }

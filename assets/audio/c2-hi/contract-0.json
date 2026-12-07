@@ -2,20 +2,20 @@
  "id": "v1hi/contract-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.484,
+ "speed": 0.88,
+ "duration": 9.385,
  "cues": [
   {
    "id": "m",
    "text": "एक strike ऊपर, budget में बेहतर बैठेगा।",
    "start": 0.3,
-   "end": 3.268
+   "end": 3.49
   },
   {
    "id": "f",
    "text": "Strike टाइप करना और expiry चुनना, फ़ैसले को धीमा करता है।",
-   "start": 3.768,
-   "end": 8.084
+   "start": 4.24,
+   "end": 8.735
   }
  ]
 }

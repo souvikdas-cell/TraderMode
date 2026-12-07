@@ -2,32 +2,32 @@
  "id": "v1hi/positions-1",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 13.077,
+ "speed": 0.88,
+ "duration": 14.457,
  "cues": [
   {
    "id": "s1",
    "text": "हर position, live P&L के साथ।",
    "start": 0.3,
-   "end": 2.749
+   "end": 2.769
   },
   {
    "id": "s2",
    "text": "Orders में हर order, उसके status के साथ।",
-   "start": 3.249,
-   "end": 6.022
+   "start": 3.519,
+   "end": 6.378
   },
   {
    "id": "s3",
    "text": "एक position exit कीजिए, या सारी।",
-   "start": 6.522,
-   "end": 9.043
+   "start": 7.128,
+   "end": 9.698
   },
   {
    "id": "s4",
    "text": "बंद हो गई। और आपका chart यहीं है।",
-   "start": 9.543,
-   "end": 12.677
+   "start": 10.448,
+   "end": 13.807
   }
  ]
 }

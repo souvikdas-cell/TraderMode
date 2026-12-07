@@ -2,20 +2,20 @@
  "id": "v1hi/chain-0",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 8.716,
+ "speed": 0.88,
+ "duration": 9.516,
  "cues": [
   {
    "id": "m",
    "text": "बहुत से customers option chain से शुरू करते हैं।",
    "start": 0.3,
-   "end": 3.422
+   "end": 3.526
   },
   {
    "id": "f",
    "text": "हर leg दूसरी screen पर दोबारा बनाना, काम दोगुना कर देता है।",
-   "start": 3.922,
-   "end": 8.316
+   "start": 4.276,
+   "end": 8.866
   }
  ]
 }

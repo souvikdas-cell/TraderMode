@@ -2,14 +2,14 @@
  "id": "v1hi/tools-2",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 4.693,
+ "speed": 0.88,
+ "duration": 5.152,
  "cues": [
   {
    "id": "try",
    "text": "अब आपकी बारी। Plus button से Strategy finder खोलिए।",
    "start": 0.3,
-   "end": 4.393
+   "end": 4.602
   }
  ]
 }

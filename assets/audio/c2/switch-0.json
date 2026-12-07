@@ -2,20 +2,20 @@
  "id": "v1/switch-0",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 6.265,
+ "speed": 0.88,
+ "duration": 7.864,
  "cues": [
   {
    "id": "m",
    "text": "Your view flips. Now you want the put.",
    "start": 0.3,
-   "end": 2.412
+   "end": 3.456
   },
   {
    "id": "f",
    "text": "Searching for the contract again loses the moment.",
-   "start": 2.912,
-   "end": 5.865
+   "start": 4.206,
+   "end": 7.214
   }
  ]
 }

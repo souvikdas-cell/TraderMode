@@ -2,14 +2,14 @@
  "id": "v1/builder-2",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 3.176,
+ "speed": 0.88,
+ "duration": 4.365,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Open Payoff, and move the target.",
    "start": 0.3,
-   "end": 2.876
+   "end": 3.815
   }
  ]
 }

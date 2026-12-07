@@ -2,20 +2,20 @@
  "id": "v1/auto-tgsl-0",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 7.207,
+ "speed": 0.88,
+ "duration": 7.825,
  "cues": [
   {
    "id": "m",
    "text": "Before you buy, decide where you will get out.",
    "start": 0.4,
-   "end": 2.925
+   "end": 2.959
   },
   {
    "id": "f",
    "text": "Most traders place the order, and forget the exits.",
-   "start": 3.425,
-   "end": 6.407
+   "start": 3.709,
+   "end": 6.775
   }
  ]
 }

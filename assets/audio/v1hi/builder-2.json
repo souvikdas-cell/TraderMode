@@ -2,14 +2,14 @@
  "id": "v1hi/builder-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 4.432,
+ "speed": 0.88,
+ "duration": 4.975,
  "cues": [
   {
    "id": "try",
    "text": "\u0905\u092c \u0906\u092a\u0915\u0940 \u092c\u093e\u0930\u0940\u0964 Payoff \u0916\u094b\u0932\u093f\u090f, \u0914\u0930 target \u0939\u093f\u0932\u093e\u0907\u090f\u0964",
    "start": 0.3,
-   "end": 4.132
+   "end": 4.425
   }
  ]
 }

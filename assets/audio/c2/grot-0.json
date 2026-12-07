@@ -2,20 +2,20 @@
  "id": "v1/grot-0",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 7.884,
+ "speed": 0.88,
+ "duration": 8.504,
  "cues": [
   {
    "id": "m",
    "text": "Buy a little now, more on the dips, and book each bounce.",
    "start": 0.3,
-   "end": 3.412
+   "end": 3.439
   },
   {
    "id": "f",
    "text": "Doing every step by hand means watching the screen all day.",
-   "start": 3.912,
-   "end": 7.484
+   "start": 4.189,
+   "end": 7.854
   }
  ]
 }

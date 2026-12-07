@@ -2,14 +2,14 @@
  "id": "v1hi/finder-2",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 5.373,
+ "speed": 0.88,
+ "duration": 5.928,
  "cues": [
   {
    "id": "try",
    "text": "अब आपकी बारी। Down चुनिए, फिर सबसे ऊपर वाला card खोलिए।",
    "start": 0.3,
-   "end": 5.073
+   "end": 5.378
   }
  ]
 }

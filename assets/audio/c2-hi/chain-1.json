@@ -2,32 +2,32 @@
  "id": "v1hi/chain-1",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 13.151,
+ "speed": 0.88,
+ "duration": 14.545,
  "cues": [
   {
    "id": "s1",
    "text": "Strategy चालू हो, तो किसी कीमत पर tap करके leg जोड़िए।",
    "start": 0.3,
-   "end": 4.111
+   "end": 4.187
   },
   {
    "id": "s2",
    "text": "Buy या Sell चुनिए।",
-   "start": 4.611,
-   "end": 5.967
+   "start": 4.937,
+   "end": 6.376
   },
   {
    "id": "s3",
    "text": "आपकी legs chain पर ही mark हो जाती हैं।",
-   "start": 6.467,
-   "end": 9.023
+   "start": 7.126,
+   "end": 9.77
   },
   {
    "id": "s4",
    "text": "Open Basket, और legs basket में पहुँच जाती हैं।",
-   "start": 9.523,
-   "end": 12.751
+   "start": 10.52,
+   "end": 13.895
   }
  ]
 }

@@ -2,20 +2,20 @@
  "id": "v1hi/end",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 7.809,
+ "speed": 0.88,
+ "duration": 8.699,
  "cues": [
   {
    "id": "e1",
    "text": "यह है Trader Mode। Chart, order और exits, एक screen पर।",
    "start": 0.4,
-   "end": 4.485
+   "end": 4.793
   },
   {
    "id": "e2",
    "text": "अपने अगले customer को यह दिखाइए।",
-   "start": 5.085,
-   "end": 7.409
+   "start": 5.643,
+   "end": 8.049
   }
  ]
 }

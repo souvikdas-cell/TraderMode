@@ -2,38 +2,38 @@
  "id": "v1/rising-fast-1",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 18.431,
+ "speed": 0.88,
+ "duration": 21.793,
  "cues": [
   {
    "id": "s1",
    "text": "Pick the index. Nifty, or Sensex.",
    "start": 0.3,
-   "end": 2.661
+   "end": 3.616
   },
   {
    "id": "s2",
    "text": "The list refreshes every fifteen seconds.",
-   "start": 3.161,
-   "end": 5.882
+   "start": 4.366,
+   "end": 7.162
   },
   {
    "id": "s3",
    "text": "This is how far the index moved in the last five minutes.",
-   "start": 6.382,
-   "end": 9.777
+   "start": 7.912,
+   "end": 11.354
   },
   {
    "id": "s4",
    "text": "Each row is an option, with its five minute rise, and its price.",
-   "start": 10.277,
-   "end": 13.858
+   "start": 12.104,
+   "end": 15.701
   },
   {
    "id": "s5",
    "text": "Tap a row. That option opens in Trader Mode, ready to trade.",
-   "start": 14.358,
-   "end": 18.031
+   "start": 16.451,
+   "end": 21.143
   }
  ]
 }

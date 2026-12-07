@@ -2,8 +2,8 @@
  "id": "v1/finder-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 6.603,
+ "speed": 0.88,
+ "duration": 7.158,
  "cues": [
   {
    "id": "m",
@@ -14,8 +14,8 @@
   {
    "id": "f",
    "text": "Comparing strategies one by one takes expertise.",
-   "start": 3.095,
-   "end": 6.203
+   "start": 3.345,
+   "end": 6.508
   }
  ]
 }

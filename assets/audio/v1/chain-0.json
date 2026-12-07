@@ -2,20 +2,20 @@
  "id": "v1/chain-0",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 7.0,
+ "speed": 0.88,
+ "duration": 7.6,
  "cues": [
   {
    "id": "m",
    "text": "Many customers start from the option chain.",
    "start": 0.3,
-   "end": 2.879
+   "end": 2.93
   },
   {
    "id": "f",
    "text": "Rebuilding each leg on another screen doubles the work.",
-   "start": 3.379,
-   "end": 6.6
+   "start": 3.68,
+   "end": 6.95
   }
  ]
 }

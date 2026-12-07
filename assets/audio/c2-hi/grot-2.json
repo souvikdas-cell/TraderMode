@@ -2,26 +2,26 @@
  "id": "v1hi/grot-2",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 12.293,
+ "speed": 0.88,
+ "duration": 13.511,
  "cues": [
   {
    "id": "s1",
    "text": "इसे start कीजिए। कीमत गिरते ही, Grot हर step खरीदता है।",
    "start": 0.3,
-   "end": 4.957
+   "end": 5.205
   },
   {
    "id": "s2",
    "text": "कीमत उछलते ही, Grot हर हिस्सा book करता है।",
-   "start": 5.457,
-   "end": 8.548
+   "start": 5.955,
+   "end": 9.138
   },
   {
    "id": "s3",
    "text": "Grot P&L सिर्फ़ इसी session को गिनता है।",
-   "start": 9.048,
-   "end": 11.893
+   "start": 9.888,
+   "end": 12.861
   }
  ]
 }

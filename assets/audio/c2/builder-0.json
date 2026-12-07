@@ -2,20 +2,20 @@
  "id": "v1/builder-0",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 6.701,
+ "speed": 0.88,
+ "duration": 7.289,
  "cues": [
   {
    "id": "m",
    "text": "Same view on Nifty, but with the worst case capped.",
    "start": 0.3,
-   "end": 3.083
+   "end": 3.158
   },
   {
    "id": "f",
    "text": "Working out the maximum loss by hand is slow.",
-   "start": 3.583,
-   "end": 6.301
+   "start": 3.908,
+   "end": 6.639
   }
  ]
 }

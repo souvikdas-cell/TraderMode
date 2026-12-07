@@ -2,50 +2,50 @@
  "id": "v1hi/manage-1",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 26.706,
+ "speed": 0.88,
+ "duration": 29.515,
  "cues": [
   {
    "id": "s1",
    "text": "नीली line आपकी position है, live P&L के साथ।",
    "start": 0.3,
-   "end": 3.914
+   "end": 4.076
   },
   {
    "id": "s2",
    "text": "Target line दिखाती है कि वह कितना profit book करेगी।",
-   "start": 4.414,
-   "end": 7.936
+   "start": 4.826,
+   "end": 8.442
   },
   {
    "id": "s3",
    "text": "Stop loss line दिखाती है कि वह कितना loss रोकेगी।",
-   "start": 8.436,
-   "end": 11.914
+   "start": 9.192,
+   "end": 12.735
   },
   {
    "id": "s4",
    "text": "Target line को drag कीजिए। Order भी साथ चलता है।",
-   "start": 12.414,
-   "end": 16.306
+   "start": 13.485,
+   "end": 17.674
   },
   {
    "id": "s5",
    "text": "या pencil पर tap करके, कीमत बदलिए।",
-   "start": 16.806,
-   "end": 19.612
+   "start": 18.424,
+   "end": 21.323
   },
   {
    "id": "s6",
    "text": "हर tap एक tick। फिर confirm कीजिए।",
-   "start": 20.112,
-   "end": 23.283
+   "start": 22.073,
+   "end": 25.495
   },
   {
    "id": "s7",
    "text": "Contract P&L, यहीं live रहता है।",
-   "start": 23.783,
-   "end": 26.306
+   "start": 26.245,
+   "end": 28.865
   }
  ]
 }

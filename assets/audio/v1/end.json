@@ -2,20 +2,20 @@
  "id": "v1/end",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 6.684,
+ "speed": 0.88,
+ "duration": 7.87,
  "cues": [
   {
    "id": "e1",
    "text": "That's Trader Mode. Chart, order and exits, on one screen.",
    "start": 0.4,
-   "end": 3.953
+   "end": 4.619
   },
   {
    "id": "e2",
    "text": "Show it to your next customer.",
-   "start": 4.553,
-   "end": 6.284
+   "start": 5.469,
+   "end": 7.22
   }
  ]
 }

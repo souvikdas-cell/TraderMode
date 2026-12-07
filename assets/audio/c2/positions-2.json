@@ -2,14 +2,14 @@
  "id": "v1/positions-2",
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.9,
- "duration": 2.568,
+ "speed": 0.88,
+ "duration": 3.688,
  "cues": [
   {
    "id": "try",
    "text": "Your turn. Exit the position.",
    "start": 0.3,
-   "end": 2.268
+   "end": 3.138
   }
  ]
 }

@@ -2,32 +2,32 @@
  "id": "v1/positions-1",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.9,
- "duration": 11.472,
+ "speed": 0.88,
+ "duration": 13.615,
  "cues": [
   {
    "id": "s1",
    "text": "Every position, with live P&L.",
    "start": 0.3,
-   "end": 2.514
+   "end": 2.537
   },
   {
    "id": "s2",
    "text": "Orders shows every order, by status.",
-   "start": 3.014,
-   "end": 5.331
+   "start": 3.287,
+   "end": 5.629
   },
   {
    "id": "s3",
    "text": "Exit one position, or exit them all.",
-   "start": 5.831,
-   "end": 8.285
+   "start": 6.379,
+   "end": 8.918
   },
   {
    "id": "s4",
    "text": "Closed. And your chart is still right here.",
-   "start": 8.785,
-   "end": 11.072
+   "start": 9.668,
+   "end": 12.965
   }
  ]
 }

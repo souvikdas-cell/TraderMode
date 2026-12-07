@@ -2,14 +2,14 @@
  "id": "v1hi/dual-2",
  "voice": "hf_beta",
  "lang": "h",
- "speed": 0.92,
- "duration": 5.767,
+ "speed": 0.88,
+ "duration": 6.47,
  "cues": [
   {
    "id": "try",
    "text": "\u0905\u092c \u0906\u092a\u0915\u0940 \u092c\u093e\u0930\u0940\u0964 \u0926\u0942\u0938\u0930\u093e chart \u092c\u0902\u0926 \u0915\u0940\u091c\u093f\u090f, \u092b\u093f\u0930 \u0926\u094b\u092c\u093e\u0930\u093e \u091a\u093e\u0932\u0942 \u0915\u0940\u091c\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 5.467
+   "end": 5.92
   }
  ]
 }

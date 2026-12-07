@@ -2,50 +2,50 @@
  "id": "v1hi/auto-tgsl-2",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 27.453,
+ "speed": 0.88,
+ "duration": 30.461,
  "cues": [
   {
    "id": "buy",
    "text": "अब Buy पर tap कीजिए।",
    "start": 0.3,
-   "end": 1.92
+   "end": 2.043
   },
   {
    "id": "confirm",
    "text": "Confirmation में bracket पहले से है। Target दस प्रतिशत। Stop loss पाँच।",
-   "start": 2.42,
-   "end": 8.435
+   "start": 2.793,
+   "end": 9.199
   },
   {
    "id": "ok",
    "text": "Confirm।",
-   "start": 8.935,
-   "end": 9.862
+   "start": 9.949,
+   "end": 10.919
   },
   {
    "id": "tgt",
    "text": "Target order chart पर आ गया, उस profit के साथ जो वह book करेगा।",
-   "start": 10.662,
-   "end": 15.159
+   "start": 11.969,
+   "end": 16.516
   },
   {
    "id": "slo",
    "text": "और stop loss order, उस loss के साथ जिसे वह रोकेगा।",
-   "start": 15.659,
-   "end": 19.292
+   "start": 17.266,
+   "end": 21.039
   },
   {
    "id": "orders",
    "text": "Orders खोलिए।",
-   "start": 19.992,
-   "end": 21.193
+   "start": 21.989,
+   "end": 23.326
   },
   {
    "id": "three",
    "text": "एक tap। तीन orders। Entry, target, और stop loss।",
-   "start": 21.793,
-   "end": 26.253
+   "start": 24.176,
+   "end": 29.011
   }
  ]
 }

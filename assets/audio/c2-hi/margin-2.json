@@ -2,14 +2,14 @@
  "id": "v1hi/margin-2",
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
- "speed": 0.92,
- "duration": 6.139,
+ "speed": 0.88,
+ "duration": 6.689,
  "cues": [
   {
    "id": "try",
    "text": "अब आपकी बारी। Buy पर tap कीजिए, फिर उतना खरीदिए जितना ले सकते हैं।",
    "start": 0.3,
-   "end": 5.839
+   "end": 6.139
   }
  ]
 }

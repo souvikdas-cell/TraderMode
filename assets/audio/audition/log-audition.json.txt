@@ -1,0 +1,5 @@
+v1-indian-female-hf_beta: 14.2s, 4 cues, 7.9s CPU
+v2-indian-male-hm_omega: 15.5s, 4 cues, 4.2s CPU
+v3-blend-female-hf_beta-af_heart: 14.1s, 4 cues, 5.7s CPU
+v4-blend-male-hm_omega-am_michael: 15.4s, 4 cues, 4.1s CPU
+v5-blend-female-hf_alpha-bf_emma: 14.7s, 4 cues, 5.9s CPU

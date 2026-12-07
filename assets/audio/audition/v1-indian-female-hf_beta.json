@@ -1,0 +1,33 @@
+{
+ "id": "v1-indian-female-hf_beta",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 14.178,
+ "cues": [
+  {
+   "id": null,
+   "text": "Welcome to the next generation of trading.",
+   "start": 0.3,
+   "end": 2.805
+  },
+  {
+   "id": null,
+   "text": "Welcome to FinX.",
+   "start": 3.905,
+   "end": 5.39
+  },
+  {
+   "id": null,
+   "text": "Trader Mode.",
+   "start": 6.29,
+   "end": 7.405
+  },
+  {
+   "id": null,
+   "text": "Tap the target and stop loss button. Set them once. Every order then carries both.",
+   "start": 8.805,
+   "end": 13.878
+  }
+ ]
+}

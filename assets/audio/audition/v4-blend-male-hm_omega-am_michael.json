@@ -1,0 +1,33 @@
+{
+ "id": "v4-blend-male-hm_omega-am_michael",
+ "voice": "hm_omega:0.6,am_michael:0.4",
+ "lang": "a",
+ "speed": 0.88,
+ "duration": 15.433,
+ "cues": [
+  {
+   "id": null,
+   "text": "Welcome to the next generation of trading.",
+   "start": 0.3,
+   "end": 3.321
+  },
+  {
+   "id": null,
+   "text": "Welcome to FinX.",
+   "start": 4.421,
+   "end": 6.056
+  },
+  {
+   "id": null,
+   "text": "Trader Mode.",
+   "start": 6.956,
+   "end": 8.082
+  },
+  {
+   "id": null,
+   "text": "Tap the target and stop loss button. Set them once. Every order then carries both.",
+   "start": 9.482,
+   "end": 15.133
+  }
+ ]
+}

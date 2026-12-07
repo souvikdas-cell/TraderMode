@@ -1,0 +1,33 @@
+{
+ "id": "v3-blend-female-hf_beta-af_heart",
+ "voice": "hf_beta:0.6,af_heart:0.4",
+ "lang": "a",
+ "speed": 0.88,
+ "duration": 14.099,
+ "cues": [
+  {
+   "id": null,
+   "text": "Welcome to the next generation of trading.",
+   "start": 0.3,
+   "end": 2.71
+  },
+  {
+   "id": null,
+   "text": "Welcome to FinX.",
+   "start": 3.81,
+   "end": 5.256
+  },
+  {
+   "id": null,
+   "text": "Trader Mode.",
+   "start": 6.156,
+   "end": 7.208
+  },
+  {
+   "id": null,
+   "text": "Tap the target and stop loss button. Set them once. Every order then carries both.",
+   "start": 8.608,
+   "end": 13.799
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+vocab: ʈ=yes, ɖ=yes, ʰ=yes, ˈ=yes
+
+words-r1: OK
+  Tab.
+    ʈˈab
+  Target.
+    ʈˈɑːɡɪʈ
+  Stop loss.
+    sʈˈɒp lˈɒs
+  Trade.
+    ʈɹˈAɖ
+  Order.
+    ˈɔːɖə
+  Trader Mode.
+    ʈɹˈAɖə mˈQɖ
+
+line-r1: OK
+  Tap the T G, S L button.
+    ʈˈap ðə ʈˈiː ʤˈiː, ˈɛs ˈɛl bˈʌʈən
+  Set your target and stop loss, then place the order on the F n O tab.
+    sˈɛʈ jɔː ʈˈɑːɡɪʈ anɖ sʈˈɒp lˈɒs, ðˈɛn plˈAs ðɪ ˈɔːɖəɹ ɒnðɪ ˈɛf ˈɛn ˈQ ʈˈab
+
+hi-b-r1: OK
+  Welcome to the next generation of trading.
+    wˈɛlkʌm ʈə ðə nˈɛksʈ ʤˌɛnəɹˈAʃən ɒv ʈɹˈAɖɪŋ
+  Fin-ex में आपका स्वागत है।
+    fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    ʈɹˈAɖə mˈQɖ
+
+words-r2: OK
+  Tab.
+    ʈʰˈab
+  Target.
+    ʈʰˈɑːɡɪʈʰ
+  Stop loss.
+    sʈʰˈɒp lˈɒs
+  Trade.
+    ʈʰɹˈAɖʰ
+  Order.
+    ˈɔːɖʰə
+  Trader Mode.
+    ʈʰɹˈAɖʰə mˈQɖʰ
+
+line-r2: OK
+  Tap the T G, S L button.
+    ʈʰˈap ðə ʈʰˈiː ʤˈiː, ˈɛs ˈɛl bˈʌʈʰən
+  Set your target and stop loss, then place the order on the F n O tab.
+    sˈɛʈʰ jɔː ʈʰˈɑːɡɪʈʰ anɖʰ sʈʰˈɒp lˈɒs, ðˈɛn plˈAs ðɪ ˈɔːɖʰəɹ ɒnðɪ ˈɛf ˈɛn ˈQ ʈʰˈab
+
+hi-b-r2: OK
+  Welcome to the next generation of trading.
+    wˈɛlkʌm ʈʰə ðə nˈɛksʈʰ ʤˌɛnəɹˈAʃən ɒv ʈʰɹˈAɖʰɪŋ
+  Fin-ex में आपका स्वागत है।
+    fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    ʈʰɹˈAɖʰə mˈQɖʰ
+
+words-r3: OK
+  Tab.
+    ˈʈab
+  Target.
+    ˈʈɑːɡɪʈ
+  Stop loss.
+    sˈʈɒp lˈɒs
+  Trade.
+    ʈɹˈAɖ
+  Order.
+    ˈɔːɖə
+  Trader Mode.
+    ʈɹˈAɖə mˈQɖ
+
+line-r3: OK
+  Tap the T G, S L button.
+    ˈʈap ðə ˈʈiː ʤˈiː, ˈɛs ˈɛl bˈʌʈən
+  Set your target and stop loss, then place the order on the F n O tab.
+    sˈɛʈ jɔː ˈʈɑːɡɪʈ anɖ sˈʈɒp lˈɒs, ðˈɛn plˈAs ðɪ ˈɔːɖəɹ ɒnðɪ ˈɛf ˈɛn ˈQ ˈʈab
+
+hi-b-r3: OK
+  Welcome to the next generation of trading.
+    wˈɛlkʌm ʈə ðə nˈɛksʈ ʤˌɛnəɹˈAʃən ɒv ʈɹˈAɖɪŋ
+  Fin-ex में आपका स्वागत है।
+    fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    ʈɹˈAɖə mˈQɖ

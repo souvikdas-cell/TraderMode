@@ -47,23 +47,19 @@ for vid, (dry, rob, ring, dbl, crush, comb) in LEVELS.items():
                    "-filter_complex", fc1, "-map", "[v]", voice])
     if not ok:
         print(vid, "FAILED voice", err); continue
-    # Pass 2: same sonic treatment as fx.py (synthetic comb, reverb, electronic tail, ignition, assemble hit).
+    # Pass 2: even space on every line (synthetic comb, short reverb) and the opening ignition. No tail or hit on any word.
     dst = f"{OUT}/{SRC}-{vid}-cyborg.mp3"
     fc2 = (
-        f"[0:a]asplit=4[dry][syn][rev][tl];"
-        f"[syn]highpass=f=900,aecho=0.8:0.7:4.2:0.55,volume=0.2,volume=0:enable='gte(t,{inst - 0.2:.2f})'[synw];"
-        f"[rev]aecho=0.8:0.5:47|83|131:0.3|0.22|0.15,volume=0.55,volume=0:enable='gte(t,{inst - 0.2:.2f})'[revw];"
-        f"[tl]atrim=start={tms:.3f}:end={tme + 0.05:.3f},asetpts=PTS-STARTPTS,apad=pad_dur=2.2,"
-        f"aecho=0.8:0.62:210|420|630|840:0.45|0.32|0.2|0.12,lowpass=f=2600,adelay={d}|{d},volume=0.9[tailw];"
-        f"[synw][revw][tailw]amix=inputs=3:normalize=0:duration=longest[wet];"
+        f"[0:a]asplit=3[dry][syn][rev];"
+        f"[syn]highpass=f=900,aecho=0.8:0.7:4.2:0.55,volume=0.2[synw];"
+        f"[rev]aecho=0.8:0.5:47|83|131:0.3|0.22|0.15,volume=0.4[revw];"
+        f"[synw][revw]amix=inputs=2:normalize=0:duration=longest[wet];"
         f"[wet]pan=stereo|c0=c0|c1=c0,adelay=0|14[wets];"
         f"[dry]pan=stereo|c0=c0|c1=c0[drys];"
         f"[1:a]pan=stereo|c0=c0|c1=c0,volume=0.9[ign];"
-        f"[2:a]adelay={max(d - 60, 0)}|{max(d - 60, 0)},pan=stereo|c0=c0|c1=c0[asm];"
-        f"[drys][wets][ign][asm]amix=inputs=4:normalize=0:duration=first,alimiter=limit=0.93[out]"
+        f"[drys][wets][ign]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.93[out]"
     )
     ok, err = run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice,
                    "-f", "lavfi", "-i", f"aevalsrc=exprs={IGN}:s=48000:d=2.2",
-                   "-f", "lavfi", "-i", f"aevalsrc=exprs={ASM}:s=48000:d=1.2",
                    "-filter_complex", fc2, "-map", "[out]", "-ac", "2", "-b:a", "160k", dst])
     print(vid, "OK" if ok else "FAILED sonic " + err)

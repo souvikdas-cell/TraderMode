@@ -1,0 +1,71 @@
+# Narration generator for the Trader Mode guide. Kokoro-82M (Apache 2.0), CPU, runs on GitHub Actions.
+# Input: a JSON job file. Each job is a list of segments; each segment is spoken on its own and followed by a set pause.
+# Output: one MP3 per job plus a timing JSON (segment start and end in seconds) used as the cue manifest source.
+import json, os, re, subprocess, sys, time
+import numpy as np
+import soundfile as sf
+import torch
+from kokoro import KPipeline
+
+SR = 24000
+spec_path = sys.argv[1]
+spec = json.load(open(spec_path, encoding="utf-8"))
+OUT = spec.get("out", "assets/audio")
+os.makedirs(OUT, exist_ok=True)
+
+pipes = {}
+def pipe_for(lang):
+    if lang not in pipes:
+        pipes[lang] = KPipeline(lang_code=lang)
+    return pipes[lang]
+
+def voice_tensor(pipe, voice):
+    # "a:0.6,b:0.4" blends built-in voices by weight into one original voice.
+    if "," not in voice and ":" not in voice:
+        return voice
+    parts = []
+    for item in voice.split(","):
+        name, _, w = item.partition(":")
+        parts.append((pipe.load_single_voice(name.strip()), float(w or 1)))
+    total = sum(w for _, w in parts)
+    return sum(t * (w / total) for t, w in parts)
+
+def trim(a, thr=0.008):
+    idx = np.where(np.abs(a) > thr)[0]
+    if not len(idx):
+        return a
+    return a[max(0, idx[0] - int(SR * 0.02)): idx[-1] + int(SR * 0.09)]
+
+log = []
+for job in spec["jobs"]:
+    t0 = time.time()
+    try:
+        pipe = pipe_for(job.get("lang", "a"))
+        voice = voice_tensor(pipe, job["voice"])
+        speed = job.get("speed", 1.0)
+        lead = job.get("lead", 0.0)
+        audio = [np.zeros(int(SR * lead), dtype=np.float32)]
+        t = lead
+        cues = []
+        for seg in job["segments"]:
+            parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(seg["say"], voice=voice, speed=speed) if a is not None]
+            a = trim(np.concatenate(parts)) if parts else np.zeros(1, dtype=np.float32)
+            start = t
+            audio.append(a); t += len(a) / SR
+            cues.append({"id": seg.get("id"), "text": seg.get("caption", seg["say"]), "start": round(start, 3), "end": round(t, 3)})
+            gap = seg.get("pause", 0.45)
+            audio.append(np.zeros(int(SR * gap), dtype=np.float32)); t += gap
+        full = np.concatenate(audio)
+        peak = float(np.max(np.abs(full))) or 1.0
+        full = (full / peak * 0.89).astype(np.float32)  # about -1 dBFS peak
+        wav = f"{OUT}/{job['id']}.wav"
+        sf.write(wav, full, SR)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-ac", "1", "-b:a", "80k", f"{OUT}/{job['id']}.mp3"], check=True)
+        os.remove(wav)
+        json.dump({"id": job["id"], "voice": job["voice"], "lang": job.get("lang", "a"), "speed": speed, "duration": round(t, 3), "cues": cues},
+                  open(f"{OUT}/{job['id']}.json", "w"), indent=1)
+        line = f"{job['id']}: {t:.1f}s, {len(cues)} cues, {time.time()-t0:.1f}s CPU"
+    except Exception as e:
+        line = f"{job['id']}: FAILED {type(e).__name__}: {e}"
+    print(line); log.append(line)
+open(f"{OUT}/log-{os.path.basename(spec_path)}.txt", "w").write("\n".join(log) + "\n")

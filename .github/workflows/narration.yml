@@ -1,0 +1,37 @@
+# Generates narration audio with Kokoro-82M. Runs only on the "narration" branch, so main and any deployment stay untouched.
+# Push a change to narration/*.json (or run it manually) and the job commits MP3s and timing JSON back to the branch.
+name: narration
+on:
+  push:
+    branches: [narration]
+    paths: [narration/*.json, narration/generate.py, .github/workflows/narration.yml]
+  workflow_dispatch:
+    inputs:
+      spec: { description: "Job file under narration/", default: "audition.json" }
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile "misaki[en]" 2>&1 | tail -20
+      - name: Generate
+        run: |
+          SPEC="${{ github.event.inputs.spec }}"
+          if [ -z "$SPEC" ]; then SPEC=$(cat narration/ACTIVE 2>/dev/null || echo audition.json); fi
+          python narration/generate.py "narration/$SPEC" 2>&1 | tee narration/last-run.txt
+      - name: Commit audio
+        if: always()
+        run: |
+          git config user.name "narration-bot" && git config user.email "actions@github.com"
+          git add assets/audio narration/last-run.txt || true
+          git commit -q -m "Narration audio" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin narration && git push origin HEAD:narration && exit 0; sleep 5; done
+          exit 1

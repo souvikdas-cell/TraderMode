@@ -1,0 +1,36 @@
+{
+  "out": "assets/audio/audition",
+  "note": "Voice audition, 7 Dec 2026. Opening script plus one instruction. FinX is spelled for the voice as Fin-ex or Finnex; the screen always shows FinX.",
+  "jobs": [
+    { "id": "v1-indian-female-hf_beta", "lang": "h", "voice": "hf_beta", "speed": 0.9, "lead": 0.3,
+      "segments": [
+        { "say": "Welcome to the next generation of trading.", "pause": 1.1 },
+        { "say": "Welcome to Fin-ex.", "caption": "Welcome to FinX.", "pause": 0.9 },
+        { "say": "Trader Mode.", "pause": 1.4 },
+        { "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.3 } ] },
+    { "id": "v2-indian-male-hm_omega", "lang": "h", "voice": "hm_omega", "speed": 0.9, "lead": 0.3,
+      "segments": [
+        { "say": "Welcome to the next generation of trading.", "pause": 1.1 },
+        { "say": "Welcome to Fin-ex.", "caption": "Welcome to FinX.", "pause": 0.9 },
+        { "say": "Trader Mode.", "pause": 1.4 },
+        { "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.3 } ] },
+    { "id": "v3-blend-female-hf_beta-af_heart", "lang": "a", "voice": "hf_beta:0.6,af_heart:0.4", "speed": 0.88, "lead": 0.3,
+      "segments": [
+        { "say": "Welcome to the next generation of trading.", "pause": 1.1 },
+        { "say": "Welcome to Finnex.", "caption": "Welcome to FinX.", "pause": 0.9 },
+        { "say": "Trader Mode.", "pause": 1.4 },
+        { "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.3 } ] },
+    { "id": "v4-blend-male-hm_omega-am_michael", "lang": "a", "voice": "hm_omega:0.6,am_michael:0.4", "speed": 0.88, "lead": 0.3,
+      "segments": [
+        { "say": "Welcome to the next generation of trading.", "pause": 1.1 },
+        { "say": "Welcome to Finnex.", "caption": "Welcome to FinX.", "pause": 0.9 },
+        { "say": "Trader Mode.", "pause": 1.4 },
+        { "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.3 } ] },
+    { "id": "v5-blend-female-hf_alpha-bf_emma", "lang": "b", "voice": "hf_alpha:0.55,bf_emma:0.45", "speed": 0.9, "lead": 0.3,
+      "segments": [
+        { "say": "Welcome to the next generation of trading.", "pause": 1.1 },
+        { "say": "Welcome to Fin-ex.", "caption": "Welcome to FinX.", "pause": 0.9 },
+        { "say": "Trader Mode.", "pause": 1.4 },
+        { "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.3 } ] }
+  ]
+}

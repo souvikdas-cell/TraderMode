@@ -1,0 +1,21 @@
+{
+ "id": "v1/manage-0",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.934,
+ "cues": [
+  {
+   "id": "m",
+   "text": "The order is filled. Now you watch, and adjust.",
+   "start": 0.3,
+   "end": 3.746
+  },
+  {
+   "id": "f",
+   "text": "Usually, P&L is on one screen, and the exits are on another.",
+   "start": 4.496,
+   "end": 8.284
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+/* Boot screen: light, technical, quiet. Shown on first load and on Restart, before the language and sound choice.
+   Status lines change only when the real asset has loaded. */
+.boot { position: absolute; inset: 0; z-index: 17; display: grid; place-items: center; background: #fff; overflow: hidden; }
+.boot[hidden] { display: none; }
+.boot::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(rgba(39, 119, 243, .06) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgba(39, 119, 243, .06) 1px, transparent 1px) 0 0 / 48px 100%;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 30%, transparent 80%); }
+/* A thin scan band drifts down the grid while loading. */
+.boot::after { content: ""; position: absolute; left: 0; right: 0; height: 140px; top: -140px; pointer-events: none;
+  background: linear-gradient(rgba(39, 119, 243, 0), rgba(39, 119, 243, .07) 70%, rgba(39, 119, 243, .22) 98%, rgba(39, 119, 243, 0));
+  animation: b-scan 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes b-scan { to { transform: translateY(1040px); } }
+
+.b-core { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.b-ring { position: relative; width: 180px; height: 180px; margin-bottom: 26px; }
+.b-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.b-ring circle, .b-ring path { fill: none; }
+.b-track { stroke: rgba(39, 119, 243, .16); stroke-width: 1; }
+.b-arc { stroke: #2777F3; stroke-width: 2; stroke-dasharray: 0 100; transform: rotate(-90deg); transform-origin: 110px 110px;
+  filter: drop-shadow(0 0 3px rgba(39, 119, 243, .6)); transition: stroke-dasharray .25s linear; }
+.b-ticks { stroke: rgba(15, 14, 22, .35); stroke-width: 5; stroke-dasharray: .25 .75; }
+.b-seg { stroke: #2777F3; stroke-width: 1.4; opacity: .7; }
+.b-spin { transform-origin: 110px 110px; animation: b-rot 14s linear infinite; }
+.b-spin2 { transform-origin: 110px 110px; animation: b-rot 2.4s cubic-bezier(.6, 0, .4, 1) infinite reverse; }
+@keyframes b-rot { to { transform: rotate(360deg); } }
+.b-ring img { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); }
+
+.b-kicker { font-size: 13px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #2777F3; }
+.b-title { margin-top: 8px; font-size: 56px; font-weight: 800; letter-spacing: .04em; line-height: 1; text-transform: uppercase; color: #0F0E16; }
+.b-bar { position: relative; width: 420px; height: 2px; margin-top: 30px; background: rgba(15, 14, 22, .1); }
+.b-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #2777F3; transition: width .25s linear; }
+.b-bar i::after { content: ""; position: absolute; right: -2px; top: -3px; width: 4px; height: 8px; background: #2777F3; box-shadow: 0 0 8px 1px rgba(39, 119, 243, .7); }
+.b-pct { width: 420px; margin-top: 8px; text-align: right; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: #0F0E16; font-variant-numeric: tabular-nums; }
+.b-log { list-style: none; width: 420px; margin: 18px 0 0; padding: 0; text-align: left; font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6F6E73; }
+.b-log li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; border-top: 1px solid rgba(15, 14, 22, .06); }
+.b-log li .n { color: rgba(15, 14, 22, .35); font-variant-numeric: tabular-nums; }
+.b-log li .l { flex: 1; color: #0F0E16; }
+.b-log li .l[lang="hi"] { letter-spacing: 0; text-transform: none; font-family: Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+.b-log li .s { min-width: 84px; text-align: right; color: rgba(15, 14, 22, .35); }
+.b-log li.ok .s { color: #2777F3; }
+.b-log li.warn .s { color: #6F6E73; }
+
+/* HUD frame draws itself in while booting. */
+.hud.hud-boot .hud-rail, .hud.hud-boot .hud-bk { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: hud-draw 1.6s cubic-bezier(.65, 0, .35, 1) .15s forwards; }
+.hud.hud-boot .hud-tracers, .hud.hud-boot .hud-scanset, .hud.hud-boot .hud-readout { opacity: 0; }
+@keyframes hud-draw { to { stroke-dashoffset: 0; } }
+
+.stage.narrow .b-title { font-size: 34px; }
+.stage.narrow .b-bar, .stage.narrow .b-pct, .stage.narrow .b-log { width: min(320px, 82vw); }
+@media (prefers-reduced-motion: reduce) { .boot::after, .b-spin, .b-spin2 { animation: none; } .b-arc, .b-bar i { transition: none; } }
+.reduced .boot::after, .reduced .b-spin, .reduced .b-spin2 { animation: none; }
+/* Narrow screens scroll, so the boot screen pins to the visible area between the header and the control bar. */
+.stage.narrow .boot { position: fixed; left: 0; right: 0; top: 52px; bottom: 60px; }
+.stage.narrow .b-ring { width: 132px; height: 132px; margin-bottom: 18px; }
+.stage.narrow .b-ring img { width: 48px; height: 48px; }
+.stage.narrow .b-log { font-size: 11.5px; }

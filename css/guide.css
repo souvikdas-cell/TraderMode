@@ -224,3 +224,10 @@ body[data-kind="end"] .stage:not(.narrow) .say-list li { break-inside: avoid; fo
 .stage.narrow .beat.intro p.big { font-size: 21px; }
 .stage.narrow .beat.intro p.mute { font-size: 18px; }
 .stage.narrow .benefit p { font-size: 19px; }
+/* Grot ladder motion: each new buy or sell pops in, the live price point pulses. */
+.ladder-svg .lv-new { transform-box: fill-box; transform-origin: center; animation: lv-pop .42s cubic-bezier(.34, 1.56, .64, 1) both; }
+.ladder-svg .lv-pulse { transform-box: fill-box; transform-origin: center; animation: lv-pulse 1.1s ease-out infinite; }
+@keyframes lv-pop { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lv-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ladder-svg .lv-new, .ladder-svg .lv-pulse { animation: none; } }
+.reduced .ladder-svg .lv-new, .reduced .ladder-svg .lv-pulse { animation: none; }

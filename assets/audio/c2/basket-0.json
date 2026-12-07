@@ -1,0 +1,21 @@
+{
+ "id": "v1/basket-0",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.008,
+ "cues": [
+  {
+   "id": "m",
+   "text": "All the legs are ready. Place them together.",
+   "start": 0.3,
+   "end": 3.772
+  },
+  {
+   "id": "f",
+   "text": "Legs placed one by one can fill unevenly.",
+   "start": 4.522,
+   "end": 7.358
+  }
+ ]
+}

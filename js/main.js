@@ -1,9 +1,11 @@
 /* Presentation player: sequencing, controls, routing, autoplay and the hero reveal. */
 import * as M from "./sim.js";
-import { Store } from "./store.js";
+import { Store, grotApply } from "./store.js";
 import { Director, CANCEL } from "./director.js";
 import { CHAPTERS, RISK } from "./content.js";
 import { ladderVisual } from "./visuals.js";
+import { Narrator, SFX } from "./audio.js";
+import { mountHUD, setHUDState } from "./hud.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const stage = $("#stage"), storyEl = $("#story"), fx = $("#fx"), heroEl = $("#hero");
@@ -11,12 +13,71 @@ const store = new Store($("#phone"));
 const story = { step: (i) => highlightStep(i) };
 const director = new Director({ stage, fx, phoneVP: $("#vp"), phoneZoom: $("#zoom"), store, story });
 
+/* ---------- narration ---------- */
+const narrator = new Narrator();
+director.narrator = narrator; director.sfx = SFX;
+const VOICE = new URLSearchParams(location.search).get("voice") || localStorage.getItem("tmg-voice") || "c2"; // c2: the chosen cyborg voice, effect baked into the files
+// Intro bed "Neural link" (picked 7 Dec). Built so its last note lands 1.8 s in, where the first word starts in the source mix.
+const introBed = Object.assign(new Audio("assets/audio/sfx/intro-c.mp3"), { preload: "auto", volume: 0.9 });
+const BED_FIRST_WORD = 1.8;
+const bedStop = () => { try { introBed.pause(); } catch (_) {} };
+// Narration language: English or Hindi, same C2 voice. Hindi audio lives in <voice>-hi, its script in narration/hi.json.
+let LANG = new URLSearchParams(location.search).get("lang") || localStorage.getItem("tmg-lang") || "en";
+const audioDir = () => (LANG === "hi" ? `${VOICE}-hi` : VOICE);
+const SCRIPTS = {};
+let gestured = false;
+async function loadScript() {
+  if (!SCRIPTS[LANG]) {
+    const get = (f) => fetch(f).then((r) => r.json()).catch(() => ({ tracks: {} }));
+    const files = LANG === "hi" ? ["narration/hi.json"] : ["narration/script.json", "narration/chapters.json"]; // later file wins
+    const parts = await Promise.all(files.map(get));
+    SCRIPTS[LANG] = { tracks: Object.assign({}, ...parts.map((p) => p.tracks || {})) };
+  }
+  return SCRIPTS[LANG];
+}
+/* A track is the generated MP3 with its timing file. Without one, timings are estimated from the script so the
+   same cue clock runs silently with captions. */
+/* The opening says "Welcome to FinX Trader Mode" (or "FinX Trader Mode में आपका स्वागत है") as one natural line.
+   The intro still needs the moment "Trader Mode" is spoken, so a "tm" mark is placed inside that line by where the
+   words sit in the text. It never shows a caption: the welcome line keeps the caption. */
+function withTraderModeCue(key, cues) {
+  if (key !== "opening" || cues.some((c) => c.id === "tm")) return cues;
+  const w = cues.find((c) => c.id === "finx"); if (!w) return cues;
+  const k = Math.max(0, (w.text || "").indexOf("Trader"));
+  // The FinX mark holds at least about a second before the interface assembles, even when "Trader Mode" follows at once.
+  const at = Math.min(w.end - 0.2, Math.max(w.start + 1.1, w.start + (w.end - w.start) * (k / Math.max(1, (w.text || "").length))));
+  return [...cues, { id: "tm", text: w.text, start: +at.toFixed(3), end: w.end, mark: true }];
+}
+async function trackFor(key) {
+  const sc = await loadScript();
+  const segs = (sc.tracks[key] && sc.tracks[key].segments) || [];
+  try {
+    const r = await fetch(`assets/audio/${audioDir()}/${key}.json`);
+    if (r.ok) {
+      const j = await r.json();
+      j.cues.forEach((c, i) => { c.id = c.id || (segs[i] && segs[i].id); });
+      j.cues = withTraderModeCue(key, j.cues);
+      return { key, src: `assets/audio/${audioDir()}/${key}.mp3`, duration: j.duration, cues: j.cues };
+    }
+  } catch (_) {}
+  if (!segs.length) return null;
+  let t = sc.tracks[key].lead || 0.3;
+  const cues = segs.map((s) => { const d = Math.max(0.9, s.say.split(/\s+/).length / 2.6); const c = { id: s.id, text: s.caption || s.say, start: t, end: t + d }; t += d + (s.pause ?? 0.45); return c; });
+  return { key, src: null, duration: t, cues: withTraderModeCue(key, cues) };
+}
+const capEl = () => document.getElementById("caption");
+narrator.on((e) => {
+  if (e.type === "caption") { const c = capEl(); if (!c) return; c.textContent = e.text; c.classList.toggle("on", !!e.text); }
+  if (e.type === "cue" || e.type === "end") updateChrome();
+});
+
 /* ---------- beats ---------- */
 const BEATS = [{ kind: "hero", id: "intro" }];
-CHAPTERS.forEach((ch, ci) => ch.beats.forEach((b, bi) => BEATS.push({ ...b, ch, ci, bi })));
-BEATS.push({ kind: "end", id: "end" });
+// No Try-it steps: with Play on, each demo flows straight into the next chapter. bi keeps the beat index the narration keys use.
+CHAPTERS.forEach((ch, ci) => ch.beats.forEach((b, bi) => { if (b.kind !== "try") BEATS.push({ ...b, ch, ci, bi }); }));
+BEATS.push({ kind: "end", id: "end", audio: "end" });
 
-const P = { i: 0, playing: true, runId: 0, demoDone: false, interacted: false, mem: {}, holdTimer: null };
+const P = { boot: true, i: 0, playing: true, runId: 0, demoDone: false, interacted: false, mem: {}, holdTimer: null };
 const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 let reduced = reduceMQ.matches || localStorage.getItem("tmg-reduced") === "1";
 director.reduced = reduced;
@@ -90,10 +151,35 @@ function renderStory(b) {
 function highlightStep(i) {
   storyEl.querySelectorAll(".story-in:last-child .steps li").forEach((li) => li.classList.toggle("on", +li.dataset.step === i));
 }
+/* Grot ladder panel. While Grot runs it follows the live run. Before it starts, it plays the same rules on a loop,
+   so the panel is never a static grid. */
+let ladderPreview = null;
+function stopLadderPreview() { if (ladderPreview) { clearTimeout(ladderPreview.t); ladderPreview = null; } }
 function updateVisual() {
-  const v = document.getElementById("visual"); if (!v) return;
-  const g = M.activeTab(store.s);
-  v.innerHTML = g && g.type === "grot" ? ladderVisual(g) : "";
+  const v = document.getElementById("visual");
+  const g = v && M.activeTab(store.s);
+  if (!v || !g || g.type !== "grot") { stopLadderPreview(); if (v) v.innerHTML = ""; return; }
+  const live = g.running || (g.hist && g.hist.length);
+  if (live) { stopLadderPreview(); v.innerHTML = ladderVisual(g); return; }
+  const sig = `${g.side}|${g.start}|${g.step}|${g.sq}|${g.qty}`;
+  if (ladderPreview && ladderPreview.sig === sig) return;
+  stopLadderPreview();
+  const path = M.grotPath(g.start, g.step), pts = [];
+  for (let i = 1; i < path.length; i++) for (let k = 0; k < 4; k++) pts.push(M.tick(path[i - 1] + (path[i] - path[i - 1]) * (k / 4)));
+  pts.push(path[path.length - 1]);
+  const fresh = () => ({ ...g, fills: [], hist: [], running: true, pathIdx: 0, price: g.start + 1.2 });
+  const lp = (ladderPreview = { sig, pg: fresh(), i: 0, t: 0 });
+  if (reduced) { pts.forEach((p) => grotApply(lp.pg, p)); v.innerHTML = ladderVisual(lp.pg); return; }
+  const step = () => {
+    if (ladderPreview !== lp) return;
+    const vv = document.getElementById("visual"); if (!vv) return stopLadderPreview();
+    if (lp.i >= pts.length) { lp.t = setTimeout(() => { if (ladderPreview !== lp) return; lp.pg = fresh(); lp.i = 0; step(); }, 2200); return; }
+    grotApply(lp.pg, pts[lp.i++]);
+    vv.innerHTML = ladderVisual(lp.pg);
+    lp.t = setTimeout(step, 240);
+  };
+  v.innerHTML = ladderVisual(lp.pg);
+  lp.t = setTimeout(step, 500);
 }
 
 /* ---------- notes ---------- */
@@ -125,6 +211,8 @@ async function go(i, opts = {}) {
   const runId = ++P.runId;
   clearTimeout(P.holdTimer);
   director.cancel();
+  if (!(from === 0 && i === 1)) narrator.stop(); // the opening's tail may finish under the revolve
+  P.directorActive = false;
   store.clearTimers();
   const revolve = from === 0 && i === 1 && !reduced && !opts.instant;
   if (revolve) {
@@ -146,17 +234,31 @@ async function go(i, opts = {}) {
   renderNotes(b);
   updateChrome();
   if (revolve) { await revolveHalf(false); if (runId !== P.runId) return; }
+  narrator.stop();
   if (b.kind === "hero") { runHero(runId); return; }
+  // Narrated beats: the narrator starts with the scene and its clock drives the script's cues.
+  let narrated = false;
+  if (b.audio) {
+    const tr = await trackFor(b.audio);
+    if (runId !== P.runId) return;
+    if (tr) { narrator.load(tr); narrator.setCinematic(false); narrator.play(0); narrated = true; }
+  }
+  const narrationDone = () => narrated ? narrator.until(narrator.track ? narrator.track.duration : 0, { get dead() { return runId !== P.runId; } }).catch(() => {}) : Promise.resolve();
   if (b.kind === "demo" && b.run) {
+    P.directorActive = true;
     const res = await director.run(b.run);
+    P.directorActive = false;
+    narrator.gateAt(null); // scene finished: let any remaining line play out
     if (runId !== P.runId) return;
     P.demoDone = res.done;
     if (res.done) highlightStep(-1);
-    if (res.done) hold(reduced ? 1200 : 1600, runId);
+    if (res.done) { await narrationDone(); if (runId !== P.runId) return; hold(reduced ? 1000 : 1200, runId); }
   } else if (b.kind === "intro") {
-    hold(Math.max(5200, (b.ch.moment.length + b.ch.friction.length) * 42), runId);
+    if (narrated) { await narrationDone(); if (runId === P.runId) hold(900, runId); }
+    else hold(Math.max(5200, (b.ch.moment.length + b.ch.friction.length) * 42), runId);
   } else if (b.kind === "try") {
-    hold(9000, runId, true);
+    if (narrated) { await narrationDone(); if (runId === P.runId) hold(7000, runId, true); }
+    else hold(9000, runId, true);
   }
 }
 function hold(ms, runId, isTry) {
@@ -165,9 +267,11 @@ function hold(ms, runId, isTry) {
   P.holdTimer = setTimeout(() => {
     if (runId !== P.runId || !P.playing) return;
     if (isTry && P.interacted) return; // viewer is trying it; wait for them
-    next();
+    autoNext();
   }, ms);
 }
+// Autoplay flows from each demo straight into the next chapter. Try-it steps stay one arrow press away.
+function autoNext() { let j = P.i + 1; while (BEATS[j] && BEATS[j].kind === "try") j++; go(j); }
 const next = () => go(P.i + 1);
 const prev = () => {
   // Previous jumps to the start of the beat if a demo is part-way, else to the previous beat.
@@ -179,13 +283,16 @@ function setPlaying(on) {
   updateChrome();
   const b = BEATS[P.i];
   if (on) {
-    if (b.kind === "demo" && !P.demoDone) go(P.i);
-    else if (b.kind === "hero") { if (!heroRunning) go(P.i); }
-    else if (b.kind !== "end") hold(900, P.runId);
-    director.resume();
+    // Resume where it stopped: voice and animation continue together.
+    if (P.directorActive || (b.kind === "hero" && heroRunning)) { director.resume(); narrator.resume(); if (b.kind === "hero" && narrator.sound && SFX.on && introBed.currentTime > 0 && !introBed.ended) introBed.play().catch(() => {}); }
+    else if (b.kind === "demo" && !P.demoDone) go(P.i);
+    else if (b.kind === "hero") go(P.i);
+    else if (b.kind !== "end") { narrator.resume(); hold(900, P.runId); }
   } else {
     clearTimeout(P.holdTimer);
     director.pause();
+    narrator.pause();
+    bedStop();
   }
 }
 
@@ -194,7 +301,8 @@ $("#phone").addEventListener("pointerdown", (e) => {
   if (!e.isTrusted) return;
   const b = BEATS[P.i];
   P.interacted = true;
-  if (b.kind === "demo" && !P.demoDone) { director.cancel(); store.clearTimers(); P.demoDone = true; toast("You are in control. Press Play to replay this step."); }
+  if (b.kind === "demo" && !P.demoDone) { director.cancel(); store.clearTimers(); narrator.stop(); P.directorActive = false; P.demoDone = true; toast("You are in control. Press Play to replay this step."); }
+  if (b.kind === "try") narrator.stop(); // Try it: guided voice and animation stop together
   if (P.playing && b.kind !== "try") { setPlaying(false); }
   if (b.kind === "try") { clearTimeout(P.holdTimer); const st = $("#try-status"); if (st && !st.classList.contains("ok")) st.textContent = "Go ahead. Next is there when you are ready."; }
 }, true);
@@ -234,7 +342,7 @@ function updateChrome() {
     const cur = (ci != null && b.ci === ci) || (sg.dataset.i != null && +sg.dataset.i === P.i);
     const done = ci != null ? b.ci != null && ci < b.ci || b.kind === "end" : sg.classList.contains("intro") && P.i > 0;
     sg.classList.toggle("cur", cur); sg.classList.toggle("done", !!done);
-    if (cur && ci != null) { const beats = b.ch.beats.length; sg.style.setProperty("--p", ((b.bi + 1) / beats).toFixed(3)); }
+    if (cur && ci != null) { const beats = b.ch.beats.filter((x) => x.kind !== "try").length; sg.style.setProperty("--p", ((b.bi + 1) / beats).toFixed(3)); }
   });
   $("#btn-motion").setAttribute("aria-pressed", reduced);
 }
@@ -246,7 +354,7 @@ $("#btn-play").onclick = () => setPlaying(!P.playing);
 $("#btn-next").onclick = () => next();
 $("#btn-prev").onclick = () => prev();
 $("#btn-replay").onclick = () => replayChapter();
-$("#btn-restart").onclick = () => { P.playing = true; go(0); };
+$("#btn-restart").onclick = () => { P.playing = true; P.boot = true; gestured = false; go(0); }; // Restart: boot screen, then language and sound again
 $("#btn-menu").onclick = () => toggleMenu();
 $("#btn-notes").onclick = () => toggleNotes();
 $("#btn-full").onclick = () => fullscreen();
@@ -260,11 +368,12 @@ $("#notes-close").onclick = () => toggleNotes(false);
 function fullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
 document.addEventListener("keydown", (e) => {
-  if (e.target.closest("input, textarea")) return;
+  const tgt = e.target instanceof Element ? e.target : document.body;
+  if (tgt.closest("input, textarea")) return;
   const k = e.key;
   if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); next(); }
   else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); prev(); }
-  else if (k === " " && !e.target.closest("button")) { e.preventDefault(); setPlaying(!P.playing); }
+  else if (k === " " && !tgt.closest("button")) { e.preventDefault(); setPlaying(!P.playing); }
   else if (k === "r" || k === "R") replayChapter();
   else if (k === "Home") { P.playing = true; go(0); }
   else if (k === "End") go(BEATS.length - 1);
@@ -300,6 +409,7 @@ function heroState(s) {
 }
 function heroCancel(keepPhone) {
   if (heroTok) heroTok.dead = true; heroRunning = false;
+  heroEl.querySelector(".h-gate").hidden = true; // a cancelled start screen never lingers under the next one
   document.body.classList.remove("hero-on", "hero-exploded");
   heroEl.querySelectorAll("*").forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
   heroEl.querySelector(".xstage").innerHTML = "";
@@ -363,69 +473,175 @@ function buildPlanes() {
   xs.appendChild(group);
   return group;
 }
+/* ---------- boot: a short technical load before the intro. Every status is a real load result. ---------- */
+function mediaReady(src) {
+  return new Promise((res) => {
+    const a = typeof src === "string" ? Object.assign(new Audio(), { preload: "auto", src }) : src;
+    if (a.readyState >= 3) return res("ok");
+    const done = (v) => () => { a.removeEventListener("canplaythrough", ok); a.removeEventListener("error", bad); res(v); };
+    const ok = done("ok"), bad = done("missing");
+    a.addEventListener("canplaythrough", ok); a.addEventListener("error", bad);
+    if (a.preload !== "auto") a.preload = "auto";
+    if (typeof src === "string") { try { a.load(); } catch (_) {} } // never reset the shared intro element
+    setTimeout(done("slow"), 5000);
+  });
+}
+async function runBoot(dead) {
+  const boot = $("#boot"), log = boot.querySelector(".b-log"), arc = boot.querySelector(".b-arc"),
+    bar = boot.querySelector(".b-bar i"), pct = boot.querySelector(".b-pct"), hud = stage.querySelector(".hud");
+  const MIN = reduced ? 300 : 2200;
+  const hi = LANG === "hi";
+  const steps = [
+    { l: "Interface", run: () => document.fonts.ready.then(() => "ok") },
+    { l: hi ? "आवाज़ / हिंदी" : "Voice / English", lang: hi ? "hi" : "en",
+      run: async () => { const t = await trackFor("opening"); if (!t || !t.src) return "captions"; return mediaReady(t.src); } },
+    { l: "Intro sound", run: () => mediaReady(introBed) },
+    { l: "Chapter 01", run: () => trackFor("enter-0").then((t) => (t ? "ok" : "captions")) },
+  ];
+  const LABEL = { ok: "Ready", captions: "Captions", slow: "Slow link", missing: "Captions" };
+  log.innerHTML = steps.map((s, k) => `<li><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="l"${s.lang === "hi" ? ' lang="hi"' : ""}>${esc(s.l)}</span><span class="s">Loading</span></li>`).join("");
+  const rows = [...log.children];
+  boot.hidden = false; boot.style.opacity = "";
+  if (hud) hud.classList.add("hud-boot");
+  let doneN = 0, shown = 0;
+  const t0 = performance.now();
+  steps.forEach((s, k) => s.run().catch(() => "missing").then((v) => {
+    doneN++; rows[k].classList.add(v === "ok" ? "ok" : "warn"); rows[k].querySelector(".s").textContent = LABEL[v] || "Ready";
+  }));
+  rows.forEach((r, k) => r.animate([{ opacity: 0, transform: "translateX(-8px)" }, { opacity: 1, transform: "none" }], { duration: reduced ? 1 : 360, delay: reduced ? 0 : 200 + k * 140, fill: "both", easing: "cubic-bezier(.16,1,.3,1)" }));
+  // Progress follows real completions, eased, and never finishes before the minimum boot time.
+  await new Promise((res, rej) => {
+    const tick = () => {
+      if (dead()) return rej(CANCEL);
+      const el = performance.now() - t0;
+      const target = Math.min((doneN / steps.length) * 100, (el / MIN) * 100);
+      shown += (target - shown) * 0.18 + (target > shown ? 0.4 : 0);
+      shown = Math.min(shown, target);
+      const v = Math.round(shown);
+      bar.style.width = v + "%"; arc.style.strokeDasharray = `${v} 100`; pct.textContent = String(v).padStart(3, "0") + "%";
+      if (doneN === steps.length && el >= MIN && v >= 100) return res();
+      setTimeout(tick, 30);
+    };
+    tick();
+  }).finally(() => { if (dead()) { boot.hidden = true; if (hud) hud.classList.remove("hud-boot"); } });
+  // Hand over: the boot dissolves, the frame settles, the choice rises into the same spot.
+  await new Promise((r) => setTimeout(r, reduced ? 0 : 260));
+  const out = boot.animate([{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(6px)", transform: "scale(1.02)" }], { duration: reduced ? 1 : 520, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+  if (hud) hud.classList.remove("hud-boot");
+  await Promise.race([out.finished.catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
+  boot.hidden = true; out.cancel();
+}
 async function runHero(runId) {
   const tok = (heroTok = { dead: false }); heroRunning = true;
   document.body.classList.add("hero-on");
-  const W = (ms) => new Promise((res, rej) => { let left = ms, last = performance.now(); const loop = () => { if (tok.dead) return rej(CANCEL); const n = performance.now(); if (P.playing) left -= n - last; last = n; if (left <= 0) return res(); setTimeout(loop, 30); }; setTimeout(loop, 30); });
-  const A = (el, kf, o) => el.animate(kf, { duration: reduced ? 1 : o.duration, delay: reduced ? 0 : o.delay || 0, easing: o.easing || "cubic-bezier(.16,1,.3,1)", fill: "both" });
-  const label = heroEl.querySelector(".h-label"), problem = heroEl.querySelector(".h-problem"), title = heroEl.querySelector(".h-title"), sub = heroEl.querySelector(".h-sub"), cta = heroEl.querySelector(".h-cta");
+  const label = heroEl.querySelector(".h-label"), problem = heroEl.querySelector(".h-problem"), brand = heroEl.querySelector(".h-brand"),
+    title = heroEl.querySelector(".h-title"), sub = heroEl.querySelector(".h-sub"), cta = heroEl.querySelector(".h-cta"), gate = heroEl.querySelector(".h-gate");
   const phone = $(".phone-area");
   const flat = reduced || stage.classList.contains("narrow");
+  const A = (el, kf, o) => el.animate(kf, { duration: reduced ? 1 : o.duration, delay: reduced ? 0 : o.delay || 0, easing: o.easing || "cubic-bezier(.16,1,.3,1)", fill: "both" });
+  const dead = () => tok.dead || runId !== P.runId;
+  const W = (ms) => new Promise((res, rej) => { let left = ms, last = performance.now(); const loop = () => { if (dead()) return rej(CANCEL); const n = performance.now(); if (P.playing) left -= n - last; last = n; if (left <= 0) return res(); setTimeout(loop, 30); }; setTimeout(loop, 30); });
+  const at = (id) => { tok.reason = CANCEL; return narrator.at(id, tok); };
+  const after = (id, extra = 0) => { const q = narrator.cueById(id); tok.reason = CANCEL; return q ? narrator.until(q.end + extra, tok) : Promise.resolve(); };
   try {
-    [label, problem, title, sub, cta].forEach((n) => (n.style.opacity = 0));
+    [label, problem, brand, title, sub, cta].forEach((n) => (n.style.opacity = 0));
+    cta.style.visibility = "hidden";
     phone.style.opacity = 0;
-    await W(120);
-    // 1. The problem, stated once.
-    label.style.opacity = 1; decode(label, "CHOICE FINX / APP", reduced ? 1 : 650);
-    A(problem, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 640, delay: 120 });
-    await W(700);
-    // 2. Product fragments: the real screen's three regions, apart.
-    const group = (xgroup = buildPlanes());
-    if (!group) { phone.style.opacity = ""; } else {
-      const planes = [...group.children];
-      if (flat) {
-        planes.forEach((p, k) => A(p, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: k * 140 }));
-        await W(1400);
-      } else {
-        document.body.classList.add("hero-exploded");
-        group._base = "translateX(-240px) translateY(0px) rotateX(14deg) rotateY(-28deg) rotateZ(2.5deg) scale(.78)";
-        group.style.transform = group._base;
-        planes.forEach((p, k) => {
-          p.style.transform = `translate3d(0, ${p._dy}px, ${p._z}px)`;
-          A(p, [{ opacity: 0, transform: `translate3d(0, ${p._dy + 30}px, ${p._z - 60}px)` }, { opacity: 1, transform: `translate3d(0, ${p._dy}px, ${p._z}px)` }], { duration: 700, delay: k * 160 });
-        });
-        window.addEventListener("pointermove", heroParallax);
-        await W(2300);
-        // 3. Lock: planes align into the actual App screen.
-        window.removeEventListener("pointermove", heroParallax);
-        A(problem, [{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 300, easing: "ease-in" });
-        const from = group.style.transform;
-        group.style.transform = "none";
-        A(group, [{ transform: from }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.65,0,.15,1)" });
-        planes.forEach((p, k) => {
-          const f = p.style.transform; p.style.transform = "none";
-          A(p, [{ transform: f }, { transform: "translate3d(0,0,0)" }], { duration: 1000, delay: 80 + k * 70, easing: "cubic-bezier(.65,0,.15,1)" });
-          A(p.querySelector(".xtag"), [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: 700 });
-        });
-        await W(1250);
+    // First load and Restart: the boot screen loads the real assets, then hands over to the choice.
+    if (P.boot) { P.boot = false; await runBoot(dead); }
+    // Sound needs one tap from the viewer. Offer it once; silent viewing gets the same timeline with captions.
+    let trP = null;
+    if (!gestured) {
+      gate.hidden = false;
+      A(gate, [{ opacity: 0, transform: "translateY(12px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 560 });
+      const choice = await new Promise((res, rej) => {
+        const done = (v) => () => res(v);
+        gate.querySelector("[data-sound=on]").onclick = done(true);
+        gate.querySelector("[data-sound=off]").onclick = done(false);
+        const poll = () => { if (dead()) return rej(CANCEL); setTimeout(poll, 100); }; poll();
+      });
+      gestured = true;
+      narrator.setSound(choice);
+      if (choice && !SFX.on) SFX.set(true); // "Start with sound" means the whole soundtrack, intro sound included
+      updateChrome();
+      // No hard cut: the choice dissolves while the opening loads, then a short breath before the first sound.
+      trP = trackFor("opening");
+      const out = A(gate, [{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translateY(-10px) scale(.985)", filter: "blur(4px)" }], { duration: 460, easing: "cubic-bezier(.4,0,.2,1)" });
+      await Promise.race([out.finished.catch(() => {}), new Promise((r) => setTimeout(r, 700))]);
+      gate.hidden = true; out.cancel();
+      await W(160);
+    }
+    const tr = await (trP || trackFor("opening"));
+    if (dead()) throw CANCEL;
+    narrator.load(tr); narrator.setCinematic(VOICE !== "c2"); // c2 already carries its treatment
+    if (narrator.sound && SFX.on) {
+      const l1 = narrator.cueById("l1");
+      introBed.currentTime = Math.max(0, BED_FIRST_WORD - (l1 ? l1.start : BED_FIRST_WORD));
+      introBed.play().catch(() => {});
+    }
+    narrator.play(0);
+    label.style.opacity = 1; decode(label, "CHOICE FINX / APP", reduced ? 1 : 700);
+    const group = (xgroup = flat ? null : buildPlanes()); // narrow and reduced motion: no floating layers over the title
+    const planes = group ? [...group.children] : [];
+    planes.forEach((p) => (p.style.opacity = 0));
+    if (group && !flat) {
+      document.body.classList.add("hero-exploded");
+      group._base = "translateX(-240px) translateY(0px) rotateX(14deg) rotateY(-28deg) rotateZ(2.5deg) scale(.78)";
+      group.style.transform = group._base;
+      planes.forEach((p) => (p.style.transform = `translate3d(0, ${p._dy}px, ${p._z}px)`));
+      window.addEventListener("pointermove", heroParallax);
+    }
+    // "Welcome to the next generation of trading": the first product layer, revealed by a narrow light sweep.
+    await at("l1");
+    problem.textContent = "The next generation of trading.";
+    A(problem, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 620 });
+    if (planes[1]) {
+      planes[1].style.opacity = 1;
+      const sc = planes[1].querySelector(".xplane");
+      A(sc, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)" });
+      const beam = document.createElement("i"); beam.className = "xbeam"; planes[1].appendChild(beam);
+      A(beam, [{ left: "-4%" }, { left: "102%" }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)" });
+      A(planes[1].querySelector(".xtag"), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 900 });
+    }
+    // The pause: the remaining layers come into view.
+    await after("l1", 0.2);
+    [planes[0], planes[2]].forEach((p, k) => { if (!p) return; p.style.opacity = 1; A(p, [{ opacity: 0, transform: `${p.style.transform} translateY(${k ? 30 : -30}px)` }, { opacity: 1, transform: p.style.transform || "none" }], { duration: 700, delay: k * 160 }); });
+    // "Welcome to FinX": the brand resolves.
+    await at("finx");
+    A(problem, [{ opacity: 1 }, { opacity: 0, transform: "translateY(-12px)" }], { duration: 280, easing: "ease-in" });
+    brand.style.opacity = 1;
+    A(brand.querySelector("img"), [{ opacity: 0, transform: "scale(.6) rotate(-12deg)" }, { opacity: 1, transform: "none" }], { duration: 640 });
+    decode(brand.querySelector("span"), "FinX", reduced ? 1 : 520);
+    // "Trader Mode": the interface assembles in silence. No accent or tail on the words (product decision, 7 Dec).
+    await at("tm");
+    window.removeEventListener("pointermove", heroParallax);
+    A(brand, [{ opacity: 1 }, { opacity: 0, transform: "translateY(-14px)" }], { duration: 300, easing: "ease-in" });
+    if (group) {
+      if (!flat) {
+        const from = group.style.transform; group.style.transform = "none";
+        A(group, [{ transform: from }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.65,0,.15,1)" });
+        planes.forEach((p, k) => { const f = p.style.transform; p.style.transform = "none"; A(p, [{ transform: f }, { transform: "translate3d(0,0,0)" }], { duration: 820, delay: k * 60, easing: "cubic-bezier(.65,0,.15,1)" }); });
       }
+      planes.forEach((p) => A(p.querySelector(".xtag"), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 500 }));
+      title.style.opacity = 1;
+      [...title.children].forEach((s, k) => A(s, [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 120 + k * 110 }));
+      await W(flat ? 400 : 960);
       phone.style.opacity = "";
       A(phone, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
       A(group, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 140 });
       document.body.classList.remove("hero-exploded");
-      phone.classList.add("locked");
-      setTimeout(() => phone.classList.remove("locked"), 900);
-    }
-    if (flat) A(problem, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
-    // 4. The name, then the way in.
-    title.style.opacity = 1;
-    [...title.children].forEach((s, k) => A(s, [{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 720, delay: k * 110 }));
-    A(sub, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 380 });
-    A(cta, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 620 });
-    await W(4200);
+      phone.classList.add("locked"); setTimeout(() => phone.classList.remove("locked"), 900);
+    } else { phone.style.opacity = ""; title.style.opacity = 1; }
+    // Hold the finished product, then move into chapter 1.
+    A(sub, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 200 });
+    cta.style.visibility = "";
+    A(cta, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 420 });
+    await after("tm", 1.8);
+    await W(1600);
     if (runId === P.runId && P.playing) next();
   } catch (e) { if (e !== CANCEL) console.error(e); }
-  finally { heroRunning = false; phone.style.opacity = ""; }
+  // Only the current run may clean up. An older run cancelled by Restart must not reveal the phone over the new start screen.
+  finally { if (heroTok === tok) { heroRunning = false; bedStop(); phone.style.opacity = ""; heroEl.querySelector(".h-cta").style.visibility = ""; } }
 }
 heroEl.querySelector(".h-cta").addEventListener("click", () => next());
 $("#hero-skip").addEventListener("click", () => next());
@@ -434,8 +650,18 @@ $("#hero-skip").addEventListener("click", () => next());
 // Autoplay starts paused when the guide is opened on a chapter link, so the viewer is not rushed.
 const start = parseHash();
 if (start > 0) P.playing = false;
-go(start);
-window.__guide = { go, BEATS, store, director, P };
+// A refresh on a chapter link also gets the boot screen, then opens that chapter.
+if (start > 0 && !new URLSearchParams(location.search).has("evals")) { P.boot = false; queueMicrotask(() => runBoot(() => false).then(() => go(start))); } // after the HUD mounts
+else go(start);
+// Browsers hold audio until the first tap. On a fresh page that skipped the start screen, the first tap or key
+// turns the voice on where the scene already is, instead of leaving it on captions only.
+const unlockVoice = () => {
+  if (!narrator.sound || !narrator.failed || !narrator.track || !narrator.playing) return;
+  narrator.failed = false; narrator.play(narrator.time);
+};
+window.addEventListener("pointerdown", unlockVoice, true);
+window.addEventListener("keydown", unlockVoice, true);
+window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed };
 if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => m.run(window.__guide));
 
 /* Region marker: names the product area in view, so the HUD label always means something. */
@@ -452,4 +678,43 @@ function updateRegion() {
 }
 updateRegion();
 const origRender = store.render.bind(store);
-store.render = (f) => { origRender(f); updateRegion(); };
+store.render = (f) => { origRender(f); updateRegion(); updateVisual(); }; // timer-driven renders (Grot run) refresh the ladder too
+
+/* ---------- sound controls ---------- */
+function syncSoundChrome() {
+  const v = $("#btn-voice"), cc = $("#btn-cc"), fxb = $("#btn-sfx");
+  if (v) { v.textContent = narrator.sound ? (narrator.playing ? "Voice on" : "Voice on") : "Voice off"; v.setAttribute("aria-pressed", narrator.sound); }
+  if (cc) cc.setAttribute("aria-pressed", narrator.captionsOn);
+  if (fxb) fxb.setAttribute("aria-pressed", SFX.on);
+  const lb = $("#btn-lang");
+  if (lb) { lb.textContent = LANG === "hi" ? "हिंदी" : "EN"; lb.setAttribute("lang", LANG === "hi" ? "hi" : "en"); }
+  document.querySelectorAll(".h-lang [data-lang]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === LANG)));
+  document.body.dataset.lang = LANG;
+}
+/* Switching language restarts the current scene so voice, captions and demo stay in step. */
+function setLang(l, restart = true) {
+  if (l === LANG) return;
+  LANG = l; localStorage.setItem("tmg-lang", l);
+  syncSoundChrome();
+  if (restart && BEATS[P.i].kind !== "hero") go(P.i);
+}
+document.querySelectorAll(".h-lang [data-lang]").forEach((b) => (b.onclick = () => setLang(b.dataset.lang, false)));
+$("#btn-lang").onclick = () => { setLang(LANG === "hi" ? "en" : "hi"); toast(LANG === "hi" ? "Narration in Hindi." : "Narration in English."); };
+$("#btn-voice").onclick = () => { gestured = true; narrator.setSound(!narrator.sound); syncSoundChrome(); toast(narrator.sound ? "Voice on." : "Voice off. Captions continue."); };
+$("#btn-cc").onclick = () => { narrator.setCaptions(!narrator.captionsOn); syncSoundChrome(); };
+$("#btn-sfx").onclick = () => { SFX.set(!SFX.on); if (!SFX.on) bedStop(); syncSoundChrome(); if (SFX.on) SFX.tick(); };
+narrator.on(() => syncSoundChrome());
+syncSoundChrome();
+
+/* ---------- ambient HUD: always on, shows only real state ---------- */
+mountHUD(stage);
+function syncHUD() {
+  const b = BEATS[P.i];
+  const voice = !narrator.sound ? "off" : !narrator.track ? "on" : narrator.playing ? "speaking" : "paused";
+  if (b.ch) setHUDState({ chapter: b.ci + 1, total: CHAPTERS.length, scene: b.bi + 1, scenes: b.ch.beats.filter((x) => x.kind !== "try").length, voice });
+  else setHUDState({ chapter: null, label: b.kind === "end" ? "Wrap-up" : "Intro", scene: null, scenes: null, voice });
+}
+narrator.on(() => syncHUD());
+const _updateChrome = updateChrome;
+setInterval(syncHUD, 500);
+syncHUD();

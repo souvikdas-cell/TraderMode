@@ -1,0 +1,39 @@
+{
+ "id": "v1hi/rising-fast-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 24.978,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Index चुनिए। NIFTY, या SENSEX।",
+   "start": 0.3,
+   "end": 3.598
+  },
+  {
+   "id": "s2",
+   "text": "यह list हर पंद्रह सेकंड में refresh होती है।",
+   "start": 4.348,
+   "end": 7.561
+  },
+  {
+   "id": "s3",
+   "text": "यह बताता है कि पिछले पाँच मिनट में index कितना चला।",
+   "start": 8.311,
+   "end": 12.292
+  },
+  {
+   "id": "s4",
+   "text": "हर row एक option है, पिछले पाँच मिनट का उसका rise, और उसका price।",
+   "start": 13.042,
+   "end": 17.651
+  },
+  {
+   "id": "s5",
+   "text": "Row पर tap कीजिए। वह option Trader Mode में खुल जाता है, trade के लिए तैयार।",
+   "start": 18.401,
+   "end": 24.328
+  }
+ ]
+}

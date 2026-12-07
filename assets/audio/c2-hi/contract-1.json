@@ -1,0 +1,39 @@
+{
+ "id": "v1hi/contract-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 21.942,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Buy button बताता है कि एक lot कितने का है।",
+   "start": 0.3,
+   "end": 3.288
+  },
+  {
+   "id": "s2",
+   "text": "एक strike ऊपर। Order से पहले ही cost बदल जाती है।",
+   "start": 4.038,
+   "end": 8.453
+  },
+  {
+   "id": "s3",
+   "text": "Chart और tab, नए strike के साथ चलते हैं।",
+   "start": 9.203,
+   "end": 12.113
+  },
+  {
+   "id": "s4",
+   "text": "Weekly और monthly options के लिए, expiry पर tap कीजिए।",
+   "start": 12.863,
+   "end": 16.981
+  },
+  {
+   "id": "s5",
+   "text": "एक चुनिए। सब कुछ update हो जाता है।",
+   "start": 17.731,
+   "end": 21.292
+  }
+ ]
+}

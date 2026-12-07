@@ -264,50 +264,62 @@ export const CHAPTERS = [
     note: "Lead with this feature. Ask: where do you exit if it goes wrong? Then show that Trader Mode places that exit for them. Define target (price to book profit) and stop loss (price to cap loss). Stress that a stop loss limits loss but does not guarantee the exit price in fast markets.",
     say: "Set your target and stop loss once. Every order you place from the chart carries them automatically.",
     beats: [
-      { kind: "intro", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
-      { kind: "demo", label: "Set it once", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
+      { kind: "intro", audio: "auto-tgsl-0", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
+      /* Narrated: every step waits on the voice's cue (narration/script.json, track auto-tgsl-1). */
+      { kind: "demo", label: "Set it once", audio: "auto-tgsl-1", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
+        await c.cue("look");
         await c.zoom("chart-top", 1.25, "left");
+        await c.cue("lines");
+        await c.sweep("chart-top");
         await c.say("tgPreview", "Target, before you buy.");
-        await c.wait(2000);
+        await c.cueEnd("lines", -0.6);
         await c.say("slPreview", "Stop loss, before you buy.");
-        await c.wait(2200);
+        await c.cue("chip");
         await c.zoom(null);
-        c.step(0);
-        await c.tap("tgsl-chip", { after: 900 });
-        c.step(1);
+        await c.tap("tgsl-chip", { after: 500 });
+        await c.cue("auto");
         await c.say("tg-auto", "On for every new order.");
-        await c.wait(2400); c.step(2);
+        await c.cue("tg");
         await c.slide("tg-tg-slider", "tgSet", "tg", 10);
         await c.say("tg-tg", "Target +10%.");
-        await c.wait(1500);
+        await c.cue("sl");
         await c.slide("tg-sl-slider", "tgSet", "sl", 5);
         await c.say("tg-sl", "Stop loss -5%.");
-        await c.wait(1500);
+        await c.cue("pts");
         await c.say("tg-pts", "Or set it in points.");
-        await c.wait(2200);
-        await c.tap("tg-save", { after: 900 });
+        await c.cue("save");
+        await c.tap("tg-save", { after: 400 });
+        c.sfx("tick", 1180, 0.06);
         await c.say("tgsl-chip", "Saved for every tab.");
-        await c.wait(2200);
+        await c.cueEnd("save", 0.6);
       } },
-      { kind: "demo", label: "One tap, three orders", setup: (s) => { tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }); s.tgsl = { auto: true, mode: "pct", tg: 10, sl: 5, preview: "BUY" }; }, run: async (c) => {
-        c.step(3);
-        await c.tap("buy", { after: 900 });
+      { kind: "demo", label: "One tap, three orders", audio: "auto-tgsl-2", setup: (s) => { tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }); s.tgsl = { auto: true, mode: "pct", tg: 10, sl: 5, preview: "BUY" }; }, run: async (c) => {
+        await c.cue("buy");
+        await c.tap("buy", { after: 500 });
+        await c.cue("confirm");
         await c.say("confirm-ok", "Bracket included.");
-        await c.wait(2600);
-        await c.tap("confirm-ok", { after: 1100 });
+        await c.cue("ok");
+        await c.tap("confirm-ok", { after: 500 });
+        c.sfx("tick", 990, 0.06);
         await c.zoom("chart-top", 1.25, "left");
+        await c.cue("tgt");
+        // The order becomes its exits: light travels from Buy to each new line.
+        await c.trace("buy", "target-tag");
         const p = c.s.positions[0];
         await c.say("target-tag", `Target order ${p.tgt.toFixed(2)}.`);
-        await c.wait(2600);
+        await c.cue("slo");
+        await c.trace("buy", "sl-tag");
         await c.say("sl-tag", `Stop-loss order ${p.sl.toFixed(2)}.`);
-        await c.wait(2600);
+        await c.cue("orders");
         await c.zoom(null);
-        await c.tap("positions", { after: 700 });
-        await c.tap("ps-orders", { after: 900 });
+        await c.tap("positions", { after: 400 });
+        await c.tap("ps-orders", { after: 500 });
+        await c.cue("three");
+        await c.sweep(".ph-sheet");
         await c.say("ord-tgt", "One tap. Three orders.");
-        await c.wait(3200);
+        await c.cueEnd("three", 0.8);
       } },
-      { kind: "try", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Set your own target and stop loss, save, then Buy and confirm.", check: (s) => s.positions.length > 0 && s.positions[0].tgt != null && s.positions[0].sl != null, success: "Your buy went out with its target and stop loss attached." },
+      { kind: "try", audio: "auto-tgsl-3", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Set your own target and stop loss, save, then Buy and confirm.", check: (s) => s.positions.length > 0 && s.positions[0].tgt != null && s.positions[0].sl != null, success: "Your buy went out with its target and stop loss attached." },
     ],
   },
   /* ------------------------------------------------------------ 8 */
@@ -359,11 +371,22 @@ export const CHAPTERS = [
         await c.wait(2400);
         await c.say("sl-tag", "Loss at stop loss.");
         await c.wait(2400); c.step(2);
-        await c.unsay();
+        // Drag the target: the callout names the gesture, the voice explains it, then the line moves.
         const p = c.s.positions[0];
-        await c.drag("target", p.tgt + (p.tgt - p.avg) * 0.5);
-        await c.say("target-tag", `Dragged to ${c.s.positions[0].tgt.toFixed(2)}.`);
-        await c.wait(2600);
+        await c.say("target-tag", "Hold the handle. Drag up.");
+        await c.wait(1600);
+        await c.unsay();
+        await c.drag("target", p.tgt + (p.tgt - p.avg) * 0.5, { dur: 1500 });
+        await c.say("target-tag", `Target ${c.s.positions[0].tgt.toFixed(2)}. Profit updated.`);
+        await c.wait(2400);
+        // Drag the stop loss up towards entry: the possible loss shrinks.
+        await c.say("sl-tag", "Drag the stop loss up.");
+        await c.wait(1600);
+        await c.unsay();
+        const q = c.s.positions[0];
+        await c.drag("sl", q.sl + (q.avg - q.sl) * 0.5, { dur: 1500 });
+        await c.say("sl-tag", "Smaller possible loss.");
+        await c.wait(2400);
         await c.zoom(null); c.step(3);
         await c.tap("sl-edit", { after: 800 });
         await c.say("mod-plus", "Or edit the price.");
@@ -634,4 +657,6 @@ const TRY = {
 CHAPTERS.forEach((c) => {
   const s = SHORT[c.id]; if (s) { c.m = s[0]; c.f = s[1]; c.b = s[2]; }
   const t = c.beats.find((b) => b.kind === "try"); if (t && TRY[c.id]) t.prompt = TRY[c.id];
+  // Narration track per scene: <chapter id>-<beat index> (narration/chapters.json). A missing track means a silent scene.
+  c.beats.forEach((b, i) => { if (b.kind === "try") delete b.audio; else if (!b.audio) b.audio = `${c.id}-${i}`; }); // no "Your turn" voice: it broke the flow
 });

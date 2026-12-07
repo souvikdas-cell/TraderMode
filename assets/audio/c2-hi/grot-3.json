@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/grot-3",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 4.915,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। Step बदलिए, फिर start कीजिए।",
+   "start": 0.3,
+   "end": 4.365
+  }
+ ]
+}

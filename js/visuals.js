@@ -27,6 +27,7 @@ export function ladderVisual(g) {
   if (hist.length > 1) {
     s += `<path d="${hist.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p).toFixed(1)}`).join("")}" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`;
     const last = hist[hist.length - 1];
+    s += `<circle class="lv-pulse" cx="${x(hist.length - 1)}" cy="${y(last)}" r="5" fill="none" stroke="${ink}"/>`;
     s += `<circle cx="${x(hist.length - 1)}" cy="${y(last)}" r="5" fill="${ink}"/>`;
   }
   g.fills.forEach((f, k) => {
@@ -34,9 +35,9 @@ export function ladderVisual(g) {
     if (f.status === "booked") {
       const sx = x(f.to), sy = y(f.exit);
       s += `<path d="M${bx},${by} L${sx},${sy}" stroke="${sell}" stroke-width="1.4" stroke-opacity=".5"/>`;
-      s += `<g><circle cx="${sx}" cy="${sy}" r="10" fill="${sell}"/><text x="${sx}" y="${sy + 4}" text-anchor="middle" class="lv-m">S</text></g>`;
+      s += `<g class="${f.to === hist.length - 1 ? "lv-new" : ""}"><circle cx="${sx}" cy="${sy}" r="10" fill="${sell}"/><text x="${sx}" y="${sy + 4}" text-anchor="middle" class="lv-m">S</text></g>`;
     }
-    s += `<g><circle cx="${bx}" cy="${by}" r="10" fill="${buy}"/><text x="${bx}" y="${by + 4}" text-anchor="middle" class="lv-m">B</text></g>`;
+    s += `<g class="${f.ti === hist.length - 1 ? "lv-new" : ""}"><circle cx="${bx}" cy="${by}" r="10" fill="${buy}"/><text x="${bx}" y="${by + 4}" text-anchor="middle" class="lv-m">B</text></g>`;
   });
   const bought = g.fills.length, sold = g.fills.filter((f) => f.status === "booked").length;
   const booked = g.fills.filter((f) => f.status === "booked").reduce((a, f) => a + (f.exitPx - f.entry) * g.qty, 0);

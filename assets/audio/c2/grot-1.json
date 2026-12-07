@@ -1,0 +1,33 @@
+{
+ "id": "v1/grot-1",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 15.839,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Grot is an auto trader. Here, it buys on the way down.",
+   "start": 0.3,
+   "end": 4.254
+  },
+  {
+   "id": "s2",
+   "text": "The first buy happens at the start price.",
+   "start": 5.004,
+   "end": 7.342
+  },
+  {
+   "id": "s3",
+   "text": "It buys again at every step lower.",
+   "start": 8.092,
+   "end": 10.21
+  },
+  {
+   "id": "s4",
+   "text": "And sells each piece once the price rises by the square off distance.",
+   "start": 10.96,
+   "end": 15.189
+  }
+ ]
+}

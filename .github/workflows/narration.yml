@@ -1,0 +1,50 @@
+# Generates narration audio with Kokoro-82M. Runs only on the "narration" branch, so main and any deployment stay untouched.
+# Push a change to narration/*.json (or run it manually) and the job commits MP3s and timing JSON back to the branch.
+name: narration
+on:
+  push:
+    branches: [narration]
+    paths: [narration/*.json, narration/*.py, narration/ACTIVE, .github/workflows/narration.yml]
+  workflow_dispatch:
+    inputs:
+      spec: { description: "Job file under narration/", default: "" }
+concurrency: { group: narration, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile "misaki[en]" 2>&1 | tail -20
+      - name: Generate
+        run: |
+          SPEC="${{ github.event.inputs.spec }}"
+          if [ -z "$SPEC" ]; then SPEC=$(tr '\r\n' '  ' < narration/ACTIVE 2>/dev/null || echo audition.json); fi
+          echo "SPEC=$(echo $SPEC | tr " " "+")" >> $GITHUB_ENV
+          # ACTIVE may list several steps, run in order: a .json job goes to the generator, a name with a .py runs that script.
+          for S in $SPEC; do
+            if [ -f "narration/$S.py" ]; then PYTHONPATH=narration python "narration/$S.py" f1 2>&1 | tee "narration/run-$S.txt"
+            else python narration/generate.py "narration/$S" 2>&1 | grep -v -i warn | tee "narration/run-$S.txt"
+              if [ "$S" = "snippets.json" ]; then python narration/fx.py 2>&1 | tee -a "narration/run-$S.txt"; fi
+            fi
+          done
+      - name: Commit audio
+        if: always()
+        run: |
+          # Lay this run's files over the latest branch so parallel runs never collide.
+          mkdir -p /tmp/out && cp -r assets/audio /tmp/out/ 2>/dev/null; cp narration/run-*.txt /tmp/out/ 2>/dev/null || true
+          git config user.name "narration-bot" && git config user.email "actions@github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin narration && git reset -q --hard origin/narration
+            mkdir -p assets && cp -r /tmp/out/audio assets/ 2>/dev/null; cp /tmp/out/run-*.txt narration/ 2>/dev/null || true
+            git add assets/audio narration/run-*.txt; git commit -q -m "Narration audio ($SPEC)" || exit 0
+            git push -q origin HEAD:narration && exit 0; sleep 6
+          done
+          exit 1

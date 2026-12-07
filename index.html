@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="css/guide.css">
 <link rel="stylesheet" href="css/phone.css">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/boot.css">
 </head>
 <body data-kind="hero">
 <a class="skip-link" href="#story">Skip to guide text</a>
@@ -31,13 +33,45 @@
 
   <section class="hero" id="hero" aria-label="Introduction">
     <div class="h-label" aria-hidden="true">Choice FinX / App</div>
-    <h2 class="h-problem">One trade.<br>Three screens.</h2>
+    <h2 class="h-problem">The next generation of trading.</h2>
+    <div class="h-brand" aria-label="FinX"><img src="assets/brand/finx-mark.svg" alt=""><span>FinX</span></div>
     <div class="h-title" aria-label="Trader Mode"><span>Trader</span><span>Mode</span></div>
     <p class="h-sub">Chart, order and exits on one screen.</p>
     <button class="h-cta btn pri">Start the guide</button>
     <button class="h-skip btn ghost" id="hero-skip">Skip intro</button>
+    <div class="h-gate" hidden>
+      <div class="h-lang" role="radiogroup" aria-label="Narration language">
+        <button role="radio" data-lang="en" aria-checked="true">English</button>
+        <button role="radio" data-lang="hi" aria-checked="false" lang="hi">हिंदी</button>
+      </div>
+      <button class="btn pri" data-sound="on">Start with sound</button>
+      <button class="btn" data-sound="off">Watch without sound</button>
+      <p>Captions show either way.</p>
+    </div>
     <div class="xstage" aria-hidden="true"></div>
   </section>
+
+  <!-- Boot: shown on first load and on Restart. Each status line reflects a real load, never a timer. -->
+  <section class="boot" id="boot" hidden aria-label="Loading the guide" aria-live="polite">
+    <div class="b-core">
+      <div class="b-ring" aria-hidden="true">
+        <svg viewBox="0 0 220 220">
+          <circle class="b-track" cx="110" cy="110" r="96"/>
+          <circle class="b-arc" cx="110" cy="110" r="96" pathLength="100"/>
+          <g class="b-spin"><circle class="b-ticks" cx="110" cy="110" r="106" pathLength="120"/></g>
+          <g class="b-spin2"><path class="b-seg" d="M110 6 A104 104 0 0 1 200 58"/></g>
+        </svg>
+        <img src="assets/brand/finx-mark.svg" alt="">
+      </div>
+      <div class="b-kicker">Choice FinX / System boot</div>
+      <div class="b-title">Trader Mode</div>
+      <div class="b-bar" aria-hidden="true"><i></i></div>
+      <div class="b-pct" aria-hidden="true">000%</div>
+      <ol class="b-log"></ol>
+    </div>
+  </section>
+
+  <div class="caption" id="caption" aria-live="polite"></div>
 
   <aside class="notes" id="notes" aria-label="Branch note"></aside>
   <button class="notes-close" id="notes-close" aria-label="Close branch note">✕</button>
@@ -58,6 +92,10 @@
     </div>
     <div class="progress" id="progress" role="navigation" aria-label="Guide progress"></div>
     <div class="grp">
+      <button id="btn-voice" class="txt" aria-pressed="false" title="Narration voice">Voice off</button>
+      <button id="btn-lang" class="txt" title="Narration language: English or Hindi" aria-label="Narration language">EN</button>
+      <button id="btn-cc" class="ic" aria-pressed="true" aria-label="Captions" title="Captions"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 11a2 2 0 100 2M16 11a2 2 0 100 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button id="btn-sfx" class="ic" aria-pressed="true" aria-label="Sound effects" title="Sound effects"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <button id="btn-menu" class="txt" aria-expanded="false">Chapters</button>
       <button id="btn-notes" class="txt" aria-pressed="false">Branch note</button>
       <button id="btn-link" class="ic" aria-label="Copy link to this chapter" title="Copy chapter link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>

@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/enter-2",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 5.055,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। Enter Trader Mode पर tap कीजिए।",
+   "start": 0.3,
+   "end": 4.505
+  }
+ ]
+}

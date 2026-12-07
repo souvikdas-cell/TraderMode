@@ -50,6 +50,7 @@ export class Director {
     this.anims.forEach((a) => { try { a.cancel(); } catch (_) {} });
     this.anims.clear();
     this.clearCallout(true);
+    this.fx.querySelectorAll(".sweep, .trace").forEach((n) => n.remove());
     this.hidePointer(true);
     this.resetZoom(true);
     this.paused = false;
@@ -75,6 +76,10 @@ export class Director {
   ctx(tok) {
     const D = this;
     const alive = () => { if (tok.dead) throw CANCEL; };
+    let said = 0, spoken = null; // narrated callout count and the line now being spoken
+    // Line k+1 waits until callout k+1 is reached, so the voice never runs ahead of the demo. Line 1 plays freely.
+    const gateNext = () => { const n = D.narrator; if (!n || !n.cueById("s1")) return; const q = n.cueById("s" + Math.max(2, said + 1)); n.gateAt(q ? q.start - 0.15 : null); };
+    gateNext();
     const wait = (ms) => new Promise((res, rej) => {
       let left = ms / D.speed, last = performance.now();
       const loop = () => {
@@ -90,7 +95,14 @@ export class Director {
     const c = {
       store: D.store,
       get s() { return D.store.s; },
-      wait: async (ms) => { alive(); await wait(ms); alive(); },
+      /* After a narrated callout, a wait also lasts until that line is spoken (never shorter than the scripted wait). */
+      wait: async (ms) => {
+        alive();
+        const id = spoken; spoken = null;
+        const q = id && D.narrator && D.narrator.cueById(id);
+        if (q) { tok.reason = CANCEL; await Promise.all([wait(ms), D.narrator.until(q.end + 0.25, tok)]); } else await wait(ms);
+        alive();
+      },
       async move(hit, { dur = 650, dx = 0, dy = 0 } = {}) {
         alive();
         const e = D.el(hit); if (!e) return;
@@ -110,7 +122,20 @@ export class Director {
         await wait(opts.after ?? 450); alive();
       },
       act(a, arg) { alive(); D.store.dispatch(a, arg, "demo"); },
-      async say(hit, text, opts = {}) { alive(); await D.say(hit, text, opts, tok); alive(); },
+      /* Narration-driven timing: wait for the narrator's clock, never a separate timer. */
+      async cue(id) { alive(); if (D.narrator) { tok.reason = CANCEL; await D.narrator.at(id, tok); } alive(); },
+      async cueEnd(id, extra = 0) { alive(); const n = D.narrator, q = n && n.cueById(id); if (q) { tok.reason = CANCEL; await n.until(q.end + extra, tok); } alive(); },
+      sfx(name, ...a) { if (D.sfx && D.sfx[name]) D.sfx[name](...a); },
+      async sweep(hit) { alive(); await D.sweep(hit, tok); alive(); },
+      async trace(from, to, opts) { alive(); await D.trace(from, to, opts || {}, tok); alive(); },
+      /* Narrated scenes (cues s1..sN): callout k appears when line k starts. */
+      async say(hit, text, opts = {}) {
+        alive();
+        const n = D.narrator, id = "s" + ++said;
+        if (n && n.cueById(id)) { gateNext(); tok.reason = CANCEL; await n.at(id, tok); spoken = id; }
+        alive();
+        await D.say(hit, text, opts, tok); alive();
+      },
       async unsay() { alive(); await D.clearCallout(false); alive(); },
       async zoom(hit, z = 1.7, align) { alive(); await D.zoom(hit, z, tok, align); alive(); },
       step(i) { D.story && D.story.step(i); },
@@ -254,6 +279,46 @@ export class Director {
     if (now || this.reduced) { parts.forEach((p) => p.remove()); return; }
     await Promise.all(parts.map((p) => Promise.race([p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }).finished.catch(() => {}), new Promise((r) => setTimeout(r, 400))])));
     parts.forEach((p) => p.remove());
+  }
+
+  /* ---------- light sweep: a narrow band of light crosses a product region ---------- */
+  async sweep(hit, tok) {
+    const e = this.el(hit); if (!e || this.reduced) return;
+    const vp = this.toStage(this.phoneVP.getBoundingClientRect());
+    const r = this.toStage(e.getBoundingClientRect());
+    const L = Math.max(r.x, vp.x), T = Math.max(r.y, vp.y), R = Math.min(r.x + r.w, vp.x + vp.w), B = Math.min(r.y + r.h, vp.y + vp.h);
+    if (R - L < 4 || B - T < 4) return;
+    const box = document.createElement("div"); box.className = "sweep";
+    Object.assign(box.style, { left: L + "px", top: T + "px", width: R - L + "px", height: B - T + "px" });
+    box.innerHTML = "<i></i>";
+    this.fx.appendChild(box);
+    const a = box.firstChild.animate([{ transform: "translateX(-60px) skewX(-18deg)" }, { transform: `translateX(${R - L + 60}px) skewX(-18deg)` }], { duration: 760 / this.speed, easing: "cubic-bezier(.45,0,.2,1)" });
+    await this.track(a);
+    box.remove();
+    if (tok && tok.dead) throw CANCEL;
+  }
+  /* ---------- trace: light travels from a control to the thing it changes ---------- */
+  async trace(fromHit, toHit, { dur = 900 } = {}, tok) {
+    const a = this.el(fromHit), b = this.el(toHit); if (!a || !b || this.reduced) return;
+    const ra = this.toStage(a.getBoundingClientRect()), rb = this.toStage(b.getBoundingClientRect());
+    const x1 = ra.x + ra.w / 2, y1 = ra.y + ra.h / 2, x2 = rb.x + Math.min(rb.w / 2, 60), y2 = rb.y + rb.h / 2;
+    const mx = Math.max(x1, x2) + 70;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "trace");
+    const d = `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    svg.innerHTML = `<path class="t-rail" d="${d}"/><path class="t-beam" d="${d}" pathLength="100"/><circle class="t-dot" r="4"/>`;
+    this.fx.appendChild(svg);
+    const beam = svg.querySelector(".t-beam"), dot = svg.querySelector(".t-dot"), path = svg.querySelector(".t-rail");
+    const len = path.getTotalLength();
+    const an = beam.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: dur / this.speed, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+    const t0 = performance.now();
+    const moveDot = () => { const p = Math.min(1, (performance.now() - t0) / (dur / this.speed)); const e2 = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; const pt = path.getPointAtLength(len * e2); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); if (p < 1 && svg.isConnected) requestAnimationFrame(moveDot); };
+    moveDot();
+    await this.track(an);
+    const out = svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, fill: "forwards" });
+    out.finished.then(() => svg.remove()).catch(() => svg.remove());
+    setTimeout(() => svg.remove(), 600);
+    if (tok && tok.dead) throw CANCEL;
   }
 
   /* ---------- zoom inside the phone ---------- */

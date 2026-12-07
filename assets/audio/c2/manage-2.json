@@ -1,0 +1,15 @@
+{
+ "id": "v1/manage-2",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 4.459,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Drag the green target line higher.",
+   "start": 0.3,
+   "end": 3.909
+  }
+ ]
+}

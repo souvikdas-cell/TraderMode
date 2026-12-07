@@ -1,3 +1,16 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Voice drafts and auditions live on the narration branch; the guide ships only c2, c2-hi and sfx.
+assets/audio/v1/
+assets/audio/v1hi/
+assets/audio/v2/
+assets/audio/v3/
+assets/audio/v4/
+assets/audio/v5/
+assets/audio/audition/
+assets/audio/audition-t/
+assets/audio/audition-t2/
+assets/audio/snippets/
+audition.html

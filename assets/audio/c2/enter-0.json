@@ -1,0 +1,21 @@
+{
+ "id": "v1/enter-0",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.16,
+ "cues": [
+  {
+   "id": "m",
+   "text": "You're on the F&O tab, ready to trade.",
+   "start": 0.3,
+   "end": 2.866
+  },
+  {
+   "id": "f",
+   "text": "But the chart, the order and your positions sit on separate screens.",
+   "start": 3.616,
+   "end": 7.51
+  }
+ ]
+}

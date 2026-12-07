@@ -1,0 +1,117 @@
+/* Persistent HUD frame. Mounted by js/hud.js as the last child of #stage. Everything is scoped under .hud. */
+
+.hud {
+  --hud-blue: #2777F3;
+  --hud-pale: rgba(39, 119, 243, .18);
+  --hud-mid: rgba(39, 119, 243, .32);
+  --hud-strong: rgba(39, 119, 243, .55);
+  --hud-ink: #0F0E16;
+  --hud-sub: #6F6E73;
+  --hud-glow: drop-shadow(0 0 2.5px rgba(39, 119, 243, .75));
+  position: absolute; inset: 0; z-index: 18;
+  pointer-events: none; overflow: hidden;
+  font-family: Onest, system-ui, sans-serif;
+}
+.hud * { pointer-events: none; }
+.hud svg { display: block; }
+.hud-wide { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.hud path, .hud circle { fill: none; stroke-linecap: butt; stroke-linejoin: miter; }
+
+/* ---------- rails and brackets ---------- */
+.hud-rail { stroke: var(--hud-pale); stroke-width: 1; }
+.hud-rail-solid { stroke-dasharray: none; }
+.hud-bk { stroke: var(--hud-strong); stroke-width: 1.25; }
+.hud-bk-x { stroke: var(--hud-mid); }
+
+/* ---------- travelling tracers: tail, mid, head share one 9 s timeline ---------- */
+.hud-tr { stroke: var(--hud-blue); animation: 9s cubic-bezier(.45, .05, .35, 1) infinite both; }
+.hud-tr-t { stroke-width: 1; stroke-dasharray: 80 2000; stroke-dashoffset: 80; opacity: .2; animation-name: hud-tr-t; }
+.hud-tr-m { stroke-width: 1.2; stroke-dasharray: 36 2000; stroke-dashoffset: 36; opacity: .5; animation-name: hud-tr-m; }
+.hud-tr-h { stroke-width: 1.6; stroke-dasharray: 12 2000; stroke-dashoffset: 12; filter: var(--hud-glow); animation-name: hud-tr-h; }
+/* offset = dash length - 1080: every head starts at path 0 and leaves past path 1000 together */
+@keyframes hud-tr-t { 0% { stroke-dashoffset: 80; } 48%, 100% { stroke-dashoffset: -1000; } }
+@keyframes hud-tr-m { 0% { stroke-dashoffset: 36; } 48%, 100% { stroke-dashoffset: -1044; } }
+@keyframes hud-tr-h { 0% { stroke-dashoffset: 12; } 48%, 100% { stroke-dashoffset: -1068; } }
+
+/* ---------- occasional bracket sweep: about 1 s of light every 14 s, staggered per corner ---------- */
+.hud-sweep {
+  stroke: var(--hud-blue); stroke-width: 1.6; stroke-dasharray: 14 200; stroke-dashoffset: 14;
+  filter: var(--hud-glow); animation: hud-sweep 14s cubic-bezier(.5, 0, .3, 1) infinite both;
+}
+@keyframes hud-sweep {
+  0% { stroke-dashoffset: 14; opacity: 1; }
+  7% { stroke-dashoffset: -100; opacity: 1; }
+  7.1%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+/* ---------- segmented rotating arcs ---------- */
+.hud-ring { stroke: var(--hud-mid); stroke-width: 1; }
+.hud-ring-ticks { stroke: var(--hud-pale); stroke-width: 4; }
+.hud-ring-soft { stroke: var(--hud-pale); }
+.hud-ring-hot { stroke: var(--hud-blue); stroke-width: 1.5; filter: var(--hud-glow); }
+.hud-spin { transform-box: view-box; animation: hud-rot 30s linear infinite; }
+@keyframes hud-rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ---------- edge scan indicator: 10 s loop, ticks light as the scan passes ---------- */
+.hud-tick { stroke: var(--hud-mid); stroke-width: 1; animation: hud-tick 10s ease-out infinite; }
+@keyframes hud-tick {
+  0% { stroke: var(--hud-blue); }
+  10%, 100% { stroke: rgba(39, 119, 243, .32); }
+}
+.hud-scan {
+  stroke: var(--hud-blue); stroke-width: 2; opacity: 0; filter: var(--hud-glow);
+  transform-box: view-box; animation: hud-scan 10s linear infinite;
+}
+@keyframes hud-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  3% { opacity: 1; }
+  56% { opacity: 1; }
+  60% { transform: translateY(164px); opacity: 0; }
+  100% { transform: translateY(164px); opacity: 0; }
+}
+
+/* ---------- micro-typography: real state only ---------- */
+.hud-read {
+  position: absolute; right: 21px; top: 548px;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 2px 10px 2px 0; border-right: 1px solid var(--hud-mid);
+  text-align: right; white-space: nowrap;
+  font: 600 11px/1 Onest, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums; color: var(--hud-sub);
+}
+.hud-read::before, .hud-read::after { content: ""; position: absolute; right: -1px; width: 6px; height: 1px; background: var(--hud-strong); }
+.hud-read::before { top: -1px; }
+.hud-read::after { bottom: -1px; }
+.hud-row { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.hud-row[hidden] { display: none; }
+.hud-k { margin-right: -.16em; }
+.hud-v { display: inline-block; font: 700 12px/1 Onest, system-ui, sans-serif; letter-spacing: .16em; color: var(--hud-ink); margin-right: -.16em; font-variant-numeric: tabular-nums; }
+.hud-vline { display: inline-flex; align-items: center; gap: 7px; }
+.hud-dot { display: block; width: 5px; height: 5px; box-sizing: border-box; border: 1px solid var(--hud-sub); }
+.hud[data-voice="on"] .hud-dot { background: var(--hud-blue); border-color: var(--hud-blue); }
+.hud[data-voice="paused"] .hud-dot { border-color: var(--hud-blue); }
+.hud[data-voice="speaking"] .hud-dot { background: var(--hud-blue); border-color: var(--hud-blue); box-shadow: 0 0 4px rgba(39, 119, 243, .6); animation: hud-breathe 2.4s ease-in-out infinite; }
+@keyframes hud-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.hud-chg { animation: hud-chg .5s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes hud-chg { from { opacity: .2; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+/* ---------- narrow: two corner brackets and one short tracer ---------- */
+.hud-narrow { display: none; }
+.stage.narrow .hud { position: fixed; inset: 0; }
+.stage.narrow .hud .hud-wide, .stage.narrow .hud .hud-read { display: none; }
+.stage.narrow .hud .hud-narrow { display: block; }
+.hud-n { position: absolute; overflow: visible; }
+.hud-n-tl { left: 6px; top: 58px; }
+.hud-n-br { right: 6px; bottom: 66px; }
+.hud-n-tr { left: 44px; top: 57px; }
+
+/* ---------- paused while the tab is hidden ---------- */
+.hud.is-paused, .hud.is-paused * { animation-play-state: paused !important; }
+
+/* ---------- static version: OS setting or the page's reduce-motion toggle ---------- */
+.reduced .hud, .reduced .hud * { animation: none !important; }
+.reduced .hud .hud-mv { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hud, .hud * { animation: none !important; }
+  .hud .hud-mv { display: none; }
+}

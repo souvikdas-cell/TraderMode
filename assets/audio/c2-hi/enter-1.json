@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/enter-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 11.616,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "F&O tab खोलिए।",
+   "start": 0.3,
+   "end": 1.902
+  },
+  {
+   "id": "s2",
+   "text": "Funds के ठीक नीचे, Trade from the Chart ढूँढिए।",
+   "start": 2.652,
+   "end": 5.903
+  },
+  {
+   "id": "s3",
+   "text": "एक tap, और आप अंदर। ऊपर chart, नीचे trade panel।",
+   "start": 6.653,
+   "end": 10.966
+  }
+ ]
+}

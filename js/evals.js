@@ -10,7 +10,7 @@ const words = (t) => (t.trim().match(/\S+/g) || []).length;
 const WORD_BUDGET = 45;
 
 export async function run(G) {
-  const { go, BEATS, director, store, P } = G;
+  const { go, BEATS, director, store, P, narrator, setPlaying, introBed } = G;
   const results = [];
   const fail = (scene, check, detail) => results.push({ scene, check, ok: false, detail });
   const pass = (scene, check) => results.push({ scene, check, ok: true });
@@ -28,6 +28,7 @@ export async function run(G) {
 
   P.playing = false;
   director.speed = 40;
+  if (narrator) { narrator.sound = false; narrator.rate = 40; } // narration clock runs as fast as the demo
   const name = (b) => (b.ch ? `${b.ch.id}/${b.bi}` : b.kind);
   const storyLayers = () => document.querySelectorAll("#story .story-in").length;
   const live = () => document.querySelector("#story .story-in:not(.leaving)");
@@ -122,7 +123,85 @@ export async function run(G) {
     const sh = document.querySelector(".ph-sheet");
     const vis = rect(sh).top < rect(document.querySelector("#vp")).bottom - 4;
     (!!store.s.sheet === vis) ? pass(label, "sheet matches state") : fail(label, "sheet matches state", `state ${!!store.s.sheet}, visible ${vis}`);
+    // Voice belongs to the scene on screen, and nothing from earlier scenes is still sounding.
+    const key = narrator.track && narrator.track.key;
+    (b.audio ? key === b.audio : !key) ? pass(label, "voice matches scene") : fail(label, "voice matches scene", `scene ${b.audio || "none"}, voice ${key || "none"}`);
+    (introBed.paused) ? pass(label, "intro sound stopped outside the intro") : fail(label, "intro sound stopped outside the intro", "still playing");
   }
+
+  /* ---------- voice on every way of moving: Play, Next and Previous buttons, arrow keys ---------- */
+  const voiceAt = async (label, expectBeat) => {
+    await sleep(450);
+    const b = BEATS[P.i], key = narrator.track && narrator.track.key;
+    P.i === expectBeat ? pass(label, "lands on the expected scene") : fail(label, "lands on the expected scene", `at ${P.i}, expected ${expectBeat}`);
+    if (!b.audio) return;
+    key === b.audio ? pass(label, "voice loaded for this scene") : fail(label, "voice loaded for this scene", `voice ${key || "none"}, scene ${b.audio}`);
+    const t1 = narrator.time; await sleep(250);
+    (narrator.time > t1 || narrator.gated || (narrator.track && narrator.time >= narrator.track.duration)) ? pass(label, "voice is running") : fail(label, "voice is running", `time ${narrator.time.toFixed(2)}`);
+  };
+  narrator.rate = 1; director.speed = 1.35;
+  const enterIntro = BEATS.findIndex((x) => x.ch && x.ch.id === "tools" && x.kind === "intro");
+  go(enterIntro); await sleep(300);
+  setPlaying(false);
+  document.querySelector("#btn-next").click(); await voiceAt("Next button while paused", enterIntro + 1);
+  document.querySelector("#btn-prev").click(); await voiceAt("Previous button while paused", enterIntro);
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); await voiceAt("Right arrow key while paused", enterIntro + 1);
+  document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })); await voiceAt("Left arrow key while paused", enterIntro);
+  setPlaying(false); await sleep(200);
+  const tPaused = narrator.time; await sleep(300);
+  narrator.time === tPaused ? pass("Pause", "voice stops on pause") : fail("Pause", "voice stops on pause", `moved ${(narrator.time - tPaused).toFixed(2)} s`);
+  document.querySelector("#btn-play").click(); await sleep(400);
+  narrator.time > tPaused ? pass("Play button", "voice resumes on Play") : fail("Play button", "voice resumes on Play", `time ${narrator.time.toFixed(2)}`);
+
+  /* ---------- fast next then back with audible playback: a start that was overtaken must not touch the newer scene ---------- */
+  const realStart = narrator.start;
+  narrator.sound = true;
+  narrator.start = function (from, stale) { const src = this.track && this.track.src; return new Promise((res, rej) => setTimeout(() => (this.track && this.track.src === src ? res() : rej(new DOMException("aborted", "AbortError"))), 160)); };
+  const demoBeat = BEATS.findIndex((x) => x.ch && x.ch.id === "dual" && x.kind === "demo");
+  for (const k of [demoBeat, demoBeat + 1, demoBeat, demoBeat + 1, demoBeat]) { go(k); await sleep(40); }
+  await sleep(700);
+  const kb = BEATS[P.i];
+  (narrator.track && narrator.track.key === kb.audio) ? pass("next then back, audible", "voice matches scene") : fail("next then back, audible", "voice matches scene", narrator.track ? narrator.track.key : "none");
+  !narrator.failed ? pass("next then back, audible", "voice not knocked into captions only") : fail("next then back, audible", "voice not knocked into captions only", "failed flag set by an overtaken start");
+  narrator.start = realStart; narrator.sound = false; narrator.rate = 40;
+  director.cancel(); narrator.stop();
+
+  /* ---------- the voice counts as finished even when the audio stops a hair short of its rounded length ---------- */
+  narrator.load({ key: "eval-end", src: null, duration: 1.0004, cues: [] });
+  narrator.virtual = { running: false, paused: true, offset: 0.9998 };
+  const endOk = await Promise.race([narrator.until(1.0004).then(() => true), sleep(400).then(() => false)]);
+  endOk ? pass("Voice end", "finishes when audio stops short of the rounded length") : fail("Voice end", "finishes when audio stops short of the rounded length", "waited forever");
+  narrator.stop();
+
+  /* ---------- Play flows on its own: demo into the next chapter, last chapter into the wrap-up ---------- */
+  director.speed = 40; narrator.rate = 40;
+  for (const [label, from] of [["Play flow: demo to next chapter", BEATS.findIndex((x) => x.ch && x.ch.id === "switch" && x.kind === "demo")],
+    ["Play flow: intro to demo", BEATS.findIndex((x) => x.ch && x.ch.id === "order" && x.kind === "intro")],
+    ["Play flow: last chapter to wrap-up", BEATS.length - 2]]) {
+    P.playing = true; go(from);
+    let moved = false;
+    for (let k = 0; k < 120 && !moved; k++) { await sleep(100); moved = P.i > from; }
+    moved ? pass(label, "moves on without a tap") : fail(label, "moves on without a tap", `stuck at ${BEATS[P.i].ch ? BEATS[P.i].ch.id + "/" + BEATS[P.i].bi : BEATS[P.i].kind}`);
+    P.playing = false;
+  }
+  director.cancel(); narrator.stop(); director.speed = 40;
+
+  /* ---------- Restart from mid-guide: boot screen, then a clean start screen (no phone, no leftovers) ---------- */
+  go(demoBeat); await sleep(400);
+  P.playing = true;
+  document.querySelector("#btn-restart").click();
+  await sleep(250);
+  !document.querySelector("#boot").hidden ? pass("Restart", "boot screen shows") : fail("Restart", "boot screen shows", "hidden");
+  for (let k = 0; k < 80 && document.querySelector(".h-gate").hidden; k++) await sleep(100);
+  await sleep(700);
+  const phoneOp = getComputedStyle(document.querySelector(".phone-area")).opacity;
+  !document.querySelector(".h-gate").hidden ? pass("Restart", "language and sound choice shows") : fail("Restart", "language and sound choice shows", "gate hidden");
+  phoneOp === "0" ? pass("Restart", "phone hidden behind the start screen") : fail("Restart", "phone hidden behind the start screen", `opacity ${phoneOp}`);
+  document.querySelector("#boot").hidden ? pass("Restart", "boot screen gone") : fail("Restart", "boot screen gone", "still showing");
+  const gr = rect(document.querySelector(".h-gate [data-sound=on]")), sr = rect(document.querySelector("#stage"));
+  const mid = (rect(document.querySelector(".h-gate [data-sound=on]")).left + rect(document.querySelector(".h-gate [data-sound=off]")).right) / 2;
+  Math.abs(mid - (sr.left + sr.width / 2)) < 12 ? pass("Restart", "choice centred") : fail("Restart", "choice centred", `off by ${Math.round(mid - (sr.left + sr.width / 2))}px`);
+  P.playing = false;
 
   console.warn = ow; console.error = oe;
   director.speed = 1.35;

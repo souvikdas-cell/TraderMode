@@ -38,13 +38,22 @@ Then open http://localhost:5241. ES modules need http, so opening the file direc
 
 Static site. On Vercel: framework preset Other, root `./`, no build command, no output directory. `vercel.json` sets clean URLs and asset caching. Every push to `main` redeploys once the repository is connected to a Vercel project.
 
+## Narration
+
+English and Hindi, one voice: Kokoro-82M `hf_beta` (Apache 2.0) with a semi-robotic "C2" treatment baked in by ffmpeg. The viewer picks the language on the start screen; the EN / हिंदी button in the control bar switches mid-guide.
+
+- Scripts: `narration/chapters.json` (English) and `narration/hi.json` (Hindi). Track key = `<chapter id>-<scene index>`. Demo lines are `s1..sN`, one per on-screen callout, in order: a callout appears as its line starts and the voice waits for the scene (it never runs ahead).
+- Delivery: a breath between sentences, extra room between lines, speed 0.88. English T and D are said the Indian way (hard ट and ड, `hard_td: r1`); Hindi words keep their own sounds. Hindi is everyday Hinglish: product and trading terms in Latin, numbers as Hindi words.
+- Audio: `assets/audio/c2` and `assets/audio/c2-hi` (MP3 plus a timing JSON per track). Intro sound: `assets/audio/sfx/intro-c.mp3` ("Neural link"), synthesised, no samples.
+- Generating: audio is built on GitHub Actions on the `narration` branch (`.github/workflows/narration.yml`). Put the steps in `narration/ACTIVE` (for example `chapters.json hi.json bake`), push to `narration`, then copy `assets/audio/c2*` into `main`. Main never runs the workflow.
+
 ## Content rules
 
 Plain English, no em dashes, no unsupported claims. Every feature in the guide is verified in the App or flagged in `docs/verification.md`. All prices are simulated.
 
 ## Evals
 
-Open `index.html?evals` in a desktop browser window and keep it visible. The suite drives every scene and checks the bug classes found in review: one story layer after any navigation (including rapid forward, rapid back and back-and-forth), no stale bottom sheet, story text fits, at most 45 words per scene, callouts at most 9 words and never over the phone or the story, focus rings inside the phone, no clipped labels in the phone, no dead controls, no missing demo targets or console errors, the intro's Skip button clear of other elements, no em dashes in guide copy. A panel lists failures; `window.__evalReport` has every result.
+Open `index.html?evals` in a desktop browser window and keep it visible. The suite drives every scene and checks the bug classes found in review: one story layer after any navigation (including rapid forward, rapid back and back-and-forth), no stale bottom sheet, story text fits, at most 45 words per scene, callouts at most 9 words and never over the phone or the story, focus rings inside the phone, no clipped labels in the phone, no dead controls, no missing demo targets or console errors, the intro's Skip button clear of other elements, no em dashes in guide copy. Voice checks: the voice belongs to the scene on screen after any navigation, it plays on Play, Next, Previous and the arrow keys, pauses and resumes, survives fast next-then-back with real audio starts, finishes even when the audio stops a hair short of its rounded length, and Play flows from chapter to chapter and into the wrap-up. Restart shows the boot screen, then a clean, centred start screen. A panel lists failures; `window.__evalReport` has every result.
 
 ## Visual direction
 

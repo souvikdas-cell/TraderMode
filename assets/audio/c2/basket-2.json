@@ -1,0 +1,15 @@
+{
+ "id": "v1/basket-2",
+ "voice": "c2 (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 4.364,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Raise the lots past your funds.",
+   "start": 0.3,
+   "end": 3.813
+  }
+ ]
+}

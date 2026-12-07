@@ -9,12 +9,12 @@
    "id": "m",
    "text": "You hold a Nifty call. Is Nifty itself rising?",
    "start": 0.3,
-   "end": 4.225
+   "end": 4.221
   },
   {
    "id": "f",
    "text": "An option chart alone hides what the index is doing.",
-   "start": 4.975,
+   "start": 4.971,
    "end": 8.25
   }
  ]

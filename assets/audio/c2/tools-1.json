@@ -3,25 +3,25 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.127,
+ "duration": 14.95,
  "cues": [
   {
    "id": "s1",
    "text": "Tap plus. Six tools, and each one opens as a tab.",
    "start": 0.3,
-   "end": 4.454
+   "end": 4.393
   },
   {
    "id": "s2",
    "text": "A new tab opens. Your chart stays exactly where it was.",
-   "start": 5.204,
-   "end": 9.679
+   "start": 5.143,
+   "end": 9.439
   },
   {
    "id": "s3",
    "text": "Tap the three dots. Every open tab, one tap away.",
-   "start": 10.429,
-   "end": 14.477
+   "start": 10.189,
+   "end": 14.3
   }
  ]
 }

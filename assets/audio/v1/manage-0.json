@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.346,
+ "duration": 8.934,
  "cues": [
   {
    "id": "m",
    "text": "The order is filled. Now you watch, and adjust.",
    "start": 0.3,
-   "end": 3.885
+   "end": 3.746
   },
   {
    "id": "f",
    "text": "Usually, P&L is on one screen, and the exits are on another.",
-   "start": 4.635,
-   "end": 8.696
+   "start": 4.496,
+   "end": 8.284
   }
  ]
 }

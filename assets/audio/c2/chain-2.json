@@ -3,25 +3,25 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.306,
+ "duration": 9.521,
  "cues": [
   {
    "id": "s1",
    "text": "With Strategy off, tap a strike to open it.",
    "start": 0.3,
-   "end": 2.907
+   "end": 3.013
   },
   {
    "id": "s2",
    "text": "Choose the chart, or the Grot ladder.",
-   "start": 3.657,
-   "end": 5.76
+   "start": 3.763,
+   "end": 5.919
   },
   {
    "id": "s3",
    "text": "And it's on the chart, ready to trade.",
-   "start": 6.51,
-   "end": 8.656
+   "start": 6.669,
+   "end": 8.871
   }
  ]
 }

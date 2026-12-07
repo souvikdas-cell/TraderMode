@@ -3,19 +3,19 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.463,
+ "duration": 7.551,
  "cues": [
   {
    "id": "m",
    "text": "One strike higher would fit the budget better.",
    "start": 0.3,
-   "end": 2.785
+   "end": 2.862
   },
   {
    "id": "f",
    "text": "Typing strikes and picking expiries slows the decision.",
-   "start": 3.535,
-   "end": 6.813
+   "start": 3.612,
+   "end": 6.901
   }
  ]
 }

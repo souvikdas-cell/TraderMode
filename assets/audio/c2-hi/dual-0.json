@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.632,
+ "duration": 9.676,
  "cues": [
   {
    "id": "m",
    "text": "आपके पास NIFTY call है। क्या NIFTY खुद ऊपर जा रहा है?",
    "start": 0.3,
-   "end": 4.805
+   "end": 4.84
   },
   {
    "id": "f",
    "text": "अकेला option chart, index की चाल छुपा देता है।",
-   "start": 5.555,
-   "end": 8.982
+   "start": 5.59,
+   "end": 9.026
   }
  ]
 }

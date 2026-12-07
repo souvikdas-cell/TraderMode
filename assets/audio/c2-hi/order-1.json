@@ -3,37 +3,37 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 20.762,
+ "duration": 20.769,
  "cues": [
   {
    "id": "s1",
-   "text": "Limit पर tap कीजिए। आपकी कीमत chart पर एक line की तरह दिखती है।",
+   "text": "Limit पर tap कीजिए। आपका price chart पर एक line की तरह दिखता है।",
    "start": 0.3,
-   "end": 5.592
+   "end": 5.496
   },
   {
    "id": "s2",
    "text": "हर tap उसे एक tick हिलाता है।",
-   "start": 6.342,
-   "end": 8.509
+   "start": 6.246,
+   "end": 8.481
   },
   {
    "id": "s3",
    "text": "Intraday या Delivery चुनिए।",
-   "start": 9.259,
-   "end": 11.242
+   "start": 9.231,
+   "end": 11.223
   },
   {
    "id": "s4",
    "text": "एक lot जोड़िए। Buy button नई cost दिखाता है।",
-   "start": 11.992,
-   "end": 16.043
+   "start": 11.973,
+   "end": 16.028
   },
   {
    "id": "s5",
    "text": "One click बंद हो, तो हर order आप confirm करते हैं।",
-   "start": 16.793,
-   "end": 20.112
+   "start": 16.778,
+   "end": 20.119
   }
  ]
 }

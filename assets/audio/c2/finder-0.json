@@ -3,19 +3,19 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.158,
+ "duration": 6.996,
  "cues": [
   {
    "id": "m",
    "text": "You have a view, but no strategy in mind.",
    "start": 0.3,
-   "end": 2.595
+   "end": 2.576
   },
   {
    "id": "f",
    "text": "Comparing strategies one by one takes expertise.",
-   "start": 3.345,
-   "end": 6.508
+   "start": 3.326,
+   "end": 6.346
   }
  ]
 }

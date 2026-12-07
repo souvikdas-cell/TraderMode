@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.825,
+ "duration": 7.722,
  "cues": [
   {
    "id": "m",
    "text": "Before you buy, decide where you will get out.",
    "start": 0.4,
-   "end": 2.959
+   "end": 2.844
   },
   {
    "id": "f",
    "text": "Most traders place the order, and forget the exits.",
-   "start": 3.709,
-   "end": 6.775
+   "start": 3.594,
+   "end": 6.672
   }
  ]
 }

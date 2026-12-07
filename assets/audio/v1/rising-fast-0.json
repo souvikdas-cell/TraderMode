@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.534,
+ "duration": 8.7,
  "cues": [
   {
    "id": "m",
    "text": "Which option is moving, right now?",
    "start": 0.3,
-   "end": 2.274
+   "end": 2.325
   },
   {
    "id": "f",
    "text": "Scanning the chain strike by strike is too slow. The move is gone by then.",
-   "start": 3.024,
-   "end": 7.884
+   "start": 3.075,
+   "end": 8.05
   }
  ]
 }

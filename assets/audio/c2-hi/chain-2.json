@@ -3,25 +3,25 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.522,
+ "duration": 10.59,
  "cues": [
   {
    "id": "s1",
-   "text": "Strategy बंद हो, तो strike पर tap करके उसे खोलिए।",
+   "text": "Strategy off हो, तो strike पर tap करके उसे खोलिए।",
    "start": 0.3,
-   "end": 3.82
+   "end": 3.937
   },
   {
    "id": "s2",
    "text": "Chart चुनिए, या Grot ladder।",
-   "start": 4.57,
-   "end": 6.462
+   "start": 4.687,
+   "end": 6.605
   },
   {
    "id": "s3",
    "text": "और वह chart पर है, trade के लिए तैयार।",
-   "start": 7.212,
-   "end": 9.872
+   "start": 7.355,
+   "end": 9.94
   }
  ]
 }

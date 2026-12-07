@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.504,
+ "duration": 8.422,
  "cues": [
   {
    "id": "m",
    "text": "Buy a little now, more on the dips, and book each bounce.",
    "start": 0.3,
-   "end": 3.439
+   "end": 3.526
   },
   {
    "id": "f",
    "text": "Doing every step by hand means watching the screen all day.",
-   "start": 4.189,
-   "end": 7.854
+   "start": 4.276,
+   "end": 7.772
   }
  ]
 }

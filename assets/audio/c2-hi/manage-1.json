@@ -3,49 +3,67 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 29.515,
+ "duration": 48.533,
  "cues": [
   {
    "id": "s1",
    "text": "नीली line आपकी position है, live P&L के साथ।",
    "start": 0.3,
-   "end": 4.076
+   "end": 4.123
   },
   {
    "id": "s2",
    "text": "Target line दिखाती है कि वह कितना profit book करेगी।",
-   "start": 4.826,
-   "end": 8.442
+   "start": 4.873,
+   "end": 8.535
   },
   {
    "id": "s3",
    "text": "Stop loss line दिखाती है कि वह कितना loss रोकेगी।",
-   "start": 9.192,
-   "end": 12.735
+   "start": 9.285,
+   "end": 12.849
   },
   {
    "id": "s4",
-   "text": "Target line को drag कीजिए। Order भी साथ चलता है।",
-   "start": 13.485,
-   "end": 17.674
+   "text": "Target बदलना है? उसका handle पकड़िए, और ऊपर drag कीजिए।",
+   "start": 13.599,
+   "end": 18.533
   },
   {
    "id": "s5",
-   "text": "या pencil पर tap करके, कीमत बदलिए।",
-   "start": 18.424,
-   "end": 21.323
+   "text": "Target order line के साथ चलता है। Drag करते ही expected profit update हो जाता है।",
+   "start": 19.283,
+   "end": 25.704
   },
   {
    "id": "s6",
-   "text": "हर tap एक tick। फिर confirm कीजिए।",
-   "start": 22.073,
-   "end": 25.495
+   "text": "Stop loss भी ऐसे ही। उसे ऊपर, अपनी entry के पास drag कीजिए।",
+   "start": 26.454,
+   "end": 31.775
   },
   {
    "id": "s7",
+   "text": "अब आपका possible loss कम हो गया।",
+   "start": 32.525,
+   "end": 34.945
+  },
+  {
+   "id": "s8",
+   "text": "Exact price चाहिए? Pencil पर tap करके, price बदलिए।",
+   "start": 35.695,
+   "end": 40.347
+  },
+  {
+   "id": "s9",
+   "text": "हर tap एक tick। फिर confirm कीजिए।",
+   "start": 41.097,
+   "end": 44.549
+  },
+  {
+   "id": "s10",
    "text": "Contract P&L, यहीं live रहता है।",
-   "start": 26.245,
-   "end": 28.865
+   "start": 45.299,
+   "end": 47.883
   }
  ]
 }

@@ -3,43 +3,43 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 17.443,
+ "duration": 17.574,
  "cues": [
   {
    "id": "s1",
    "text": "On top, the option.",
    "start": 0.3,
-   "end": 1.615
+   "end": 1.677
   },
   {
    "id": "s2",
    "text": "Below it, Nifty itself, on the same time axis.",
-   "start": 2.265,
-   "end": 5.249
+   "start": 2.327,
+   "end": 5.259
   },
   {
    "id": "s3",
    "text": "Tap split for one big chart.",
-   "start": 5.999,
-   "end": 7.822
+   "start": 6.009,
+   "end": 7.795
   },
   {
    "id": "s4",
    "text": "Fold the panel for full height charts.",
-   "start": 8.572,
-   "end": 10.699
+   "start": 8.545,
+   "end": 10.769
   },
   {
    "id": "s5",
    "text": "The full chart toolkit sits right here.",
-   "start": 11.449,
-   "end": 13.763
+   "start": 11.519,
+   "end": 13.855
   },
   {
    "id": "s6",
    "text": "And Dark turns the whole workspace dark.",
-   "start": 14.513,
-   "end": 16.793
+   "start": 14.605,
+   "end": 16.924
   }
  ]
 }

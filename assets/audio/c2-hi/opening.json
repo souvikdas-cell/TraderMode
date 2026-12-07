@@ -3,25 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 12.037,
+ "duration": 10.49,
  "cues": [
   {
    "id": "l1",
-   "text": "ट्रेडिंग की नई पीढ़ी में आपका स्वागत है।",
+   "text": "Welcome to the next generation of trading.",
    "start": 1.6,
-   "end": 4.336
+   "end": 4.449
   },
   {
    "id": "finx",
-   "text": "FinX में आपका स्वागत है।",
-   "start": 5.636,
-   "end": 7.7
-  },
-  {
-   "id": "tm",
-   "text": "Trader Mode।",
-   "start": 8.7,
-   "end": 9.837
+   "text": "FinX Trader Mode में आपका स्वागत है।",
+   "start": 5.749,
+   "end": 8.29
   }
  ]
 }

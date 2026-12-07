@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.286,
+ "duration": 10.155,
  "cues": [
   {
    "id": "m",
-   "text": "अभी थोड़ा खरीदिए, गिरावट पर और, और हर उछाल पर book कीजिए।",
+   "text": "अभी थोड़ा खरीदिए, dip पर और, और हर bounce पर profit book कीजिए।",
    "start": 0.3,
-   "end": 4.889
+   "end": 4.767
   },
   {
    "id": "f",
    "text": "हर step हाथ से करने का मतलब है, पूरा दिन screen देखना।",
-   "start": 5.639,
-   "end": 9.636
+   "start": 5.517,
+   "end": 9.505
   }
  ]
 }

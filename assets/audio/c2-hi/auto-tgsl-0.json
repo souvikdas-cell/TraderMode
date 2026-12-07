@@ -3,7 +3,7 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.074,
+ "duration": 10.027,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "ज़्यादातर traders order लगा देते हैं, और exit भूल जाते हैं।",
    "start": 4.861,
-   "end": 9.024
+   "end": 8.977
   }
  ]
 }

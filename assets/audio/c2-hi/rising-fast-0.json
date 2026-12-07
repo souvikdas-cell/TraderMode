@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.273,
+ "duration": 9.12,
  "cues": [
   {
    "id": "m",
    "text": "अभी कौन सा option चल रहा है?",
    "start": 0.3,
-   "end": 2.599
+   "end": 2.598
   },
   {
    "id": "f",
-   "text": "Chain में एक एक strike देखना बहुत धीमा है। तब तक move निकल जाता है।",
-   "start": 3.349,
-   "end": 8.623
+   "text": "Chain में एक एक strike देखना बहुत slow है। तब तक move निकल जाता है।",
+   "start": 3.348,
+   "end": 8.47
   }
  ]
 }

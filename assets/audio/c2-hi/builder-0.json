@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.892,
+ "duration": 8.215,
  "cues": [
   {
    "id": "m",
-   "text": "NIFTY पर वही view, लेकिन सबसे बड़े नुकसान की सीमा के साथ।",
+   "text": "NIFTY पर वही view, लेकिन worst case limit करके।",
    "start": 0.3,
-   "end": 4.69
+   "end": 3.678
   },
   {
    "id": "f",
-   "text": "Maximum loss हाथ से निकालना धीमा है।",
-   "start": 5.44,
-   "end": 8.242
+   "text": "Maximum loss हाथ से calculate करना slow है।",
+   "start": 4.428,
+   "end": 7.565
   }
  ]
 }

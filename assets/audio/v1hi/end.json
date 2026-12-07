@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.699,
+ "duration": 8.549,
  "cues": [
   {
    "id": "e1",
    "text": "\u092f\u0939 \u0939\u0948 Trader Mode\u0964 Chart, order \u0914\u0930 exits, \u090f\u0915 screen \u092a\u0930\u0964",
    "start": 0.4,
-   "end": 4.793
+   "end": 4.629
   },
   {
    "id": "e2",
    "text": "\u0905\u092a\u0928\u0947 \u0905\u0917\u0932\u0947 customer \u0915\u094b \u092f\u0939 \u0926\u093f\u0916\u093e\u0907\u090f\u0964",
-   "start": 5.643,
-   "end": 8.049
+   "start": 5.479,
+   "end": 7.899
   }
  ]
 }

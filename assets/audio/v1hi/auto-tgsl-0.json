@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.074,
+ "duration": 10.027,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "\u091c\u093c\u094d\u092f\u093e\u0926\u093e\u0924\u0930 traders order \u0932\u0917\u093e \u0926\u0947\u0924\u0947 \u0939\u0948\u0902, \u0914\u0930 exit \u092d\u0942\u0932 \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964",
    "start": 4.861,
-   "end": 9.024
+   "end": 8.977
   }
  ]
 }

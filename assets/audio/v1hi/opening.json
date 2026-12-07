@@ -3,25 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 12.037,
+ "duration": 10.49,
  "cues": [
   {
    "id": "l1",
-   "text": "\u091f\u094d\u0930\u0947\u0921\u093f\u0902\u0917 \u0915\u0940 \u0928\u0908 \u092a\u0940\u0922\u093c\u0940 \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\u0964",
+   "text": "Welcome to the next generation of trading.",
    "start": 1.6,
-   "end": 4.336
+   "end": 4.449
   },
   {
    "id": "finx",
-   "text": "FinX \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\u0964",
-   "start": 5.636,
-   "end": 7.7
-  },
-  {
-   "id": "tm",
-   "text": "Trader Mode\u0964",
-   "start": 8.7,
-   "end": 9.837
+   "text": "FinX Trader Mode \u092e\u0947\u0902 \u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948\u0964",
+   "start": 5.749,
+   "end": 8.29
   }
  ]
 }

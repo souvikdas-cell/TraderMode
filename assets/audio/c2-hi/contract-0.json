@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.385,
+ "duration": 9.22,
  "cues": [
   {
    "id": "m",
    "text": "एक strike ऊपर, budget में बेहतर बैठेगा।",
    "start": 0.3,
-   "end": 3.49
+   "end": 3.365
   },
   {
    "id": "f",
-   "text": "Strike टाइप करना और expiry चुनना, फ़ैसले को धीमा करता है।",
-   "start": 4.24,
-   "end": 8.735
+   "text": "Strike type करना और expiry चुनना, decision को slow कर देता है।",
+   "start": 4.115,
+   "end": 8.57
   }
  ]
 }

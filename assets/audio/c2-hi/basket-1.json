@@ -3,31 +3,31 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.357,
+ "duration": 15.124,
  "cues": [
   {
    "id": "s1",
    "text": "हर leg, एक screen पर।",
    "start": 0.3,
-   "end": 2.043
+   "end": 2.042
   },
   {
    "id": "s2",
-   "text": "ज़रूरी funds, उपलब्ध funds के ठीक बगल में।",
-   "start": 2.793,
-   "end": 6.14
+   "text": "ज़रूरी funds, available funds के ठीक बगल में।",
+   "start": 2.792,
+   "end": 6.224
   },
   {
    "id": "s3",
-   "text": "ज़्यादा lots जोड़िए, तो order से पहले ही चेतावनी मिलती है।",
-   "start": 6.89,
-   "end": 10.941
+   "text": "ज़्यादा lots जोड़िए, तो order से पहले ही warning आ जाती है।",
+   "start": 6.974,
+   "end": 11.001
   },
   {
    "id": "s4",
    "text": "Place All। हर leg, एक tap में।",
-   "start": 11.691,
-   "end": 14.707
+   "start": 11.751,
+   "end": 14.474
   }
  ]
 }

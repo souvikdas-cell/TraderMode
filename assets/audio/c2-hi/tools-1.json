@@ -3,25 +3,25 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.868,
+ "duration": 15.918,
  "cues": [
   {
    "id": "s1",
    "text": "Plus पर tap कीजिए। छह tools, और हर एक tab की तरह खुलता है।",
    "start": 0.3,
-   "end": 5.333
+   "end": 5.366
   },
   {
    "id": "s2",
    "text": "नया tab खुला। आपका chart वहीं का वहीं है।",
-   "start": 6.083,
-   "end": 9.995
+   "start": 6.116,
+   "end": 10.059
   },
   {
    "id": "s3",
    "text": "तीन dots पर tap कीजिए। हर खुला tab, एक tap दूर।",
-   "start": 10.745,
-   "end": 15.218
+   "start": 10.809,
+   "end": 15.268
   }
  ]
 }

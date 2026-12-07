@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 6.236,
+ "duration": 6.073,
  "cues": [
   {
    "id": "m",
    "text": "Order, funds से बड़ा है।",
    "start": 0.3,
-   "end": 2.021
+   "end": 1.972
   },
   {
    "id": "f",
    "text": "Reject हुआ order, मौका गँवा देता है।",
-   "start": 2.771,
-   "end": 5.586
+   "start": 2.722,
+   "end": 5.423
   }
  ]
 }

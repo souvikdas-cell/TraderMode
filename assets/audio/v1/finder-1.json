@@ -3,37 +3,37 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.606,
+ "duration": 18.924,
  "cues": [
   {
    "id": "s1",
    "text": "Tell Finder your view of Nifty.",
    "start": 0.3,
-   "end": 2.231
+   "end": 2.191
   },
   {
    "id": "s2",
    "text": "Each card says when to choose it, and what you can make or lose.",
-   "start": 2.981,
-   "end": 6.581
+   "start": 2.941,
+   "end": 6.632
   },
   {
    "id": "s3",
    "text": "Sort them by what matters to you.",
-   "start": 7.331,
-   "end": 9.209
+   "start": 7.382,
+   "end": 9.346
   },
   {
    "id": "s4",
    "text": "Switch to a neutral view. The list changes.",
-   "start": 9.959,
-   "end": 13.432
+   "start": 10.096,
+   "end": 13.595
   },
   {
    "id": "s5",
    "text": "Open any card. It arrives priced, in the builder.",
-   "start": 14.182,
-   "end": 17.956
+   "start": 14.345,
+   "end": 18.274
   }
  ]
 }

@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.632,
+ "duration": 9.676,
  "cues": [
   {
    "id": "m",
    "text": "\u0906\u092a\u0915\u0947 \u092a\u093e\u0938 NIFTY call \u0939\u0948\u0964 \u0915\u094d\u092f\u093e NIFTY \u0916\u0941\u0926 \u090a\u092a\u0930 \u091c\u093e \u0930\u0939\u093e \u0939\u0948?",
    "start": 0.3,
-   "end": 4.805
+   "end": 4.84
   },
   {
    "id": "f",
    "text": "\u0905\u0915\u0947\u0932\u093e option chart, index \u0915\u0940 \u091a\u093e\u0932 \u091b\u0941\u092a\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
-   "start": 5.555,
-   "end": 8.982
+   "start": 5.59,
+   "end": 9.026
   }
  ]
 }

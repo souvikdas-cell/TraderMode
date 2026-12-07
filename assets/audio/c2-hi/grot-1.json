@@ -3,31 +3,31 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 17.693,
+ "duration": 17.815,
  "cues": [
   {
    "id": "s1",
    "text": "Grot एक auto trader है। यहाँ यह गिरते हुए खरीदता है।",
    "start": 0.3,
-   "end": 4.797
+   "end": 4.781
   },
   {
    "id": "s2",
    "text": "पहली खरीद start price पर होती है।",
-   "start": 5.547,
-   "end": 8.124
+   "start": 5.531,
+   "end": 8.067
   },
   {
    "id": "s3",
    "text": "फिर हर step नीचे, दोबारा खरीदता है।",
-   "start": 8.874,
-   "end": 11.717
+   "start": 8.817,
+   "end": 11.63
   },
   {
    "id": "s4",
-   "text": "और हर हिस्सा तब बेचता है, जब कीमत square off दूरी जितनी बढ़ जाए।",
-   "start": 12.467,
-   "end": 17.043
+   "text": "और हर हिस्सा तब बेचता है, जब price square off distance जितना ऊपर जाए।",
+   "start": 12.38,
+   "end": 17.165
   }
  ]
 }

@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.827,
+ "duration": 9.943,
  "cues": [
   {
    "id": "m",
    "text": "Order fill \u0939\u094b \u0917\u092f\u093e\u0964 \u0905\u092c \u0928\u091c\u093c\u0930 \u0930\u0916\u093f\u090f, \u0914\u0930 \u092c\u0926\u0932\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 4.272
+   "end": 4.258
   },
   {
    "id": "f",
    "text": "\u0906\u092e\u0924\u094c\u0930 \u092a\u0930 P&L \u090f\u0915 screen \u092a\u0930 \u0939\u094b\u0924\u093e \u0939\u0948, \u0914\u0930 exits \u0926\u0942\u0938\u0930\u0940 \u092a\u0930\u0964",
-   "start": 5.022,
-   "end": 9.177
+   "start": 5.008,
+   "end": 9.293
   }
  ]
 }

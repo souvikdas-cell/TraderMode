@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.086,
+ "duration": 9.215,
  "cues": [
   {
    "id": "m",
    "text": "कभी कभी chart, chain और strategy, तीनों एक साथ चाहिए।",
    "start": 0.3,
-   "end": 4.204
+   "end": 4.3
   },
   {
    "id": "f",
    "text": "आमतौर पर, हर tool के लिए पिछला छोड़ना पड़ता है।",
-   "start": 4.954,
-   "end": 8.436
+   "start": 5.05,
+   "end": 8.565
   }
  ]
 }

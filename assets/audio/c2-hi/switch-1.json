@@ -3,25 +3,25 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.515,
+ "duration": 15.489,
  "cues": [
   {
    "id": "s1",
    "text": "यह chip call, put, future और index के बीच switch करता है।",
    "start": 0.3,
-   "end": 4.206
+   "end": 4.208
   },
   {
    "id": "s2",
    "text": "PE पर tap कीजिए। वही strike, वही expiry, अब put।",
-   "start": 4.956,
-   "end": 9.509
+   "start": 4.958,
+   "end": 9.486
   },
   {
    "id": "s3",
    "text": "Spot पर index दिखता है। यहाँ Buy और Sell बंद हो जाते हैं।",
-   "start": 10.259,
-   "end": 14.865
+   "start": 10.236,
+   "end": 14.839
   }
  ]
 }

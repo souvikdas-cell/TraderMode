@@ -1,0 +1,43 @@
+# Trader Mode App guide
+
+Interactive branch guide to Choice FinX Trader Mode on the App. Every feature is a chapter with the moment, the friction, a live simulation, the benefit, a "Try it" task and a branch note.
+
+- `index.html`: the presentation (16:9 stage on desktop, stacked layout on phones).
+- `print.html`: printable guide with every chapter's steps, benefit and customer line.
+- Direct links: `index.html#<chapter-id>` (for example `#auto-tgsl`, `#rising-fast`, `#grot`). Add `/1`, `/2` for a later scene.
+
+## Controls
+
+Arrows move, Space plays or pauses, R replays the chapter, Home restarts, 1 to 9 jump to a chapter, N opens the branch note, F goes full screen. Tapping the phone pauses autoplay; Play resumes. The half-moon button turns on reduced motion (also follows the system setting).
+
+## Structure
+
+| Path | What |
+|---|---|
+| `js/content.js` | Chapter copy, steps, benefits, notes and scene scripts |
+| `js/director.js` | Timeline: pointer, taps, callouts, zoom, pause and cancel |
+| `js/sim.js` | Deterministic market, option pricing, expiries, strategies, Rising Fast, Grot ladder |
+| `js/store.js` | Simulation state and every action (shared by demos and viewer taps) |
+| `js/ui.js`, `js/chart.js`, `js/visuals.js` | Phone UI, chart, payoff and ladder rendering |
+| `js/main.js` | Player: sequencing, controls, routing, hero and revolve |
+| `css/guide.css`, `css/phone.css` | Presentation chrome and the App UI |
+| `assets/` | Onest font and brand marks (local) |
+| `docs/` | Feature inventory, storyboard, coverage map, verification notes |
+
+## Run locally
+
+No build step and no dependencies. Serve the folder with any static server, for example from the workspace root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .claude/serve.ps1 -Port 5241 -Root Projects/FinX-App/experiments/2026-12-app-21-trader-mode-guide/site
+```
+
+Then open http://localhost:5241. ES modules need http, so opening the file directly will not work.
+
+## Deploy
+
+Static site. On Vercel: framework preset Other, root `./`, no build command, no output directory. `vercel.json` sets clean URLs and asset caching. Every push to `main` redeploys once the repository is connected to a Vercel project.
+
+## Content rules
+
+Plain English, no em dashes, no unsupported claims. Every feature in the guide is verified in the App or flagged in `docs/verification.md`. All prices are simulated.

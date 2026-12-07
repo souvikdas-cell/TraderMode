@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trader Mode App guide · Printable · Choice FinX</title>
+<link rel="icon" href="assets/brand/finx-mark.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Onest"; src: url("assets/fonts/onest-latin.woff2") format("woff2"); font-weight: 100 900; }
+:root { --navy: #1B1464; --blue: #2777F3; --green: #45B644; --ink: #0F0E16; --grey: #6F6E73; --line: #E4E5EA; }
+* { box-sizing: border-box; }
+body { font-family: Onest, system-ui, sans-serif; color: var(--ink); margin: 0; background: #F3F4F8; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 60px; background: #fff; }
+header { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--navy); padding-bottom: 14px; }
+header img { width: 34px; }
+header h1 { margin: 0; font-size: 26px; color: var(--navy); }
+header .bar { margin-left: auto; display: flex; gap: 8px; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; color: var(--ink); text-decoration: none; }
+.btn.pri { background: var(--blue); color: #fff; border-color: var(--blue); }
+.meta { color: var(--grey); font-size: 13.5px; margin: 10px 0 18px; line-height: 1.5; }
+.intro { font-size: 17px; line-height: 1.5; margin: 0 0 18px; }
+.intro b { color: var(--navy); }
+section { border-top: 1px solid var(--line); padding: 18px 0 12px; break-inside: avoid; }
+section h2 { margin: 0 0 6px; font-size: 21px; color: var(--navy); display: flex; align-items: baseline; gap: 10px; }
+section h2 span { font-size: 13px; color: var(--grey); font-weight: 600; }
+section h2 em { font-style: normal; font-size: 11px; background: #F9EB21; color: var(--ink); padding: 2px 7px; border-radius: 4px; }
+.where { font-size: 13.5px; color: var(--grey); margin: 0 0 10px; }
+.where b { color: var(--ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; font-size: 14.5px; line-height: 1.45; }
+.lab { font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); margin-top: 6px; }
+ol { margin: 4px 0 0; padding-left: 20px; }
+.benefit { border-left: 4px solid var(--green); background: #F2FAF0; padding: 8px 12px; margin: 10px 0 6px; font-weight: 600; font-size: 15px; }
+.say { font-size: 14.5px; margin: 6px 0 0; }
+.say b { color: var(--navy); }
+.note { font-size: 13.5px; color: #45444C; margin: 6px 0 0; }
+.links { font-size: 13px; margin-top: 6px; }
+.links a { color: var(--blue); }
+footer { border-top: 2px solid var(--navy); margin-top: 18px; padding-top: 12px; font-size: 12.5px; color: var(--grey); line-height: 1.5; }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } header { flex-wrap: wrap; } header .bar { margin-left: 0; } }
+@media print {
+  body { background: #fff; }
+  .wrap { padding: 0; max-width: none; }
+  header .bar, .links { display: none; }
+  section { page-break-inside: avoid; }
+  @page { margin: 14mm; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/brand/finx-mark.svg" alt=""><h1>Trader Mode App guide</h1><div class="bar"><a class="btn" href="index.html">Open the interactive guide</a><button class="btn pri" onclick="window.print()">Print</button></div></header>
+  <p class="meta" id="meta"></p>
+  <p class="intro"><b>Trader Mode</b> puts the chart, the contract, the order, an automatic target and stop loss, and positions on one screen. Customers open it from the <b>F&amp;O tab › Trade from the Chart › Enter Trader Mode</b>. Each section below covers one feature: where it is, what to do, why it helps, and what to say.</p>
+  <div id="list"></div>
+  <footer id="risk"></footer>
+</div>
+<script type="module">
+import { CHAPTERS, RISK } from "./js/content.js";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+document.getElementById("meta").textContent = "For branch teams. Based on the Choice FinX Android App, version 9.8.2, inspected 7 December 2026. App features only. Web Trader Mode is covered separately.";
+document.getElementById("list").innerHTML = CHAPTERS.map((c, i) => `<section id="${c.id}">
+  <h2>${i + 1}. ${esc(c.title)} ${c.flagship ? "<em>Flagship</em>" : ""}</h2>
+  <p class="where"><b>Where:</b> ${esc(c.where)}</p>
+  <div class="grid"><div><div class="lab">The moment</div>${esc(c.moment)}<div class="lab">The friction</div>${esc(c.friction)}</div>
+  <div><div class="lab">What Trader Mode does</div>${esc(c.feature)}<div class="lab">Steps</div><ol>${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div></div>
+  <div class="benefit">${esc(c.benefit)}</div>
+  <p class="say"><b>Say it like this:</b> “${esc(c.say)}”</p>
+  <p class="note"><b>Branch note:</b> ${esc(c.note)}</p>
+  <p class="links"><a href="index.html#${c.id}">Watch this chapter</a></p>
+</section>`).join("");
+document.getElementById("risk").textContent = RISK + " Not investment advice. Check product availability in the App for each customer's account and segment.";
+</script>
+<noscript><p>The printable guide needs JavaScript to list the chapters.</p></noscript>
+</body>
+</html>

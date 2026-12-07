@@ -4,10 +4,11 @@ name: narration
 on:
   push:
     branches: [narration]
-    paths: [narration/*.json, narration/generate.py, .github/workflows/narration.yml]
+    paths: [narration/*.json, narration/ACTIVE, narration/generate.py, narration/fx.py, .github/workflows/narration.yml]
   workflow_dispatch:
     inputs:
-      spec: { description: "Job file under narration/", default: "audition.json" }
+      spec: { description: "Job file under narration/", default: "" }
+concurrency: { group: narration, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
@@ -25,14 +26,20 @@ jobs:
       - name: Generate
         run: |
           SPEC="${{ github.event.inputs.spec }}"
-          if [ -z "$SPEC" ]; then SPEC=$(cat narration/ACTIVE 2>/dev/null || echo audition.json); fi
-          python narration/generate.py "narration/$SPEC" 2>&1 | tee narration/last-run.txt
-          if [ "$SPEC" = "snippets.json" ]; then python narration/fx.py 2>&1 | tee -a narration/last-run.txt; fi
+          if [ -z "$SPEC" ]; then SPEC=$(tr -d '\r\n' < narration/ACTIVE 2>/dev/null || echo audition.json); fi
+          echo "SPEC=$SPEC" >> $GITHUB_ENV
+          python narration/generate.py "narration/$SPEC" 2>&1 | grep -v -i warn | tee "narration/run-$SPEC.txt"
+          if [ "$SPEC" = "snippets.json" ]; then python narration/fx.py 2>&1 | tee -a "narration/run-$SPEC.txt"; fi
       - name: Commit audio
         if: always()
         run: |
+          # Lay this run's files over the latest branch so parallel runs never collide.
+          mkdir -p /tmp/out && cp -r assets/audio /tmp/out/ 2>/dev/null; cp narration/run-*.txt /tmp/out/ 2>/dev/null || true
           git config user.name "narration-bot" && git config user.email "actions@github.com"
-          git add assets/audio narration/last-run.txt || true
-          git commit -q -m "Narration audio" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin narration && git push origin HEAD:narration && exit 0; sleep 5; done
+          for i in 1 2 3 4; do
+            git fetch -q origin narration && git reset -q --hard origin/narration
+            mkdir -p assets && cp -r /tmp/out/audio assets/ 2>/dev/null; cp /tmp/out/run-*.txt narration/ 2>/dev/null || true
+            git add assets/audio narration/run-*.txt; git commit -q -m "Narration audio ($SPEC)" || exit 0
+            git push -q origin HEAD:narration && exit 0; sleep 6
+          done
           exit 1

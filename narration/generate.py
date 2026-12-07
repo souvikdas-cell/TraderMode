@@ -44,7 +44,11 @@ if "voices" in spec and "tracks" in spec:
         v = spec["voices"][vid]
         for tid, tr in spec["tracks"].items():
             spec["jobs"].append({"id": f"{vid}/{tid}", "lang": v["lang"], "voice": v["voice"], "speed": v.get("speed", 1.0),
-                                 "lead": tr.get("lead", 0.3), "segments": tr["segments"], "breath": spec.get("breath")})
+                                 "lead": tr.get("lead", 0.3), "segments": tr["segments"],
+                                 # Unhurried delivery: a breath between sentences and extra room between lines.
+                                 # A track marked "fixed" keeps its exact timing (the opening is locked to the intro sound).
+                                 "breath": None if tr.get("fixed") else spec.get("breath"),
+                                 "pause_add": 0.0 if tr.get("fixed") else spec.get("pause_add", 0.0)})
         os.makedirs(f"{OUT}/{vid}", exist_ok=True)
 
 log = []
@@ -72,7 +76,7 @@ for job in spec["jobs"]:
             start = t
             audio.append(a); t += len(a) / SR
             cues.append({"id": seg.get("id"), "text": seg.get("caption", seg["say"]), "start": round(start, 3), "end": round(t, 3)})
-            gap = seg.get("pause", 0.45)
+            gap = seg.get("pause", 0.45) + job.get("pause_add", 0.0)
             audio.append(np.zeros(int(SR * gap), dtype=np.float32)); t += gap
         full = np.concatenate(audio)
         peak = float(np.max(np.abs(full))) or 1.0

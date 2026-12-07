@@ -1,8 +1,33 @@
 {
   "out": "assets/audio",
   "note": "Narration for every chapter except the opening and Auto TG / SL (in script.json). Track key = <chapter id>-<beat index>. Intro beats speak m and f. Demo beats speak s1..sN, one line per on-screen callout, in order: the guide shows each callout as its line starts and waits for the line to finish. Try beats speak 'try'. Generated in v1 (hf_beta), then bake.py writes the C2 cyborg version.",
-  "voices": { "v1": { "lang": "h", "voice": "hf_beta", "speed": 0.9 } },
+  "breath": 0.5,
+  "pause_add": 0.25,
+  "voices": { "v1": { "lang": "h", "voice": "hf_beta", "speed": 0.88 } },
   "tracks": {
+    "auto-tgsl-0": { "lead": 0.4, "segments": [
+      { "id": "m", "say": "Before you buy, decide where you will get out.", "pause": 0.5 },
+      { "id": "f", "say": "Most traders place the order, and forget the exits.", "pause": 0.8 } ] },
+    "auto-tgsl-1": { "lead": 0.3, "segments": [
+      { "id": "look", "say": "Look at the chart.", "pause": 0.35 },
+      { "id": "lines", "say": "Your target and stop loss are already drawn. Before any order.", "pause": 0.7 },
+      { "id": "chip", "say": "Tap the T G, S L button.", "caption": "Tap the TG SL button.", "pause": 0.6 },
+      { "id": "auto", "say": "Keep Auto T G, S L on.", "caption": "Keep Auto TG / SL on.", "pause": 0.5 },
+      { "id": "tg", "say": "Set the target to ten percent.", "pause": 0.5 },
+      { "id": "sl", "say": "And the stop loss to five percent.", "pause": 0.6 },
+      { "id": "pts", "say": "Prefer points? You can switch here.", "pause": 0.6 },
+      { "id": "save", "say": "Save. It now applies to every new order.", "pause": 1.0 } ] },
+    "auto-tgsl-2": { "lead": 0.3, "segments": [
+      { "id": "buy", "say": "Now, tap Buy.", "pause": 0.5 },
+      { "id": "confirm", "say": "The confirmation already carries the bracket. Target, ten percent. Stop loss, five.", "pause": 0.5 },
+      { "id": "ok", "say": "Confirm.", "pause": 0.8 },
+      { "id": "tgt", "say": "The target order appears on the chart, with the profit it would book.", "pause": 0.5 },
+      { "id": "slo", "say": "And the stop loss order, with the loss it would cap.", "pause": 0.7 },
+      { "id": "orders", "say": "Open Orders.", "pause": 0.6 },
+      { "id": "three", "say": "One tap. Three orders. The entry, the target, and the stop loss.", "pause": 1.2 } ] },
+    "auto-tgsl-3": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Set your own target and stop loss, then buy.", "pause": 0.4 } ] },
+
     "enter-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "You're on the F and O tab, ready to trade.", "caption": "You're on the F&O tab, ready to trade.", "pause": 0.5 },
       { "id": "f", "say": "But the chart, the order and your positions sit on separate screens.", "pause": 0.4 } ] },

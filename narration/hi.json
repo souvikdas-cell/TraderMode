@@ -1,10 +1,11 @@
 {
   "out": "assets/audio",
   "note": "Hindi narration, same voice (hf_beta, C2 cyborg). Rules from the Nov 2026 Hindi voice work: Devanagari for Hindi, product and trading terms kept in Latin (Latin is read with English pronunciation), numbers written as Hindi words, each sentence rendered alone with a breath between. Cue ids match the English tracks so the same callouts sync. bake.py writes assets/audio/c2-hi.",
-  "breath": 0.35,
-  "voices": { "v1hi": { "lang": "h", "voice": "hf_beta", "speed": 0.92 } },
+  "breath": 0.5,
+  "pause_add": 0.25,
+  "voices": { "v1hi": { "lang": "h", "voice": "hf_beta", "speed": 0.88 } },
   "tracks": {
-    "opening": { "lead": 1.6, "segments": [
+    "opening": { "lead": 1.6, "fixed": true, "segments": [
       { "id": "l1", "say": "ट्रेडिंग की नई पीढ़ी में आपका स्वागत है।", "pause": 1.3 },
       { "id": "finx", "say": "Fin-ex में आपका स्वागत है।", "caption": "FinX में आपका स्वागत है।", "pause": 1.0 },
       { "id": "tm", "say": "Trader Mode.", "caption": "Trader Mode।", "pause": 2.2 } ] },

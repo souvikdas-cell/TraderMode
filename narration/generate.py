@@ -36,6 +36,17 @@ def trim(a, thr=0.008):
         return a
     return a[max(0, idx[0] - int(SR * 0.02)): idx[-1] + int(SR * 0.09)]
 
+# script.json style: every track in every voice, written to OUT/<voiceId>/<trackId>.mp3/.json
+if "voices" in spec and "tracks" in spec:
+    only = os.environ.get("VOICES", "").split(",") if os.environ.get("VOICES") else list(spec["voices"])
+    spec["jobs"] = []
+    for vid in only:
+        v = spec["voices"][vid]
+        for tid, tr in spec["tracks"].items():
+            spec["jobs"].append({"id": f"{vid}/{tid}", "lang": v["lang"], "voice": v["voice"], "speed": v.get("speed", 1.0),
+                                 "lead": tr.get("lead", 0.3), "segments": tr["segments"]})
+        os.makedirs(f"{OUT}/{vid}", exist_ok=True)
+
 log = []
 for job in spec["jobs"]:
     t0 = time.time()
@@ -68,4 +79,4 @@ for job in spec["jobs"]:
     except Exception as e:
         line = f"{job['id']}: FAILED {type(e).__name__}: {e}"
     print(line); log.append(line)
-open(f"{OUT}/log-{os.path.basename(spec_path)}.txt", "w").write("\n".join(log) + "\n")
+open(f"{OUT}/log-{os.path.basename(spec_path)}.txt".replace("/", "_") if False else f"{OUT}/log-{os.path.basename(spec_path)}.txt", "w").write("\n".join(log) + "\n")

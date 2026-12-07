@@ -4,7 +4,7 @@ name: narration
 on:
   push:
     branches: [narration]
-    paths: [narration/*.json, narration/ACTIVE, narration/generate.py, narration/fx.py, .github/workflows/narration.yml]
+    paths: [narration/*.json, narration/ACTIVE, narration/generate.py, narration/fx.py, narration/cyborg.py, .github/workflows/narration.yml]
   workflow_dispatch:
     inputs:
       spec: { description: "Job file under narration/", default: "" }
@@ -28,6 +28,7 @@ jobs:
           SPEC="${{ github.event.inputs.spec }}"
           if [ -z "$SPEC" ]; then SPEC=$(tr -d '\r\n' < narration/ACTIVE 2>/dev/null || echo audition.json); fi
           echo "SPEC=$SPEC" >> $GITHUB_ENV
+          if [ "$SPEC" = "cyborg" ]; then python narration/cyborg.py f1 2>&1 | tee "narration/run-cyborg.txt"; exit 0; fi
           python narration/generate.py "narration/$SPEC" 2>&1 | grep -v -i warn | tee "narration/run-$SPEC.txt"
           if [ "$SPEC" = "snippets.json" ]; then python narration/fx.py 2>&1 | tee -a "narration/run-$SPEC.txt"; fi
       - name: Commit audio

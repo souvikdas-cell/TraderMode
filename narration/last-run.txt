@@ -9,7 +9,7 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   WeightNorm.apply(module, name, dim)
 Collecting en-core-web-sm==3.8.0
   Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 111.5 MB/s  0:00:00
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 199.5 MB/s  0:00:00
 Installing collected packages: en-core-web-sm
 Successfully installed en-core-web-sm-3.8.0
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
@@ -19,12 +19,32 @@ Successfully installed en-core-web-sm-3.8.0
 /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
   WeightNorm.apply(module, name, dim)
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
-v1-indian-female-hf_beta: 14.2s, 4 cues, 7.9s CPU
-v2-indian-male-hm_omega: 15.5s, 4 cues, 4.2s CPU
+v1/opening: 11.2s, 3 cues, 7.5s CPU
+v1/auto-tgsl-0: 7.2s, 2 cues, 3.6s CPU
+v1/auto-tgsl-1: 22.2s, 8 cues, 11.9s CPU
+v1/auto-tgsl-2: 24.0s, 7 cues, 12.8s CPU
+v1/auto-tgsl-3: 4.0s, 1 cues, 2.1s CPU
+v2/opening: 11.9s, 3 cues, 4.6s CPU
+v2/auto-tgsl-0: 8.1s, 2 cues, 4.0s CPU
+v2/auto-tgsl-1: 25.1s, 8 cues, 13.6s CPU
+v2/auto-tgsl-2: 26.6s, 7 cues, 14.2s CPU
+v2/auto-tgsl-3: 4.5s, 1 cues, 2.3s CPU
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
 [38;5;2m✔ Download and installation successful[0m
 You can now load the package via spacy.load('en_core_web_sm')
-v3-blend-female-hf_beta-af_heart: 14.1s, 4 cues, 5.7s CPU
-v4-blend-male-hm_omega-am_michael: 15.4s, 4 cues, 4.1s CPU
+v3/opening: 11.0s, 3 cues, 6.5s CPU
+v3/auto-tgsl-0: 7.4s, 2 cues, 3.6s CPU
+v3/auto-tgsl-1: 22.4s, 8 cues, 12.3s CPU
+v3/auto-tgsl-2: 24.4s, 7 cues, 13.2s CPU
+v3/auto-tgsl-3: 4.0s, 1 cues, 2.0s CPU
+v4/opening: 11.9s, 3 cues, 4.6s CPU
+v4/auto-tgsl-0: 8.3s, 2 cues, 4.0s CPU
+v4/auto-tgsl-1: 25.0s, 8 cues, 13.6s CPU
+v4/auto-tgsl-2: 26.9s, 7 cues, 15.0s CPU
+v4/auto-tgsl-3: 4.5s, 1 cues, 2.4s CPU
 WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
-v5-blend-female-hf_alpha-bf_emma: 14.7s, 4 cues, 5.9s CPU
+v5/opening: 11.6s, 3 cues, 6.2s CPU
+v5/auto-tgsl-0: 7.7s, 2 cues, 3.9s CPU
+v5/auto-tgsl-1: 24.4s, 8 cues, 13.5s CPU
+v5/auto-tgsl-2: 25.4s, 7 cues, 13.3s CPU
+v5/auto-tgsl-3: 4.2s, 1 cues, 2.2s CPU

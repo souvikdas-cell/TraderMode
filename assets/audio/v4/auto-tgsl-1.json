@@ -1,0 +1,57 @@
+{
+ "id": "v4/auto-tgsl-1",
+ "voice": "hm_omega:0.6,am_michael:0.4",
+ "lang": "a",
+ "speed": 0.88,
+ "duration": 24.985,
+ "cues": [
+  {
+   "id": "look",
+   "text": "Look at the chart.",
+   "start": 0.3,
+   "end": 1.679
+  },
+  {
+   "id": "lines",
+   "text": "Your target and stop loss are already drawn. Before any order.",
+   "start": 2.029,
+   "end": 6.515
+  },
+  {
+   "id": "chip",
+   "text": "Tap the TG SL button.",
+   "start": 7.215,
+   "end": 9.442
+  },
+  {
+   "id": "auto",
+   "text": "Keep Auto TG / SL on.",
+   "start": 10.042,
+   "end": 12.263
+  },
+  {
+   "id": "tg",
+   "text": "Set the target to ten percent.",
+   "start": 12.763,
+   "end": 14.939
+  },
+  {
+   "id": "sl",
+   "text": "And the stop loss to five percent.",
+   "start": 15.439,
+   "end": 17.725
+  },
+  {
+   "id": "pts",
+   "text": "Prefer points? You can switch here.",
+   "start": 18.325,
+   "end": 20.542
+  },
+  {
+   "id": "save",
+   "text": "Save. It now applies to every new order.",
+   "start": 21.142,
+   "end": 23.985
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "v5/opening",
+ "voice": "hf_alpha:0.55,bf_emma:0.45",
+ "lang": "b",
+ "speed": 0.9,
+ "duration": 11.611,
+ "cues": [
+  {
+   "id": "l1",
+   "text": "Welcome to the next generation of trading.",
+   "start": 1.6,
+   "end": 4.306
+  },
+  {
+   "id": "finx",
+   "text": "Welcome to FinX.",
+   "start": 5.606,
+   "end": 7.275
+  },
+  {
+   "id": "tm",
+   "text": "Trader Mode.",
+   "start": 8.275,
+   "end": 9.412
+  }
+ ]
+}

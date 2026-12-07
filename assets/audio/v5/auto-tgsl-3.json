@@ -1,0 +1,15 @@
+{
+ "id": "v5/auto-tgsl-3",
+ "voice": "hf_alpha:0.55,bf_emma:0.45",
+ "lang": "b",
+ "speed": 0.9,
+ "duration": 4.162,
+ "cues": [
+  {
+   "id": "try",
+   "text": "Your turn. Set your own target and stop loss, then buy.",
+   "start": 0.3,
+   "end": 3.762
+  }
+ ]
+}

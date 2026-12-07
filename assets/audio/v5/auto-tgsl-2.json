@@ -1,0 +1,51 @@
+{
+ "id": "v5/auto-tgsl-2",
+ "voice": "hf_alpha:0.55,bf_emma:0.45",
+ "lang": "b",
+ "speed": 0.9,
+ "duration": 25.357,
+ "cues": [
+  {
+   "id": "buy",
+   "text": "Now, tap Buy.",
+   "start": 0.3,
+   "end": 1.606
+  },
+  {
+   "id": "confirm",
+   "text": "The confirmation already carries the bracket. Target, ten percent. Stop loss, five.",
+   "start": 2.106,
+   "end": 7.465
+  },
+  {
+   "id": "ok",
+   "text": "Confirm.",
+   "start": 7.965,
+   "end": 9.06
+  },
+  {
+   "id": "tgt",
+   "text": "The target order appears on the chart, with the profit it would book.",
+   "start": 9.86,
+   "end": 13.773
+  },
+  {
+   "id": "slo",
+   "text": "And the stop loss order, with the loss it would cap.",
+   "start": 14.273,
+   "end": 17.399
+  },
+  {
+   "id": "orders",
+   "text": "Open Orders.",
+   "start": 18.099,
+   "end": 19.452
+  },
+  {
+   "id": "three",
+   "text": "One tap. Three orders. The entry, the target, and the stop loss.",
+   "start": 20.052,
+   "end": 24.157
+  }
+ ]
+}

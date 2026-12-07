@@ -3,12 +3,12 @@
   "note": "Hindi narration, same voice (hf_beta, C2 cyborg). Rules from the Nov 2026 Hindi voice work: Devanagari for Hindi, product and trading terms kept in Latin (Latin is read with English pronunciation), numbers written as Hindi words, each sentence rendered alone with a breath between. Cue ids match the English tracks so the same callouts sync. bake.py writes assets/audio/c2-hi.",
   "breath": 0.5,
   "pause_add": 0.25,
+  "hard_td": "r1",
   "voices": { "v1hi": { "lang": "h", "voice": "hf_beta", "speed": 0.88 } },
   "tracks": {
     "opening": { "lead": 1.6, "fixed": true, "segments": [
-      { "id": "l1", "say": "ट्रेडिंग की नई पीढ़ी में आपका स्वागत है।", "pause": 1.3 },
-      { "id": "finx", "say": "Fin-ex में आपका स्वागत है।", "caption": "FinX में आपका स्वागत है।", "pause": 1.0 },
-      { "id": "tm", "say": "Trader Mode.", "caption": "Trader Mode।", "pause": 2.2 } ] },
+      { "id": "l1", "say": "Welcome to the next generation of trading.", "pause": 1.3 },
+      { "id": "finx", "say": "Fin-ex Trader Mode में आपका स्वागत है।", "caption": "FinX Trader Mode में आपका स्वागत है।", "pause": 2.2 } ] },
 
     "auto-tgsl-0": { "lead": 0.4, "segments": [
       { "id": "m", "say": "Buy करने से पहले तय कीजिए कि बाहर कहाँ निकलना है।", "pause": 0.5 },
@@ -18,42 +18,36 @@
       { "id": "lines", "say": "आपका target और stop loss पहले से बना है। Order से पहले ही।", "pause": 0.7 },
       { "id": "chip", "say": "T G, S L बटन पर tap कीजिए।", "caption": "TG SL बटन पर tap कीजिए।", "pause": 0.6 },
       { "id": "auto", "say": "Auto T G, S L चालू रखिए।", "caption": "Auto TG / SL चालू रखिए।", "pause": 0.5 },
-      { "id": "tg", "say": "Target दस प्रतिशत रखिए।", "pause": 0.5 },
-      { "id": "sl", "say": "और stop loss पाँच प्रतिशत।", "pause": 0.6 },
+      { "id": "tg", "say": "Target दस percent रखिए।", "pause": 0.5 },
+      { "id": "sl", "say": "और stop loss पाँच percent।", "pause": 0.6 },
       { "id": "pts", "say": "Points में चाहिए? यहाँ बदल सकते हैं।", "pause": 0.6 },
-      { "id": "save", "say": "Save कीजिए। अब यह हर नए order पर लागू होगा।", "pause": 1.0 } ] },
+      { "id": "save", "say": "Save कीजिए। अब यह हर नए order पर apply होगा।", "pause": 1.0 } ] },
     "auto-tgsl-2": { "lead": 0.3, "segments": [
       { "id": "buy", "say": "अब Buy पर tap कीजिए।", "pause": 0.5 },
-      { "id": "confirm", "say": "Confirmation में bracket पहले से है। Target दस प्रतिशत। Stop loss पाँच।", "pause": 0.5 },
+      { "id": "confirm", "say": "Confirmation में bracket पहले से है। Target दस percent। Stop loss पाँच।", "pause": 0.5 },
       { "id": "ok", "say": "Confirm.", "caption": "Confirm।", "pause": 0.8 },
       { "id": "tgt", "say": "Target order chart पर आ गया, उस profit के साथ जो वह book करेगा।", "pause": 0.5 },
       { "id": "slo", "say": "और stop loss order, उस loss के साथ जिसे वह रोकेगा।", "pause": 0.7 },
       { "id": "orders", "say": "Orders खोलिए।", "pause": 0.6 },
       { "id": "three", "say": "एक tap। तीन orders। Entry, target, और stop loss।", "pause": 1.2 } ] },
-    "auto-tgsl-3": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। अपना target और stop loss सेट कीजिए, फिर Buy कीजिए।", "pause": 0.4 } ] },
 
     "enter-0": { "lead": 0.3, "segments": [
-      { "id": "m", "say": "आप F and O tab पर हैं, trade के लिए तैयार।", "caption": "आप F&O tab पर हैं, trade के लिए तैयार।", "pause": 0.5 },
+      { "id": "m", "say": "आप F n O tab पर हैं, trade के लिए तैयार।", "caption": "आप F&O tab पर हैं, trade के लिए तैयार।", "pause": 0.5 },
       { "id": "f", "say": "लेकिन chart, order और positions, अलग अलग screens पर होते हैं।", "pause": 0.4 } ] },
     "enter-1": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "F and O tab खोलिए।", "caption": "F&O tab खोलिए।", "pause": 0.5 },
+      { "id": "s1", "say": "F n O tab खोलिए।", "caption": "F&O tab खोलिए।", "pause": 0.5 },
       { "id": "s2", "say": "Funds के ठीक नीचे, Trade from the Chart ढूँढिए।", "pause": 0.5 },
       { "id": "s3", "say": "एक tap, और आप अंदर। ऊपर chart, नीचे trade panel।", "pause": 0.4 } ] },
-    "enter-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Enter Trader Mode पर tap कीजिए।", "pause": 0.3 } ] },
 
     "rising-fast-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "अभी कौन सा option चल रहा है?", "pause": 0.5 },
-      { "id": "f", "say": "Chain में एक एक strike देखना बहुत धीमा है। तब तक move निकल जाता है।", "pause": 0.4 } ] },
+      { "id": "f", "say": "Chain में एक एक strike देखना बहुत slow है। तब तक move निकल जाता है।", "pause": 0.4 } ] },
     "rising-fast-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Index चुनिए। NIFTY, या SENSEX।", "pause": 0.5 },
       { "id": "s2", "say": "यह list हर पंद्रह सेकंड में refresh होती है।", "pause": 0.5 },
       { "id": "s3", "say": "यह बताता है कि पिछले पाँच मिनट में index कितना चला।", "pause": 0.5 },
-      { "id": "s4", "say": "हर row एक option है, उसकी पाँच मिनट की बढ़त और उसकी कीमत के साथ।", "pause": 0.5 },
+      { "id": "s4", "say": "हर row एक option है, पिछले पाँच मिनट का उसका rise, और उसका price।", "pause": 0.5 },
       { "id": "s5", "say": "Row पर tap कीजिए। वह option Trader Mode में खुल जाता है, trade के लिए तैयार।", "pause": 0.4 } ] },
-    "rising-fast-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Movers card पर किसी भी row पर tap कीजिए।", "pause": 0.3 } ] },
 
     "tools-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "कभी कभी chart, chain और strategy, तीनों एक साथ चाहिए।", "pause": 0.5 },
@@ -62,8 +56,6 @@
       { "id": "s1", "say": "Plus पर tap कीजिए। छह tools, और हर एक tab की तरह खुलता है।", "pause": 0.5 },
       { "id": "s2", "say": "नया tab खुला। आपका chart वहीं का वहीं है।", "pause": 0.5 },
       { "id": "s3", "say": "तीन dots पर tap कीजिए। हर खुला tab, एक tap दूर।", "pause": 0.4 } ] },
-    "tools-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Plus button से Strategy finder खोलिए।", "pause": 0.3 } ] },
 
     "dual-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "आपके पास NIFTY call है। क्या NIFTY खुद ऊपर जा रहा है?", "pause": 0.5 },
@@ -75,8 +67,6 @@
       { "id": "s4", "say": "Full height charts के लिए panel fold कीजिए।", "pause": 0.5 },
       { "id": "s5", "say": "पूरा chart toolkit यहीं है।", "pause": 0.5 },
       { "id": "s6", "say": "और Dark, पूरे workspace को dark कर देता है।", "pause": 0.4 } ] },
-    "dual-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। दूसरा chart बंद कीजिए, फिर दोबारा चालू कीजिए।", "pause": 0.3 } ] },
 
     "switch-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "आपका view बदल गया। अब आपको put चाहिए।", "pause": 0.5 },
@@ -85,42 +75,34 @@
       { "id": "s1", "say": "यह chip call, put, future और index के बीच switch करता है।", "pause": 0.5 },
       { "id": "s2", "say": "P E पर tap कीजिए। वही strike, वही expiry, अब put।", "caption": "PE पर tap कीजिए। वही strike, वही expiry, अब put।", "pause": 0.5 },
       { "id": "s3", "say": "Spot पर index दिखता है। यहाँ Buy और Sell बंद हो जाते हैं।", "pause": 0.4 } ] },
-    "switch-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। पहले put पर, फिर Spot पर switch कीजिए।", "pause": 0.3 } ] },
 
     "contract-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "एक strike ऊपर, budget में बेहतर बैठेगा।", "pause": 0.5 },
-      { "id": "f", "say": "Strike टाइप करना और expiry चुनना, फ़ैसले को धीमा करता है।", "pause": 0.4 } ] },
+      { "id": "f", "say": "Strike type करना और expiry चुनना, decision को slow कर देता है।", "pause": 0.4 } ] },
     "contract-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Buy button बताता है कि एक lot कितने का है।", "pause": 0.5 },
-      { "id": "s2", "say": "एक strike ऊपर। Commit करने से पहले ही cost बदल जाती है।", "pause": 0.5 },
+      { "id": "s2", "say": "एक strike ऊपर। Order से पहले ही cost बदल जाती है।", "pause": 0.5 },
       { "id": "s3", "say": "Chart और tab, नए strike के साथ चलते हैं।", "pause": 0.5 },
-      { "id": "s4", "say": "Weekly और monthly options के लिए expiry पर tap कीजिए।", "pause": 0.5 },
+      { "id": "s4", "say": "Weekly और monthly options के लिए, expiry पर tap कीजिए।", "pause": 0.5 },
       { "id": "s5", "say": "एक चुनिए। सब कुछ update हो जाता है।", "pause": 0.4 } ] },
-    "contract-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। दो strike ऊपर जाइए।", "pause": 0.3 } ] },
 
     "order-0": { "lead": 0.3, "segments": [
-      { "id": "m", "say": "कितना, किस कीमत पर, और कितने समय के लिए?", "pause": 0.5 },
-      { "id": "f", "say": "अंदाज़े की कीमत, या गलत product, यानी गलत order।", "pause": 0.4 } ] },
+      { "id": "m", "say": "कितना, किस price पर, और कितने time के लिए?", "pause": 0.5 },
+      { "id": "f", "say": "अंदाज़े का price, या गलत product, यानी गलत order।", "pause": 0.4 } ] },
     "order-1": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "Limit पर tap कीजिए। आपकी कीमत chart पर एक line की तरह दिखती है।", "pause": 0.5 },
+      { "id": "s1", "say": "Limit पर tap कीजिए। आपका price chart पर एक line की तरह दिखता है।", "pause": 0.5 },
       { "id": "s2", "say": "हर tap उसे एक tick हिलाता है।", "pause": 0.5 },
       { "id": "s3", "say": "Intraday या Delivery चुनिए।", "pause": 0.5 },
       { "id": "s4", "say": "एक lot जोड़िए। Buy button नई cost दिखाता है।", "pause": 0.5 },
       { "id": "s5", "say": "One click बंद हो, तो हर order आप confirm करते हैं।", "pause": 0.4 } ] },
-    "order-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Limit पर switch कीजिए, और कीमत बढ़ाइए।", "pause": 0.3 } ] },
 
     "margin-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "Order, funds से बड़ा है।", "pause": 0.5 },
       { "id": "f", "say": "Reject हुआ order, मौका गँवा देता है।", "pause": 0.4 } ] },
     "margin-1": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "इस order को उपलब्ध funds से ज़्यादा चाहिए।", "pause": 0.5 },
+      { "id": "s1", "say": "इस order को available funds से ज़्यादा चाहिए।", "pause": 0.5 },
       { "id": "s2", "say": "Trader Mode उसे रोकता है, और उतनी quantity बताता है जितनी आप ले सकते हैं।", "pause": 0.5 },
       { "id": "s3", "say": "या funds जोड़िए। Deposit में ठीक उतनी कमी पहले से भरी होती है।", "pause": 0.4 } ] },
-    "margin-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Buy पर tap कीजिए, फिर उतना खरीदिए जितना ले सकते हैं।", "pause": 0.3 } ] },
 
     "manage-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "Order fill हो गया। अब नज़र रखिए, और बदलिए।", "pause": 0.5 },
@@ -129,12 +111,13 @@
       { "id": "s1", "say": "नीली line आपकी position है, live P and L के साथ।", "caption": "नीली line आपकी position है, live P&L के साथ।", "pause": 0.5 },
       { "id": "s2", "say": "Target line दिखाती है कि वह कितना profit book करेगी।", "pause": 0.5 },
       { "id": "s3", "say": "Stop loss line दिखाती है कि वह कितना loss रोकेगी।", "pause": 0.5 },
-      { "id": "s4", "say": "Target line को drag कीजिए। Order भी साथ चलता है।", "pause": 0.5 },
-      { "id": "s5", "say": "या pencil पर tap करके, कीमत बदलिए।", "pause": 0.5 },
-      { "id": "s6", "say": "हर tap एक tick। फिर confirm कीजिए।", "pause": 0.5 },
-      { "id": "s7", "say": "Contract P and L, यहीं live रहता है।", "caption": "Contract P&L, यहीं live रहता है।", "pause": 0.4 } ] },
-    "manage-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। हरी target line को ऊपर drag कीजिए।", "pause": 0.3 } ] },
+      { "id": "s4", "say": "Target बदलना है? उसका handle पकड़िए, और ऊपर drag कीजिए।", "pause": 0.5 },
+      { "id": "s5", "say": "Target order line के साथ चलता है। Drag करते ही expected profit update हो जाता है।", "pause": 0.5 },
+      { "id": "s6", "say": "Stop loss भी ऐसे ही। उसे ऊपर, अपनी entry के पास drag कीजिए।", "pause": 0.5 },
+      { "id": "s7", "say": "अब आपका possible loss कम हो गया।", "pause": 0.5 },
+      { "id": "s8", "say": "Exact price चाहिए? Pencil पर tap करके, price बदलिए।", "pause": 0.5 },
+      { "id": "s9", "say": "हर tap एक tick। फिर confirm कीजिए।", "pause": 0.5 },
+      { "id": "s10", "say": "Contract P and L, यहीं live रहता है।", "caption": "Contract P&L, यहीं live रहता है।", "pause": 0.4 } ] },
 
     "positions-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "सब कुछ देखने, और बाहर निकलने का समय।", "pause": 0.5 },
@@ -144,12 +127,10 @@
       { "id": "s2", "say": "Orders में हर order, उसके status के साथ।", "pause": 0.5 },
       { "id": "s3", "say": "एक position exit कीजिए, या सारी।", "pause": 0.5 },
       { "id": "s4", "say": "बंद हो गई। और आपका chart यहीं है।", "pause": 0.4 } ] },
-    "positions-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Position exit कीजिए।", "pause": 0.3 } ] },
 
     "builder-0": { "lead": 0.3, "segments": [
-      { "id": "m", "say": "NIFTY पर वही view, लेकिन सबसे बड़े नुकसान की सीमा के साथ।", "pause": 0.5 },
-      { "id": "f", "say": "Maximum loss हाथ से निकालना धीमा है।", "pause": 0.4 } ] },
+      { "id": "m", "say": "NIFTY पर वही view, लेकिन worst case limit करके।", "pause": 0.5 },
+      { "id": "f", "say": "Maximum loss हाथ से calculate करना slow है।", "pause": 0.4 } ] },
     "builder-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Market पर अपना view चुनिए।", "pause": 0.5 },
       { "id": "s2", "say": "एक तैयार strategy पर tap कीजिए। Legs अपने आप भर जाते हैं।", "pause": 0.5 },
@@ -158,61 +139,51 @@
       { "id": "s5", "say": "Payoff हर NIFTY level पर profit और loss दिखाता है।", "pause": 0.5 },
       { "id": "s6", "say": "NIFTY हिलाइए। P and L साथ चलता है।", "caption": "NIFTY हिलाइए। P&L साथ चलता है।", "pause": 0.5 },
       { "id": "s7", "say": "Proceed आपको सीधे basket पर ले जाता है।", "pause": 0.4 } ] },
-    "builder-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Payoff खोलिए, और target हिलाइए।", "pause": 0.3 } ] },
 
     "finder-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "View है, लेकिन कोई strategy ध्यान में नहीं।", "pause": 0.5 },
-      { "id": "f", "say": "एक एक strategy की तुलना करने में expertise चाहिए।", "pause": 0.4 } ] },
+      { "id": "f", "say": "हर strategy को एक एक करके compare करने में expertise चाहिए।", "pause": 0.4 } ] },
     "finder-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Finder को NIFTY पर अपना view बताइए।", "pause": 0.5 },
-      { "id": "s2", "say": "हर card बताता है कि उसे कब चुनें, और आप कितना कमा या गँवा सकते हैं।", "pause": 0.5 },
+      { "id": "s2", "say": "हर card बताता है कि उसे कब चुनें, और आप कितना कमा या lose कर सकते हैं।", "pause": 0.5 },
       { "id": "s3", "say": "जो आपके लिए ज़रूरी है, उसी से sort कीजिए।", "pause": 0.5 },
       { "id": "s4", "say": "Neutral view पर जाइए। List बदल जाती है।", "pause": 0.5 },
-      { "id": "s5", "say": "कोई भी card खोलिए। वह builder में, कीमत के साथ खुलता है।", "pause": 0.4 } ] },
-    "finder-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Down चुनिए, फिर सबसे ऊपर वाला card खोलिए।", "pause": 0.3 } ] },
+      { "id": "s5", "say": "कोई भी card खोलिए। वह builder में, price के साथ खुलता है।", "pause": 0.4 } ] },
 
     "chain-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "बहुत से customers option chain से शुरू करते हैं।", "pause": 0.5 },
       { "id": "f", "say": "हर leg दूसरी screen पर दोबारा बनाना, काम दोगुना कर देता है।", "pause": 0.4 } ] },
     "chain-1": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "Strategy चालू हो, तो किसी कीमत पर tap करके leg जोड़िए।", "pause": 0.5 },
+      { "id": "s1", "say": "Strategy on हो, तो किसी price पर tap करके leg जोड़िए।", "pause": 0.5 },
       { "id": "s2", "say": "Buy या Sell चुनिए।", "pause": 0.5 },
       { "id": "s3", "say": "आपकी legs chain पर ही mark हो जाती हैं।", "pause": 0.5 },
       { "id": "s4", "say": "Open Basket, और legs basket में पहुँच जाती हैं।", "pause": 0.4 } ] },
     "chain-2": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "Strategy बंद हो, तो strike पर tap करके उसे खोलिए।", "pause": 0.5 },
+      { "id": "s1", "say": "Strategy off हो, तो strike पर tap करके उसे खोलिए।", "pause": 0.5 },
       { "id": "s2", "say": "Chart चुनिए, या Grot ladder।", "pause": 0.5 },
       { "id": "s3", "say": "और वह chart पर है, trade के लिए तैयार।", "pause": 0.4 } ] },
-    "chain-3": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। एक Buy leg और एक Sell leg जोड़िए, फिर basket खोलिए।", "pause": 0.3 } ] },
 
     "basket-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "सारी legs तैयार हैं। उन्हें एक साथ लगाइए।", "pause": 0.5 },
       { "id": "f", "say": "एक एक करके लगाई legs, अलग अलग fill हो सकती हैं।", "pause": 0.4 } ] },
     "basket-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "हर leg, एक screen पर।", "pause": 0.5 },
-      { "id": "s2", "say": "ज़रूरी funds, उपलब्ध funds के ठीक बगल में।", "pause": 0.5 },
-      { "id": "s3", "say": "ज़्यादा lots जोड़िए, तो order से पहले ही चेतावनी मिलती है।", "pause": 0.5 },
+      { "id": "s2", "say": "ज़रूरी funds, available funds के ठीक बगल में।", "pause": 0.5 },
+      { "id": "s3", "say": "ज़्यादा lots जोड़िए, तो order से पहले ही warning आ जाती है।", "pause": 0.5 },
       { "id": "s4", "say": "Place All. हर leg, एक tap में।", "caption": "Place All। हर leg, एक tap में।", "pause": 0.4 } ] },
-    "basket-2": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Lots को अपने funds से आगे बढ़ाइए।", "pause": 0.3 } ] },
 
     "grot-0": { "lead": 0.3, "segments": [
-      { "id": "m", "say": "अभी थोड़ा खरीदिए, गिरावट पर और, और हर उछाल पर book कीजिए।", "pause": 0.5 },
+      { "id": "m", "say": "अभी थोड़ा खरीदिए, dip पर और, और हर bounce पर profit book कीजिए।", "pause": 0.5 },
       { "id": "f", "say": "हर step हाथ से करने का मतलब है, पूरा दिन screen देखना।", "pause": 0.4 } ] },
     "grot-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "Grot एक auto trader है। यहाँ यह गिरते हुए खरीदता है।", "pause": 0.5 },
       { "id": "s2", "say": "पहली खरीद start price पर होती है।", "pause": 0.5 },
       { "id": "s3", "say": "फिर हर step नीचे, दोबारा खरीदता है।", "pause": 0.5 },
-      { "id": "s4", "say": "और हर हिस्सा तब बेचता है, जब कीमत square off दूरी जितनी बढ़ जाए।", "pause": 0.4 } ] },
+      { "id": "s4", "say": "और हर हिस्सा तब बेचता है, जब price square off distance जितना ऊपर जाए।", "pause": 0.4 } ] },
     "grot-2": { "lead": 0.3, "segments": [
-      { "id": "s1", "say": "इसे start कीजिए। कीमत गिरते ही, Grot हर step खरीदता है।", "pause": 0.5 },
-      { "id": "s2", "say": "कीमत उछलते ही, Grot हर हिस्सा book करता है।", "pause": 0.5 },
+      { "id": "s1", "say": "इसे start कीजिए। Price गिरते ही, Grot हर step पर खरीदता है।", "pause": 0.5 },
+      { "id": "s2", "say": "Price bounce होते ही, Grot हर हिस्सा book करता है।", "pause": 0.5 },
       { "id": "s3", "say": "Grot P and L सिर्फ़ इसी session को गिनता है।", "caption": "Grot P&L सिर्फ़ इसी session को गिनता है।", "pause": 0.4 } ] },
-    "grot-3": { "lead": 0.3, "segments": [
-      { "id": "try", "say": "अब आपकी बारी। Step बदलिए, फिर start कीजिए।", "pause": 0.3 } ] },
 
     "end": { "lead": 0.4, "segments": [
       { "id": "e1", "say": "यह है Trader Mode। Chart, order और exits, एक screen पर।", "pause": 0.6 },

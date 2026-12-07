@@ -30,6 +30,30 @@ def voice_tensor(pipe, voice):
     total = sum(w for _, w in parts)
     return sum(t * (w / total) for t, w in parts)
 
+# Indian English T and D. The Hindi engine reads English t and d as soft dental (त, द), which sounds Spanish.
+# "hard" swaps them to retroflex (ट, ड) in English words only; Hindi words keep their own sounds.
+# Modes: r1 retroflex, r2 retroflex with a small burst of air, r3 retroflex carrying the stress.
+def hard_phonemes(ps, mode):
+    ps = ps.replace("t̪", "t").replace("d̪", "d")
+    T, D = ("ʈʰ", "ɖʰ") if mode == "r2" else ("ʈ", "ɖ")
+    ps = re.sub(r"t(?![ʃs̪ʂɕ])", T, ps)
+    ps = re.sub(r"d(?![ʒʐʑ])", D, ps)
+    if mode == "r3":
+        ps = re.sub(r"(ʈ|ɖ)ˈ", r"ˈ\1", ps)
+    return ps
+
+def hard_say(pipe, text, voice, speed, mode):
+    runs = re.findall(r"[A-Za-z][A-Za-z\-' ,]*[A-Za-z]|[A-Za-z]|[^A-Za-z]+", text)
+    out = []
+    for run in runs:
+        if not run.strip() or not re.search(r"\w", run):
+            continue
+        p, _ = pipe.g2p(run.strip())
+        out.append(hard_phonemes(p, mode) if re.match(r"[A-Za-z]", run) else p)
+    pack = (pipe.load_voice(voice) if isinstance(voice, str) else voice).to(pipe.model.device)
+    r = KPipeline.infer(pipe.model, " ".join(out), pack, speed)
+    return np.asarray(r.audio.cpu().numpy() if hasattr(r.audio, "cpu") else r.audio, dtype=np.float32)
+
 def trim(a, thr=0.008):
     idx = np.where(np.abs(a) > thr)[0]
     if not len(idx):
@@ -48,7 +72,8 @@ if "voices" in spec and "tracks" in spec:
                                  # Unhurried delivery: a breath between sentences and extra room between lines.
                                  # A track marked "fixed" keeps its exact timing (the opening is locked to the intro sound).
                                  "breath": None if tr.get("fixed") else spec.get("breath"),
-                                 "pause_add": 0.0 if tr.get("fixed") else spec.get("pause_add", 0.0)})
+                                 "pause_add": 0.0 if tr.get("fixed") else spec.get("pause_add", 0.0),
+                                 "hard": spec.get("hard_td")})
         os.makedirs(f"{OUT}/{vid}", exist_ok=True)
 
 log = []
@@ -68,7 +93,10 @@ for job in spec["jobs"]:
             sents = [x for x in re.split(r"(?<=[.!?।])\s+", seg["say"].strip()) if x] if breath else [seg["say"]]
             pieces = []
             for sent in sents:
-                parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(sent, voice=voice, speed=speed) if a is not None]
+                if job.get("hard"):
+                    parts = [hard_say(pipe, sent, voice, speed, job["hard"])]
+                else:
+                    parts = [np.asarray(a, dtype=np.float32) for _, _, a in pipe(sent, voice=voice, speed=speed) if a is not None]
                 if not parts: continue
                 if pieces: pieces.append(np.zeros(int(SR * breath), dtype=np.float32))
                 pieces.append(trim(np.concatenate(parts)))

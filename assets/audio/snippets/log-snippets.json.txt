@@ -1,0 +1,5 @@
+f1/snip: 16.9s, 4 cues, 8.2s CPU
+f2/snip: 18.1s, 4 cues, 4.6s CPU
+f3/snip: 16.8s, 4 cues, 6.0s CPU
+f4/snip: 17.4s, 4 cues, 5.4s CPU
+f5/snip: 18.1s, 4 cues, 4.9s CPU

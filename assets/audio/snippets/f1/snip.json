@@ -1,0 +1,33 @@
+{
+ "id": "f1/snip",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.9,
+ "duration": 16.879,
+ "cues": [
+  {
+   "id": "l1",
+   "text": "Welcome to the next generation of trading.",
+   "start": 1.8,
+   "end": 4.305
+  },
+  {
+   "id": "finx",
+   "text": "Welcome to FinX.",
+   "start": 5.605,
+   "end": 7.087
+  },
+  {
+   "id": "tm",
+   "text": "Trader Mode.",
+   "start": 8.087,
+   "end": 9.206
+  },
+  {
+   "id": "inst",
+   "text": "Tap the target and stop loss button. Set them once. Every order then carries both.",
+   "start": 11.406,
+   "end": 16.479
+  }
+ ]
+}

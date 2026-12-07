@@ -203,3 +203,9 @@ body.narrow { overflow: auto; background: #fff; }
 .stage.narrow .menu .list { grid-template-columns: 1fr; }
 .stage.narrow .say-list li { grid-template-columns: 1fr; gap: 2px; }
 body.narrow.hero-on .phone-area { visibility: hidden; }
+
+/* wrap-up: full width, two columns, no phone */
+body[data-kind="end"] .stage:not(.narrow) .phone-area { display: none; }
+body[data-kind="end"] .stage:not(.narrow) .story { width: 1424px; }
+body[data-kind="end"] .stage:not(.narrow) .say-list { columns: 2; column-gap: 56px; }
+body[data-kind="end"] .stage:not(.narrow) .say-list li { break-inside: avoid; font-size: 16px; grid-template-columns: 140px 1fr; padding: 9px 0; }

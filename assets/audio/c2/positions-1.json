@@ -3,7 +3,7 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 13.443,
+ "duration": 13.453,
  "cues": [
   {
    "id": "s1",
@@ -15,19 +15,19 @@
    "id": "s2",
    "text": "Orders shows every order, by status.",
    "start": 2.944,
-   "end": 5.332
+   "end": 5.338
   },
   {
    "id": "s3",
    "text": "Exit one position, or exit them all.",
-   "start": 6.082,
-   "end": 8.72
+   "start": 6.088,
+   "end": 8.727
   },
   {
    "id": "s4",
    "text": "Closed. And your chart is still right here.",
-   "start": 9.47,
-   "end": 12.793
+   "start": 9.477,
+   "end": 12.803
   }
  ]
 }

@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 30.274,
+ "duration": 30.275,
  "cues": [
   {
    "id": "buy",
@@ -15,37 +15,37 @@
    "id": "confirm",
    "text": "Confirmation \u092e\u0947\u0902 bracket \u092a\u0939\u0932\u0947 \u0938\u0947 \u0939\u0948\u0964 Target \u0926\u0938 percent\u0964 Stop loss \u092a\u093e\u0901\u091a\u0964",
    "start": 2.792,
-   "end": 9.002
+   "end": 8.994
   },
   {
    "id": "ok",
    "text": "Confirm\u0964",
-   "start": 9.752,
-   "end": 10.749
+   "start": 9.744,
+   "end": 10.741
   },
   {
    "id": "tgt",
    "text": "Target order chart \u092a\u0930 \u0906 \u0917\u092f\u093e, \u0909\u0938 profit \u0915\u0947 \u0938\u093e\u0925 \u091c\u094b \u0935\u0939 book \u0915\u0930\u0947\u0917\u093e\u0964",
-   "start": 11.799,
-   "end": 16.394
+   "start": 11.791,
+   "end": 16.385
   },
   {
    "id": "slo",
    "text": "\u0914\u0930 stop loss order, \u0909\u0938 loss \u0915\u0947 \u0938\u093e\u0925 \u091c\u093f\u0938\u0947 \u0935\u0939 \u0930\u094b\u0915\u0947\u0917\u093e\u0964",
-   "start": 17.144,
-   "end": 20.864
+   "start": 17.135,
+   "end": 20.859
   },
   {
    "id": "orders",
    "text": "Orders \u0916\u094b\u0932\u093f\u090f\u0964",
-   "start": 21.814,
-   "end": 23.094
+   "start": 21.809,
+   "end": 23.076
   },
   {
    "id": "three",
    "text": "\u090f\u0915 tap\u0964 \u0924\u0940\u0928 orders\u0964 Entry, target, \u0914\u0930 stop loss\u0964",
-   "start": 23.944,
-   "end": 28.824
+   "start": 23.926,
+   "end": 28.825
   }
  ]
 }

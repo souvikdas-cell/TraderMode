@@ -3,7 +3,7 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 24.978,
+ "duration": 24.979,
  "cues": [
   {
    "id": "s1",
@@ -27,13 +27,13 @@
    "id": "s4",
    "text": "हर row एक option है, पिछले पाँच मिनट का उसका rise, और उसका price।",
    "start": 13.042,
-   "end": 17.651
+   "end": 17.649
   },
   {
    "id": "s5",
    "text": "Row पर tap कीजिए। वह option Trader Mode में खुल जाता है, trade के लिए तैयार।",
-   "start": 18.401,
-   "end": 24.328
+   "start": 18.399,
+   "end": 24.329
   }
  ]
 }

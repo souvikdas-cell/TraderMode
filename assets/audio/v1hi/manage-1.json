@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 48.533,
+ "duration": 48.507,
  "cues": [
   {
    "id": "s1",
@@ -21,49 +21,49 @@
    "id": "s3",
    "text": "Stop loss line \u0926\u093f\u0916\u093e\u0924\u0940 \u0939\u0948 \u0915\u093f \u0935\u0939 \u0915\u093f\u0924\u0928\u093e loss \u0930\u094b\u0915\u0947\u0917\u0940\u0964",
    "start": 9.285,
-   "end": 12.849
+   "end": 12.848
   },
   {
    "id": "s4",
    "text": "Target \u092c\u0926\u0932\u0928\u093e \u0939\u0948? \u0909\u0938\u0915\u093e handle \u092a\u0915\u0921\u093c\u093f\u090f, \u0914\u0930 \u090a\u092a\u0930 drag \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 13.599,
+   "start": 13.598,
    "end": 18.533
   },
   {
    "id": "s5",
    "text": "Target order line \u0915\u0947 \u0938\u093e\u0925 \u091a\u0932\u0924\u093e \u0939\u0948\u0964 Drag \u0915\u0930\u0924\u0947 \u0939\u0940 expected profit update \u0939\u094b \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
    "start": 19.283,
-   "end": 25.704
+   "end": 25.691
   },
   {
    "id": "s6",
    "text": "Stop loss \u092d\u0940 \u0910\u0938\u0947 \u0939\u0940\u0964 \u0909\u0938\u0947 \u090a\u092a\u0930, \u0905\u092a\u0928\u0940 entry \u0915\u0947 \u092a\u093e\u0938 drag \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 26.454,
-   "end": 31.775
+   "start": 26.441,
+   "end": 31.764
   },
   {
    "id": "s7",
    "text": "\u0905\u092c \u0906\u092a\u0915\u093e possible loss \u0915\u092e \u0939\u094b \u0917\u092f\u093e\u0964",
-   "start": 32.525,
-   "end": 34.945
+   "start": 32.514,
+   "end": 34.935
   },
   {
    "id": "s8",
    "text": "Exact price \u091a\u093e\u0939\u093f\u090f? Pencil \u092a\u0930 tap \u0915\u0930\u0915\u0947, price \u092c\u0926\u0932\u093f\u090f\u0964",
-   "start": 35.695,
-   "end": 40.347
+   "start": 35.685,
+   "end": 40.329
   },
   {
    "id": "s9",
    "text": "\u0939\u0930 tap \u090f\u0915 tick\u0964 \u092b\u093f\u0930 confirm \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 41.097,
-   "end": 44.549
+   "start": 41.079,
+   "end": 44.522
   },
   {
    "id": "s10",
    "text": "Contract P&L, \u092f\u0939\u0940\u0902 live \u0930\u0939\u0924\u093e \u0939\u0948\u0964",
-   "start": 45.299,
-   "end": 47.883
+   "start": 45.272,
+   "end": 47.857
   }
  ]
 }

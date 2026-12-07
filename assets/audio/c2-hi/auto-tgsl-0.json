@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.027,
+ "duration": 10.033,
  "cues": [
   {
    "id": "m",
    "text": "Buy करने से पहले तय कीजिए कि बाहर कहाँ निकलना है।",
    "start": 0.4,
-   "end": 4.111
+   "end": 4.117
   },
   {
    "id": "f",
    "text": "ज़्यादातर traders order लगा देते हैं, और exit भूल जाते हैं।",
-   "start": 4.861,
-   "end": 8.977
+   "start": 4.867,
+   "end": 8.983
   }
  ]
 }

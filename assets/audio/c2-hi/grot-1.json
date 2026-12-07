@@ -3,18 +3,18 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 17.815,
+ "duration": 17.813,
  "cues": [
   {
    "id": "s1",
    "text": "Grot एक auto trader है। यहाँ यह गिरते हुए खरीदता है।",
    "start": 0.3,
-   "end": 4.781
+   "end": 4.78
   },
   {
    "id": "s2",
    "text": "पहली खरीद start price पर होती है।",
-   "start": 5.531,
+   "start": 5.53,
    "end": 8.067
   },
   {
@@ -27,7 +27,7 @@
    "id": "s4",
    "text": "और हर हिस्सा तब बेचता है, जब price square off distance जितना ऊपर जाए।",
    "start": 12.38,
-   "end": 17.165
+   "end": 17.163
   }
  ]
 }

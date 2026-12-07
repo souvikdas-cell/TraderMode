@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.153,
+ "duration": 8.152,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "\u0905\u0902\u0926\u093e\u091c\u093c\u0947 \u0915\u093e price, \u092f\u093e \u0917\u0932\u0924 product, \u092f\u093e\u0928\u0940 \u0917\u0932\u0924 order\u0964",
    "start": 3.949,
-   "end": 7.503
+   "end": 7.502
   }
  ]
 }

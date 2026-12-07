@@ -3,7 +3,7 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 27.501,
+ "duration": 27.479,
  "cues": [
   {
    "id": "look",
@@ -15,43 +15,43 @@
    "id": "lines",
    "text": "Your target and stop loss are already drawn. Before any order.",
    "start": 2.133,
-   "end": 6.825
+   "end": 6.826
   },
   {
    "id": "chip",
    "text": "Tap the TG SL button.",
-   "start": 7.775,
-   "end": 9.772
+   "start": 7.776,
+   "end": 9.773
   },
   {
    "id": "auto",
    "text": "Keep Auto TG / SL on.",
-   "start": 10.622,
-   "end": 12.531
+   "start": 10.623,
+   "end": 12.525
   },
   {
    "id": "tg",
    "text": "Set the target to ten percent.",
-   "start": 13.281,
-   "end": 15.317
+   "start": 13.275,
+   "end": 15.309
   },
   {
    "id": "sl",
    "text": "And the stop loss to five percent.",
-   "start": 16.067,
-   "end": 18.238
+   "start": 16.059,
+   "end": 18.23
   },
   {
    "id": "pts",
    "text": "Prefer points? You can switch here.",
-   "start": 19.088,
-   "end": 22.124
+   "start": 19.08,
+   "end": 22.116
   },
   {
    "id": "save",
    "text": "Save. It now applies to every new order.",
-   "start": 22.974,
-   "end": 26.251
+   "start": 22.966,
+   "end": 26.229
   }
  ]
 }

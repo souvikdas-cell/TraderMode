@@ -3,25 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 10.59,
+ "duration": 10.605,
  "cues": [
   {
    "id": "s1",
    "text": "Strategy off \u0939\u094b, \u0924\u094b strike \u092a\u0930 tap \u0915\u0930\u0915\u0947 \u0909\u0938\u0947 \u0916\u094b\u0932\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 3.937
+   "end": 3.94
   },
   {
    "id": "s2",
    "text": "Chart \u091a\u0941\u0928\u093f\u090f, \u092f\u093e Grot ladder\u0964",
-   "start": 4.687,
-   "end": 6.605
+   "start": 4.69,
+   "end": 6.619
   },
   {
    "id": "s3",
    "text": "\u0914\u0930 \u0935\u0939 chart \u092a\u0930 \u0939\u0948, trade \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930\u0964",
-   "start": 7.355,
-   "end": 9.94
+   "start": 7.369,
+   "end": 9.955
   }
  ]
 }

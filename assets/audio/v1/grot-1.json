@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.839,
+ "duration": 15.838,
  "cues": [
   {
    "id": "s1",
@@ -15,19 +15,19 @@
    "id": "s2",
    "text": "The first buy happens at the start price.",
    "start": 5.004,
-   "end": 7.342
+   "end": 7.34
   },
   {
    "id": "s3",
    "text": "It buys again at every step lower.",
-   "start": 8.092,
-   "end": 10.21
+   "start": 8.09,
+   "end": 10.208
   },
   {
    "id": "s4",
    "text": "And sells each piece once the price rises by the square off distance.",
-   "start": 10.96,
-   "end": 15.189
+   "start": 10.958,
+   "end": 15.188
   }
  ]
 }

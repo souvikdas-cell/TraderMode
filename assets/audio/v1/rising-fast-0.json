@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.7,
+ "duration": 8.697,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "Scanning the chain strike by strike is too slow. The move is gone by then.",
    "start": 3.075,
-   "end": 8.05
+   "end": 8.047
   }
  ]
 }

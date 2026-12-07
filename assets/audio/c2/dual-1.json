@@ -3,7 +3,7 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 17.574,
+ "duration": 17.58,
  "cues": [
   {
    "id": "s1",
@@ -15,31 +15,31 @@
    "id": "s2",
    "text": "Below it, Nifty itself, on the same time axis.",
    "start": 2.327,
-   "end": 5.259
+   "end": 5.261
   },
   {
    "id": "s3",
    "text": "Tap split for one big chart.",
-   "start": 6.009,
-   "end": 7.795
+   "start": 6.011,
+   "end": 7.801
   },
   {
    "id": "s4",
    "text": "Fold the panel for full height charts.",
-   "start": 8.545,
-   "end": 10.769
+   "start": 8.551,
+   "end": 10.774
   },
   {
    "id": "s5",
    "text": "The full chart toolkit sits right here.",
-   "start": 11.519,
-   "end": 13.855
+   "start": 11.524,
+   "end": 13.86
   },
   {
    "id": "s6",
    "text": "And Dark turns the whole workspace dark.",
-   "start": 14.605,
-   "end": 16.924
+   "start": 14.61,
+   "end": 16.93
   }
  ]
 }

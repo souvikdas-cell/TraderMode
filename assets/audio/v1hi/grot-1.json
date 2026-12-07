@@ -3,18 +3,18 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 17.815,
+ "duration": 17.813,
  "cues": [
   {
    "id": "s1",
    "text": "Grot \u090f\u0915 auto trader \u0939\u0948\u0964 \u092f\u0939\u093e\u0901 \u092f\u0939 \u0917\u093f\u0930\u0924\u0947 \u0939\u0941\u090f \u0916\u0930\u0940\u0926\u0924\u093e \u0939\u0948\u0964",
    "start": 0.3,
-   "end": 4.781
+   "end": 4.78
   },
   {
    "id": "s2",
    "text": "\u092a\u0939\u0932\u0940 \u0916\u0930\u0940\u0926 start price \u092a\u0930 \u0939\u094b\u0924\u0940 \u0939\u0948\u0964",
-   "start": 5.531,
+   "start": 5.53,
    "end": 8.067
   },
   {
@@ -27,7 +27,7 @@
    "id": "s4",
    "text": "\u0914\u0930 \u0939\u0930 \u0939\u093f\u0938\u094d\u0938\u093e \u0924\u092c \u092c\u0947\u091a\u0924\u093e \u0939\u0948, \u091c\u092c price square off distance \u091c\u093f\u0924\u0928\u093e \u090a\u092a\u0930 \u091c\u093e\u090f\u0964",
    "start": 12.38,
-   "end": 17.165
+   "end": 17.163
   }
  ]
 }

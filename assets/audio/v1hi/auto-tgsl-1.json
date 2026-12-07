@@ -3,55 +3,55 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 29.389,
+ "duration": 29.379,
  "cues": [
   {
    "id": "look",
    "text": "Chart \u0926\u0947\u0916\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 1.61
+   "end": 1.599
   },
   {
    "id": "lines",
    "text": "\u0906\u092a\u0915\u093e target \u0914\u0930 stop loss \u092a\u0939\u0932\u0947 \u0938\u0947 \u092c\u0928\u093e \u0939\u0948\u0964 Order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940\u0964",
-   "start": 2.21,
-   "end": 7.062
+   "start": 2.199,
+   "end": 7.051
   },
   {
    "id": "chip",
    "text": "TG SL \u092c\u091f\u0928 \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 8.012,
-   "end": 10.556
+   "start": 8.001,
+   "end": 10.546
   },
   {
    "id": "auto",
    "text": "Auto TG / SL \u091a\u093e\u0932\u0942 \u0930\u0916\u093f\u090f\u0964",
-   "start": 11.406,
-   "end": 13.673
+   "start": 11.396,
+   "end": 13.661
   },
   {
    "id": "tg",
    "text": "Target \u0926\u0938 percent \u0930\u0916\u093f\u090f\u0964",
-   "start": 14.423,
-   "end": 16.355
+   "start": 14.411,
+   "end": 16.344
   },
   {
    "id": "sl",
    "text": "\u0914\u0930 stop loss \u092a\u093e\u0901\u091a percent\u0964",
-   "start": 17.105,
-   "end": 18.953
+   "start": 17.094,
+   "end": 18.942
   },
   {
    "id": "pts",
    "text": "Points \u092e\u0947\u0902 \u091a\u093e\u0939\u093f\u090f? \u092f\u0939\u093e\u0901 \u092c\u0926\u0932 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
-   "start": 19.803,
-   "end": 23.242
+   "start": 19.792,
+   "end": 23.232
   },
   {
    "id": "save",
    "text": "Save \u0915\u0940\u091c\u093f\u090f\u0964 \u0905\u092c \u092f\u0939 \u0939\u0930 \u0928\u090f order \u092a\u0930 apply \u0939\u094b\u0917\u093e\u0964",
-   "start": 24.092,
-   "end": 28.139
+   "start": 24.082,
+   "end": 28.129
   }
  ]
 }

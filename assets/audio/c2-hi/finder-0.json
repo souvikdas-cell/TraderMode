@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.716,
+ "duration": 8.717,
  "cues": [
   {
    "id": "m",
    "text": "View है, लेकिन कोई strategy ध्यान में नहीं।",
    "start": 0.3,
-   "end": 3.052
+   "end": 3.054
   },
   {
    "id": "f",
    "text": "हर strategy को एक एक करके compare करने में expertise चाहिए।",
-   "start": 3.802,
-   "end": 8.066
+   "start": 3.804,
+   "end": 8.067
   }
  ]
 }

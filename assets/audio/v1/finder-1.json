@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.924,
+ "duration": 18.931,
  "cues": [
   {
    "id": "s1",
@@ -27,13 +27,13 @@
    "id": "s4",
    "text": "Switch to a neutral view. The list changes.",
    "start": 10.096,
-   "end": 13.595
+   "end": 13.591
   },
   {
    "id": "s5",
    "text": "Open any card. It arrives priced, in the builder.",
-   "start": 14.345,
-   "end": 18.274
+   "start": 14.341,
+   "end": 18.281
   }
  ]
 }

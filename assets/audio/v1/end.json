@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.112,
+ "duration": 11.265,
  "cues": [
   {
    "id": "e1",
-   "text": "That's Trader Mode. Chart, order and exits, on one screen.",
+   "text": "That's Trader Mode. Your all-in-one trading command centre. Chart, order and positions, on one screen.",
    "start": 0.4,
-   "end": 4.62
+   "end": 7.765
   },
   {
    "id": "e2",
    "text": "Show it to your next customer.",
-   "start": 5.47,
-   "end": 7.462
+   "start": 8.615,
+   "end": 10.615
   }
  ]
 }

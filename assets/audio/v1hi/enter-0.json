@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.072,
+ "duration": 18.305,
  "cues": [
   {
    "id": "m",
    "text": "\u0906\u092a F&O tab \u092a\u0930 \u0939\u0948\u0902, trade \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930\u0964",
    "start": 0.3,
-   "end": 3.321
+   "end": 3.324
   },
   {
    "id": "f",
    "text": "\u0932\u0947\u0915\u093f\u0928 chart, order \u0914\u0930 positions, \u0905\u0932\u0917 \u0905\u0932\u0917 screens \u092a\u0930 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902\u0964",
-   "start": 4.071,
-   "end": 8.422
+   "start": 4.074,
+   "end": 8.424
+  },
+  {
+   "id": "h",
+   "text": "\u0907\u0938\u0940\u0932\u093f\u090f Trader Mode \u0939\u0948 \u0906\u092a\u0915\u093e all-in-one trading hub\u0964 \u090f\u0915 command centre, \u091c\u0939\u093e\u0901 chart, order \u0914\u0930 positions, \u090f\u0915 \u0939\u0940 screen \u092a\u0930 \u0939\u0948\u0902\u0964",
+   "start": 9.274,
+   "end": 17.655
   }
  ]
 }

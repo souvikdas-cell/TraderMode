@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.722,
+ "duration": 7.719,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "Most traders place the order, and forget the exits.",
    "start": 3.594,
-   "end": 6.672
+   "end": 6.669
   }
  ]
 }

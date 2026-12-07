@@ -3,19 +3,19 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 6.073,
+ "duration": 6.066,
  "cues": [
   {
    "id": "m",
    "text": "Order, funds \u0938\u0947 \u092c\u0921\u093c\u093e \u0939\u0948\u0964",
    "start": 0.3,
-   "end": 1.972
+   "end": 1.963
   },
   {
    "id": "f",
    "text": "Reject \u0939\u0941\u0906 order, \u092e\u094c\u0915\u093e \u0917\u0901\u0935\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
-   "start": 2.722,
-   "end": 5.423
+   "start": 2.713,
+   "end": 5.416
   }
  ]
 }

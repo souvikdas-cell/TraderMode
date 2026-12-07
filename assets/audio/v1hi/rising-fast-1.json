@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 24.978,
+ "duration": 24.979,
  "cues": [
   {
    "id": "s1",
@@ -27,13 +27,13 @@
    "id": "s4",
    "text": "\u0939\u0930 row \u090f\u0915 option \u0939\u0948, \u092a\u093f\u091b\u0932\u0947 \u092a\u093e\u0901\u091a \u092e\u093f\u0928\u091f \u0915\u093e \u0909\u0938\u0915\u093e rise, \u0914\u0930 \u0909\u0938\u0915\u093e price\u0964",
    "start": 13.042,
-   "end": 17.651
+   "end": 17.649
   },
   {
    "id": "s5",
    "text": "Row \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964 \u0935\u0939 option Trader Mode \u092e\u0947\u0902 \u0916\u0941\u0932 \u091c\u093e\u0924\u093e \u0939\u0948, trade \u0915\u0947 \u0932\u093f\u090f \u0924\u0948\u092f\u093e\u0930\u0964",
-   "start": 18.401,
-   "end": 24.328
+   "start": 18.399,
+   "end": 24.329
   }
  ]
 }

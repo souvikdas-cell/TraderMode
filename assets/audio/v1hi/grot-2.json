@@ -3,25 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 13.738,
+ "duration": 13.742,
  "cues": [
   {
    "id": "s1",
    "text": "\u0907\u0938\u0947 start \u0915\u0940\u091c\u093f\u090f\u0964 Price \u0917\u093f\u0930\u0924\u0947 \u0939\u0940, Grot \u0939\u0930 step \u092a\u0930 \u0916\u0930\u0940\u0926\u0924\u093e \u0939\u0948\u0964",
    "start": 0.3,
-   "end": 5.367
+   "end": 5.372
   },
   {
    "id": "s2",
    "text": "Price bounce \u0939\u094b\u0924\u0947 \u0939\u0940, Grot \u0939\u0930 \u0939\u093f\u0938\u094d\u0938\u093e book \u0915\u0930\u0924\u093e \u0939\u0948\u0964",
-   "start": 6.117,
-   "end": 9.374
+   "start": 6.122,
+   "end": 9.379
   },
   {
    "id": "s3",
    "text": "Grot P&L \u0938\u093f\u0930\u094d\u092b\u093c \u0907\u0938\u0940 session \u0915\u094b \u0917\u093f\u0928\u0924\u093e \u0939\u0948\u0964",
-   "start": 10.124,
-   "end": 13.088
+   "start": 10.129,
+   "end": 13.092
   }
  ]
 }

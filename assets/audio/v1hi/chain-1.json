@@ -3,31 +3,31 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 14.418,
+ "duration": 14.429,
  "cues": [
   {
    "id": "s1",
    "text": "Strategy on \u0939\u094b, \u0924\u094b \u0915\u093f\u0938\u0940 price \u092a\u0930 tap \u0915\u0930\u0915\u0947 leg \u091c\u094b\u0921\u093c\u093f\u090f\u0964",
    "start": 0.3,
-   "end": 4.01
+   "end": 4.013
   },
   {
    "id": "s2",
    "text": "Buy \u092f\u093e Sell \u091a\u0941\u0928\u093f\u090f\u0964",
-   "start": 4.76,
-   "end": 6.199
+   "start": 4.763,
+   "end": 6.207
   },
   {
    "id": "s3",
    "text": "\u0906\u092a\u0915\u0940 legs chain \u092a\u0930 \u0939\u0940 mark \u0939\u094b \u091c\u093e\u0924\u0940 \u0939\u0948\u0902\u0964",
-   "start": 6.949,
-   "end": 9.593
+   "start": 6.957,
+   "end": 9.601
   },
   {
    "id": "s4",
    "text": "Open Basket, \u0914\u0930 legs basket \u092e\u0947\u0902 \u092a\u0939\u0941\u0901\u091a \u091c\u093e\u0924\u0940 \u0939\u0948\u0902\u0964",
-   "start": 10.343,
-   "end": 13.768
+   "start": 10.351,
+   "end": 13.779
   }
  ]
 }

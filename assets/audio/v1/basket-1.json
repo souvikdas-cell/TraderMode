@@ -3,31 +3,31 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 13.525,
+ "duration": 13.523,
  "cues": [
   {
    "id": "s1",
    "text": "Every leg, on one screen.",
    "start": 0.3,
-   "end": 2.069
+   "end": 2.068
   },
   {
    "id": "s2",
    "text": "Funds needed, right next to funds available.",
-   "start": 2.819,
-   "end": 5.648
+   "start": 2.818,
+   "end": 5.647
   },
   {
    "id": "s3",
    "text": "Add too many lots, and you're warned before you place.",
-   "start": 6.398,
-   "end": 9.21
+   "start": 6.397,
+   "end": 9.209
   },
   {
    "id": "s4",
    "text": "Place all. Every leg goes in one tap.",
-   "start": 9.96,
-   "end": 12.875
+   "start": 9.959,
+   "end": 12.873
   }
  ]
 }

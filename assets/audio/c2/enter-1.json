@@ -3,7 +3,7 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 12.163,
+ "duration": 12.179,
  "cues": [
   {
    "id": "s1",
@@ -21,7 +21,7 @@
    "id": "s3",
    "text": "One tap, and you're in. Chart on top. Trade panel below.",
    "start": 6.364,
-   "end": 11.513
+   "end": 11.529
   }
  ]
 }

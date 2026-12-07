@@ -3,43 +3,43 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.923,
+ "duration": 18.915,
  "cues": [
   {
    "id": "s1",
    "text": "\u090a\u092a\u0930, option\u0964",
    "start": 0.3,
-   "end": 1.47
+   "end": 1.459
   },
   {
    "id": "s2",
    "text": "\u0909\u0938\u0915\u0947 \u0928\u0940\u091a\u0947, NIFTY \u0916\u0941\u0926, \u0909\u0938\u0940 time axis \u092a\u0930\u0964",
-   "start": 2.12,
-   "end": 5.122
+   "start": 2.109,
+   "end": 5.113
   },
   {
    "id": "s3",
    "text": "\u090f\u0915 \u092c\u0921\u093c\u0947 chart \u0915\u0947 \u0932\u093f\u090f split \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 5.872,
-   "end": 8.635
+   "start": 5.863,
+   "end": 8.627
   },
   {
    "id": "s4",
    "text": "Full height charts \u0915\u0947 \u0932\u093f\u090f panel fold \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 9.385,
-   "end": 12.049
+   "start": 9.377,
+   "end": 12.04
   },
   {
    "id": "s5",
    "text": "\u092a\u0942\u0930\u093e chart toolkit \u092f\u0939\u0940\u0902 \u0939\u0948\u0964",
-   "start": 12.799,
-   "end": 14.724
+   "start": 12.79,
+   "end": 14.715
   },
   {
    "id": "s6",
    "text": "\u0914\u0930 Dark, \u092a\u0942\u0930\u0947 workspace \u0915\u094b dark \u0915\u0930 \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
-   "start": 15.474,
-   "end": 18.273
+   "start": 15.465,
+   "end": 18.265
   }
  ]
 }

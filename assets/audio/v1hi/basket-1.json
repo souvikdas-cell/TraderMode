@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.124,
+ "duration": 15.11,
  "cues": [
   {
    "id": "s1",
@@ -15,19 +15,19 @@
    "id": "s2",
    "text": "\u091c\u093c\u0930\u0942\u0930\u0940 funds, available funds \u0915\u0947 \u0920\u0940\u0915 \u092c\u0917\u0932 \u092e\u0947\u0902\u0964",
    "start": 2.792,
-   "end": 6.224
+   "end": 6.223
   },
   {
    "id": "s3",
    "text": "\u091c\u093c\u094d\u092f\u093e\u0926\u093e lots \u091c\u094b\u0921\u093c\u093f\u090f, \u0924\u094b order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940 warning \u0906 \u091c\u093e\u0924\u0940 \u0939\u0948\u0964",
-   "start": 6.974,
+   "start": 6.973,
    "end": 11.001
   },
   {
    "id": "s4",
    "text": "Place All\u0964 \u0939\u0930 leg, \u090f\u0915 tap \u092e\u0947\u0902\u0964",
    "start": 11.751,
-   "end": 14.474
+   "end": 14.46
   }
  ]
 }

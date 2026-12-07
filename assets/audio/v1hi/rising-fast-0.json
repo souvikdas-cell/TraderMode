@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.12,
+ "duration": 9.147,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "Chain \u092e\u0947\u0902 \u090f\u0915 \u090f\u0915 strike \u0926\u0947\u0916\u0928\u093e \u092c\u0939\u0941\u0924 slow \u0939\u0948\u0964 \u0924\u092c \u0924\u0915 move \u0928\u093f\u0915\u0932 \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
    "start": 3.348,
-   "end": 8.47
+   "end": 8.497
   }
  ]
 }

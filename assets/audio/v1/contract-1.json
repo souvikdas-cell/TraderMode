@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.556,
+ "duration": 18.566,
  "cues": [
   {
    "id": "s1",
@@ -15,25 +15,25 @@
    "id": "s2",
    "text": "One strike higher. The cost changes before you commit.",
    "start": 3.55,
-   "end": 7.484
+   "end": 7.483
   },
   {
    "id": "s3",
    "text": "The chart and the tab follow the new strike.",
-   "start": 8.234,
-   "end": 10.612
+   "start": 8.233,
+   "end": 10.611
   },
   {
    "id": "s4",
    "text": "Tap the expiry for weekly and monthly options.",
-   "start": 11.362,
-   "end": 14.272
+   "start": 11.361,
+   "end": 14.271
   },
   {
    "id": "s5",
    "text": "Pick one. Everything updates.",
-   "start": 15.022,
-   "end": 17.906
+   "start": 15.021,
+   "end": 17.916
   }
  ]
 }

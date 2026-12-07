@@ -9,13 +9,13 @@
    "id": "m",
    "text": "All the legs are ready. Place them together.",
    "start": 0.3,
-   "end": 3.772
+   "end": 3.771
   },
   {
    "id": "f",
    "text": "Legs placed one by one can fill unevenly.",
-   "start": 4.522,
-   "end": 7.358
+   "start": 4.521,
+   "end": 7.357
   }
  ]
 }

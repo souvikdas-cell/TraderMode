@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 41.642,
+ "duration": 41.644,
  "cues": [
   {
    "id": "s1",
@@ -15,55 +15,55 @@
    "id": "s2",
    "text": "The target line shows the profit it would book.",
    "start": 4.173,
-   "end": 7.006
+   "end": 7.004
   },
   {
    "id": "s3",
    "text": "The stop loss line shows the loss it would cap.",
-   "start": 7.756,
-   "end": 10.469
+   "start": 7.754,
+   "end": 10.466
   },
   {
    "id": "s4",
    "text": "To move your target, hold its handle, and drag it up.",
-   "start": 11.219,
-   "end": 14.449
+   "start": 11.216,
+   "end": 14.453
   },
   {
    "id": "s5",
    "text": "The target order moves with the line. The expected profit updates as you drag.",
-   "start": 15.199,
-   "end": 20.235
+   "start": 15.203,
+   "end": 20.241
   },
   {
    "id": "s6",
    "text": "The stop loss works the same way. Drag it up, closer to your entry.",
-   "start": 20.985,
-   "end": 25.808
+   "start": 20.991,
+   "end": 25.814
   },
   {
    "id": "s7",
    "text": "Now your possible loss is smaller.",
-   "start": 26.558,
-   "end": 28.61
+   "start": 26.564,
+   "end": 28.621
   },
   {
    "id": "s8",
    "text": "Want an exact price? Tap the pencil, and edit it.",
-   "start": 29.36,
-   "end": 33.429
+   "start": 29.371,
+   "end": 33.44
   },
   {
    "id": "s9",
    "text": "Each tap moves it one tick. Then confirm.",
-   "start": 34.179,
-   "end": 37.729
+   "start": 34.19,
+   "end": 37.735
   },
   {
    "id": "s10",
    "text": "Contract P&L stays live, right here.",
-   "start": 38.479,
-   "end": 40.992
+   "start": 38.485,
+   "end": 40.994
   }
  ]
 }

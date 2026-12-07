@@ -33,7 +33,8 @@
 
     "enter-0": { "lead": 0.3, "segments": [
       { "id": "m", "say": "आप F n O tab पर हैं, trade के लिए तैयार।", "caption": "आप F&O tab पर हैं, trade के लिए तैयार।", "pause": 0.5 },
-      { "id": "f", "say": "लेकिन chart, order और positions, अलग अलग screens पर होते हैं।", "pause": 0.4 } ] },
+      { "id": "f", "say": "लेकिन chart, order और positions, अलग अलग screens पर होते हैं।", "pause": 0.6 },
+      { "id": "h", "say": "इसीलिए Trader Mode है आपका all in one trading hub। एक command centre, जहाँ chart, order और positions, एक ही screen पर हैं।", "caption": "इसीलिए Trader Mode है आपका all-in-one trading hub। एक command centre, जहाँ chart, order और positions, एक ही screen पर हैं।", "pause": 0.4 } ] },
     "enter-1": { "lead": 0.3, "segments": [
       { "id": "s1", "say": "F n O tab खोलिए।", "caption": "F&O tab खोलिए।", "pause": 0.5 },
       { "id": "s2", "say": "Funds के ठीक नीचे, Trade from the Chart ढूँढिए।", "pause": 0.5 },
@@ -186,7 +187,7 @@
       { "id": "s3", "say": "Grot P and L सिर्फ़ इसी session को गिनता है।", "caption": "Grot P&L सिर्फ़ इसी session को गिनता है।", "pause": 0.4 } ] },
 
     "end": { "lead": 0.4, "segments": [
-      { "id": "e1", "say": "यह है Trader Mode। Chart, order और exits, एक screen पर।", "pause": 0.6 },
+      { "id": "e1", "say": "यह है Trader Mode। आपका all in one trading command centre। Chart, order और positions, एक ही screen पर।", "caption": "यह है Trader Mode। आपका all-in-one trading command centre। Chart, order और positions, एक ही screen पर।", "pause": 0.6 },
       { "id": "e2", "say": "अपने अगले customer को यह दिखाइए।", "pause": 0.4 } ] }
   }
 }

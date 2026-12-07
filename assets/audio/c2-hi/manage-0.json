@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.943,
+ "duration": 9.946,
  "cues": [
   {
    "id": "m",
    "text": "Order fill हो गया। अब नज़र रखिए, और बदलिए।",
    "start": 0.3,
-   "end": 4.258
+   "end": 4.261
   },
   {
    "id": "f",
    "text": "आमतौर पर P&L एक screen पर होता है, और exits दूसरी पर।",
-   "start": 5.008,
-   "end": 9.293
+   "start": 5.011,
+   "end": 9.296
   }
  ]
 }

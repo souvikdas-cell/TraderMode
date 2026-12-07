@@ -145,7 +145,8 @@ export class Narrator {
     const ticket = (this.ticket = (this.ticket || 0) + 1), track = this.track;
     const stale = () => ticket !== this.ticket || track !== this.track;
     const audible = this.sound && this.track.src && !this.failed;
-    this.el.muted = !audible;
+    // forceMute (evals): the real file plays, so real end-of-file timing is tested, but silently, which needs no tap.
+    this.el.muted = !audible || !!this.forceMute;
     if (audible) {
       try {
         await this.start(from, stale);
@@ -158,14 +159,30 @@ export class Narrator {
   /* Gate: playback holds just before time t until the scene catches up (null opens it). Keeps voice and visuals locked. */
   gateAt(t) {
     this.gate = t;
-    if (this.gated && (t == null || this.time < t)) { this.gated = false; this.resume(); }
+    // Opening the gate always resumes. A held voice must never be left paused because it drifted past the next mark.
+    if (this.gated) { this.gated = false; this.resume(); }
+  }
+  /* Holds playback exactly at time t. If the timer fired late (busy page, background tab), rewind the overshoot,
+     so the next line still starts on its own callout instead of the voice deadlocking past its stop. */
+  // Only rewind where the file can really seek there; some servers cannot, and a failed seek jumps to 0.
+  canSeekTo(t) { const s = this.el.seekable; for (let i = 0; i < (s ? s.length : 0); i++) if (s.start(i) <= t && s.end(i) >= t && s.end(i) > 0.5) return true; return false; }
+  holdAt(t) {
+    this.gated = true;
+    this.pause();
+    if (this.time > t + 0.02) {
+      if (this.virtual.paused) this.virtual.offset = t;
+      else if (this.canSeekTo(t)) { try { this.el.currentTime = t; } catch (_) {} }
+    }
   }
   /* Starts the audible element. Separate so evals can stand in for the browser's play() timing. */
   async start(from, stale) {
-    const c = ac(); if (c && c.state === "suspended") await c.resume();
-    if (stale()) return;
-    this.graph();
+    if (!this.forceMute) {
+      const c = ac(); if (c && c.state === "suspended") await c.resume();
+      if (stale()) return;
+      this.graph();
+    }
     this.el.currentTime = from;
+    this.el.defaultPlaybackRate = this.el.playbackRate = this.rate || 1;
     await this.el.play();
   }
   goVirtual(from) { try { this.el.pause(); } catch (_) {} this.virtual = { running: true, t0: performance.now(), offset: from }; }
@@ -207,7 +224,7 @@ export class Narrator {
         this.emit({ type: "caption", text: cue && this.captionsOn ? cue.text : "" });
         if (cue) this.emit({ type: "cue", id: cue.id, cue });
       }
-      if (this.gate != null && !this.gated && this.playing && t >= this.gate) { this.gated = true; this.pause(); }
+      if (this.gate != null && !this.gated && this.playing && t >= this.gate) { this.holdAt(this.gate); }
       if (this.track.duration && t >= this.track.duration && this.virtual.running) { this.virtual = { running: false, ended: true, t0: 0, offset: this.track.duration }; this.emit({ type: "end" }); return; }
       this.tm = setTimeout(step, 40); // one timer: keeps running in background tabs, never doubles up
     };

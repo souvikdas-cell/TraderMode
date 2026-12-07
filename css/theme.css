@@ -172,3 +172,5 @@ body[data-lang="hi"] .caption { line-height: 1.55; }
 .stage.narrow .h-gate { padding: 0 20px; }
 .stage.narrow .h-problem { width: auto; font-size: 40px; }
 .story-in .where { margin-top: 26px; }
+/* The core motive line in chapter 1: stands apart from the problem line without a new colour. */
+.beat.intro .big.hub { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink, #0F0E16); font-weight: 800; color: var(--ink, #0F0E16); }

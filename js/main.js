@@ -24,6 +24,8 @@ const bedStop = () => { try { introBed.pause(); } catch (_) {} };
 // Narration language: English or Hindi, same C2 voice. Hindi audio lives in <voice>-hi, its script in narration/hi.json.
 let LANG = new URLSearchParams(location.search).get("lang") || localStorage.getItem("tmg-lang") || "en";
 const audioDir = () => (LANG === "hi" ? `${VOICE}-hi` : VOICE);
+// Bump whenever narration audio is regenerated: audio and its timing file must always come from the same build.
+const AUDIO_V = "2026-12-07d";
 const SCRIPTS = {};
 let gestured = false;
 async function loadScript() {
@@ -52,12 +54,12 @@ async function trackFor(key) {
   const sc = await loadScript();
   const segs = (sc.tracks[key] && sc.tracks[key].segments) || [];
   try {
-    const r = await fetch(`assets/audio/${audioDir()}/${key}.json`);
+    const r = await fetch(`assets/audio/${audioDir()}/${key}.json?v=${AUDIO_V}`);
     if (r.ok) {
       const j = await r.json();
       j.cues.forEach((c, i) => { c.id = c.id || (segs[i] && segs[i].id); });
       j.cues = withTraderModeCue(key, j.cues);
-      return { key, src: `assets/audio/${audioDir()}/${key}.mp3`, duration: j.duration, cues: j.cues };
+      return { key, src: `assets/audio/${audioDir()}/${key}.mp3?v=${AUDIO_V}`, duration: j.duration, cues: j.cues };
     }
   } catch (_) {}
   if (!segs.length) return null;
@@ -116,7 +118,7 @@ function renderStory(b) {
     html = chapterHead(ch, b.ci);
     // Short by design: the headline and one line set the scene, the animation and its callouts do the explaining.
     if (b.kind === "intro") {
-      html += `<div class="beat intro"><p class="big">${esc(ch.m || ch.moment)}</p><p class="big mute">${esc(ch.f || ch.friction)}</p></div><div class="where">${esc(ch.where)}</div>`;
+      html += `<div class="beat intro"><p class="big">${esc(ch.m || ch.moment)}</p><p class="big mute">${esc(ch.f || ch.friction)}</p>${ch.hub ? `<p class="big hub">${esc(ch.hub)}</p>` : ""}</div><div class="where">${esc(ch.where)}</div>`;
     } else if (b.kind === "demo") {
       html += `<div class="beat demo">${ch.visual ? `<div class="visual" id="visual"></div>` : ""}</div>${benefit(ch)}`;
     } else if (b.kind === "try") {
@@ -661,8 +663,8 @@ const unlockVoice = () => {
 };
 window.addEventListener("pointerdown", unlockVoice, true);
 window.addEventListener("keydown", unlockVoice, true);
-window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed };
-if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => m.run(window.__guide));
+window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG };
+if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => (new URLSearchParams(location.search).get("evals") === "flow" ? m.flow : m.run)(window.__guide));
 
 /* Region marker: names the product area in view, so the HUD label always means something. */
 const SHEETS = { newTab: "New tab", openTabs: "Open tabs", addChart: "Add chart", expiry: "Select expiry", tgsl: "Default TG / SL", confirm: "Confirm order", margin: "Not enough margin", positions: "Positions", pickUnd: "Pick underlying", chainLeg: "Add leg", openIn: "Open in", chainSettings: "Chain settings", fSort: "Sort", newGrot: "New grot", grotContract: "Choose contract", modify: "Modify order" };

@@ -3,7 +3,7 @@
  "voice": "c2 (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.551,
+ "duration": 7.552,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "Typing strikes and picking expiries slows the decision.",
    "start": 3.612,
-   "end": 6.901
+   "end": 6.902
   }
  ]
 }

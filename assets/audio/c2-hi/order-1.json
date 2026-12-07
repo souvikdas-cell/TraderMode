@@ -3,7 +3,7 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 20.769,
+ "duration": 20.768,
  "cues": [
   {
    "id": "s1",
@@ -21,19 +21,19 @@
    "id": "s3",
    "text": "Intraday या Delivery चुनिए।",
    "start": 9.231,
-   "end": 11.223
+   "end": 11.222
   },
   {
    "id": "s4",
    "text": "एक lot जोड़िए। Buy button नई cost दिखाता है।",
-   "start": 11.973,
+   "start": 11.972,
    "end": 16.028
   },
   {
    "id": "s5",
    "text": "One click बंद हो, तो हर order आप confirm करते हैं।",
    "start": 16.778,
-   "end": 20.119
+   "end": 20.118
   }
  ]
 }

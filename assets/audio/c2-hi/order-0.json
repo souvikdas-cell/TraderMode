@@ -3,7 +3,7 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.153,
+ "duration": 8.152,
  "cues": [
   {
    "id": "m",
@@ -15,7 +15,7 @@
    "id": "f",
    "text": "अंदाज़े का price, या गलत product, यानी गलत order।",
    "start": 3.949,
-   "end": 7.503
+   "end": 7.502
   }
  ]
 }

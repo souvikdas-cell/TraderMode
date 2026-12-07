@@ -36,7 +36,7 @@ export const CHAPTERS = [
     moment: "A customer opens the F&O tab and wants to trade an option.",
     friction: "Charts, order screens and positions sit in different places. Each move between them costs time and attention.",
     feature: "The Trade from the Chart card on the F&O tab opens Trader Mode in one tap.",
-    benefit: "One tap from the F&O home into a single trading screen.",
+    benefit: "One tap from the F&O home into the all-in-one trading hub: chart, order and positions in one command centre.",
     where: "F&O tab › Trade from the Chart › Enter Trader Mode",
     steps: ["Open the F&O tab.", "Find the Trade from the Chart card below Funds.", "Tap Enter Trader Mode."],
     note: "Start on the customer's own F&O tab. Point at the card under Funds. Say: this is where chart trading starts.",
@@ -631,7 +631,7 @@ export const END = {
 
 /* On-screen copy: one line each. The long fields above feed the printable guide and branch notes. */
 const SHORT = {
-  enter: ["Ready to trade on the F&O tab.", "Chart, order and positions sit on separate screens.", "One tap into a single trading screen."],
+  enter: ["Ready to trade on the F&O tab.", "Chart, order and positions sit on separate screens.", "One tap into your all-in-one trading hub."],
   "rising-fast": ["Which option is moving right now?", "Scanning the chain strike by strike is too slow.", "See what is moving. Tap to trade it."],
   tools: ["Chart, chain and strategy at once.", "Each tool usually means leaving the last one.", "Six tools, side by side as tabs."],
   dual: ["Is NIFTY itself rising?", "An option chart alone hides the index.", "Option and index on one time axis."],
@@ -656,6 +656,8 @@ const TRY = {
 };
 CHAPTERS.forEach((c) => {
   const s = SHORT[c.id]; if (s) { c.m = s[0]; c.f = s[1]; c.b = s[2]; }
+  // The core motive, said once where the guide starts: separate screens are why Trader Mode is one command centre.
+  if (c.id === "enter") c.hub = "That is why Trader Mode is your all-in-one trading hub: one command centre.";
   const t = c.beats.find((b) => b.kind === "try"); if (t && TRY[c.id]) t.prompt = TRY[c.id];
   // Narration track per scene: <chapter id>-<beat index> (narration/chapters.json). A missing track means a silent scene.
   c.beats.forEach((b, i) => { if (b.kind === "try") delete b.audio; else if (!b.audio) b.audio = `${c.id}-${i}`; }); // no "Your turn" voice: it broke the flow

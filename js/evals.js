@@ -212,3 +212,74 @@ export async function run(G) {
     `<div style="margin-top:8px;color:#aaa">window.__evalReport has the full list.</div>`;
   return window.__evalReport;
 }
+
+/* Real-audio flow (index.html?evals=flow). Plays the actual MP3s, muted (browsers allow that without a tap) and
+   sped up, through every scene in English and Hindi with Play on. Real files expose what a simulated clock hides:
+   end-of-file timing, decoding, gating. Flags any scene that stops moving and says why. */
+export async function flow(G) {
+  const { go, BEATS, director, P, narrator, setLang } = G;
+  const RATE = 3;
+  const results = [];
+  const pass = (scene, check) => results.push({ scene, check, ok: true });
+  const fail = (scene, check, detail) => results.push({ scene, check, ok: false, detail });
+  const panel = document.createElement("div");
+  panel.id = "eval-panel";
+  panel.style.cssText = "position:fixed;left:12px;top:12px;z-index:9999;background:#0F0E16;color:#fff;font:13px/1.4 Onest,sans-serif;padding:12px 14px;border-radius:10px;max-width:560px;max-height:90vh;overflow:auto";
+  document.body.appendChild(panel);
+  const name = (b) => (b.ch ? `${b.ch.id}/${b.bi}` : b.kind);
+  const why = () => {
+    const n = narrator, b = BEATS[P.i];
+    return `${name(b)}: voice ${n.time.toFixed(2)} of ${n.track ? n.track.duration.toFixed(2) : "none"}, playing ${n.playing}, held ${n.gated}` +
+      `${n.gate != null ? ` at ${n.gate.toFixed(2)}` : ""}, file ended ${n.el.ended}, demo running ${!!P.directorActive}, demo done ${!!P.demoDone}`;
+  };
+  /* Every narration file must match its timing file: a stale or mismatched pair stalls or drifts. */
+  for (const dir of ["c2", "c2-hi"]) {
+    const keys = [...new Set(BEATS.map((b) => b.audio).filter(Boolean)), "opening"];
+    const bad = [];
+    for (const key of keys) {
+      panel.textContent = `Checking audio files (${dir}): ${key}`;
+      try {
+        const j = await (await fetch(`assets/audio/${dir}/${key}.json`, { cache: "no-store" })).json();
+        const a = new Audio(); a.preload = "metadata"; a.src = `assets/audio/${dir}/${key}.mp3?nc=${Date.now()}`;
+        const d = await new Promise((res) => { a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(NaN); setTimeout(() => res(NaN), 6000); });
+        if (!(Math.abs(d - j.duration) < 0.06)) bad.push(`${key} (file ${isNaN(d) ? "missing" : d.toFixed(2)} vs timing ${j.duration.toFixed(2)})`);
+        const ids = (j.cues || []).map((c) => c.id);
+        if (new Set(ids).size !== ids.length || ids.some((x) => !x)) bad.push(`${key} (cue ids missing or repeated)`);
+      } catch (e) { bad.push(`${key} (no timing file)`); }
+    }
+    bad.length ? fail(`Audio files ${dir}`, "every file matches its timing file", bad.join("; ")) : pass(`Audio files ${dir}`, "every file matches its timing file");
+  }
+
+  for (const lang of ["en", "hi"]) {
+    setLang(lang, false);
+    Object.assign(narrator, { sound: true, forceMute: true, failed: false, rate: RATE });
+    director.speed = 1.35 * RATE;
+    P.playing = true;
+    go(1);
+    let last = -1, since = performance.now(), stuck = null;
+    const silent = new Set();
+    const t0 = performance.now();
+    while (P.i < BEATS.length - 1) {
+      await sleep(200);
+      panel.textContent = `Real-audio flow (${lang}): ${name(BEATS[P.i])} (${P.i}/${BEATS.length - 1})`;
+      if (P.i !== last) { last = P.i; since = performance.now(); continue; }
+      const b = BEATS[P.i];
+      if (b.audio && narrator.track && narrator.track.key === b.audio && (narrator.failed || !narrator.track.src)) silent.add(name(b));
+      const dur = narrator.track ? narrator.track.duration : 0;
+      const budget = Math.max(12000, (dur / RATE) * 1000 + 15000);
+      if (performance.now() - since > budget) { stuck = why(); break; }
+      if (!P.playing) { stuck = `Play turned off at ${name(b)}`; break; }
+      if (performance.now() - t0 > 12 * 60 * 1000) { stuck = "took over 12 minutes"; break; }
+    }
+    stuck ? fail(`Flow ${lang}`, "plays from chapter 1 to the wrap-up without a tap", stuck) : pass(`Flow ${lang}`, "plays from chapter 1 to the wrap-up without a tap");
+    silent.size ? fail(`Flow ${lang}`, "every scene plays its real audio file", [...silent].join(", ")) : pass(`Flow ${lang}`, "every scene plays its real audio file");
+    P.playing = false; director.cancel(); narrator.stop();
+  }
+  Object.assign(narrator, { forceMute: false, rate: 1 });
+  director.speed = 1.35;
+  const failed = results.filter((r) => !r.ok);
+  window.__flowReport = { total: results.length, failed: failed.length, failures: failed, results };
+  panel.innerHTML = `<b style="font-size:15px">${failed.length ? `${failed.length} of ${results.length} flow checks failed` : `All ${results.length} flow checks passed`}</b>` +
+    (failed.length ? `<ol style="margin:8px 0 0;padding-left:18px">${failed.map((f) => `<li><b>${f.scene}</b>: ${f.check}<br><span style="color:#F9EB21">${String(f.detail).replace(/</g, "&lt;")}</span></li>`).join("")}</ol>` : "");
+  return window.__flowReport;
+}

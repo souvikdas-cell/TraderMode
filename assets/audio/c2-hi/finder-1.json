@@ -3,37 +3,37 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 23.512,
+ "duration": 23.521,
  "cues": [
   {
    "id": "s1",
    "text": "Finder को NIFTY पर अपना view बताइए।",
    "start": 0.3,
-   "end": 2.836
+   "end": 2.835
   },
   {
    "id": "s2",
    "text": "हर card बताता है कि उसे कब चुनें, और आप कितना कमा या lose कर सकते हैं।",
-   "start": 3.586,
-   "end": 8.849
+   "start": 3.585,
+   "end": 8.848
   },
   {
    "id": "s3",
    "text": "जो आपके लिए ज़रूरी है, उसी से sort कीजिए।",
-   "start": 9.599,
-   "end": 12.835
+   "start": 9.598,
+   "end": 12.834
   },
   {
    "id": "s4",
    "text": "Neutral view पर जाइए। List बदल जाती है।",
-   "start": 13.585,
+   "start": 13.584,
    "end": 17.441
   },
   {
    "id": "s5",
    "text": "कोई भी card खोलिए। वह builder में, price के साथ खुलता है।",
    "start": 18.191,
-   "end": 22.862
+   "end": 22.871
   }
  ]
 }

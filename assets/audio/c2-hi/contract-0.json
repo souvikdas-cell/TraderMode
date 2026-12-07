@@ -9,12 +9,12 @@
    "id": "m",
    "text": "एक strike ऊपर, budget में बेहतर बैठेगा।",
    "start": 0.3,
-   "end": 3.365
+   "end": 3.366
   },
   {
    "id": "f",
    "text": "Strike type करना और expiry चुनना, decision को slow कर देता है।",
-   "start": 4.115,
+   "start": 4.116,
    "end": 8.57
   }
  ]

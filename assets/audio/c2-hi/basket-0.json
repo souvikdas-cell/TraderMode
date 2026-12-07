@@ -3,19 +3,19 @@
  "voice": "c2-hi (hf_beta, cyborg)",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.38,
+ "duration": 9.391,
  "cues": [
   {
    "id": "m",
    "text": "सारी legs तैयार हैं। उन्हें एक साथ लगाइए।",
    "start": 0.3,
-   "end": 4.079
+   "end": 4.09
   },
   {
    "id": "f",
    "text": "एक एक करके लगाई legs, अलग अलग fill हो सकती हैं।",
-   "start": 4.829,
-   "end": 8.73
+   "start": 4.84,
+   "end": 8.741
   }
  ]
 }

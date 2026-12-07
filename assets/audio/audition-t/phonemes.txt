@@ -1,0 +1,91 @@
+en-now: OK (As now: Hindi engine, dental T and D)
+  Tap the target.
+    asked: tˈap ðə tˈɑːɡɪt.
+  Set your stop loss, then place the order.
+    asked: sˈɛt jɔː stˈɒp lˈɒs, ðˈɛn plˈAs ðɪ ˈɔːdə.
+  Trade from the chart, on the F n O tab.
+    asked: tɹˈAd fɹʌmðə ʧˈɑːt, ɒnðɪ ˈɛf ˈɛn ˈQ tˈab.
+
+en-fix: OK (Hindi engine, T and D swapped to Indian retroflex)
+  Tap the target.
+    asked: tˈap ðə tˈɑːɡɪt
+    fixed: ʈˈap ðə ʈˈɑːɡɪʈ
+  Set your stop loss, then place the order.
+    asked: sˈɛt jɔː stˈɒp lˈɒs ðˈɛn plˈAs ðɪ ˈɔːdə
+    fixed: sˈɛʈ jɔː sʈˈɒp lˈɒs ðˈɛn plˈAs ðɪ ˈɔːɖə
+  Trade from the chart, on the F n O tab.
+    asked: tɹˈAd fɹʌmðə ʧˈɑːt ɒnðɪ ˈɛf ˈɛn ˈQ tˈab
+    fixed: ʈɹˈAɖ fɹʌmðə ʧˈɑːʈ ɒnðɪ ˈɛf ˈɛn ˈQ ʈˈab
+
+en-us: OK (English engine (American sounds), same voice)
+  Tap the target.
+    asked: tˈæp ðə tˈɑɹɡət.
+  Set your stop loss, then place the order.
+    asked: sˈɛt jʊɹ stˈɑp lˈɔs, ðˈɛn plˈAs ði ˈɔɹdəɹ.
+  Trade from the chart, on the F n O tab.
+    asked: tɹˈAd fɹʌm ðə ʧˈɑɹt, ˌɔn ði ˈɛf ˈɛn ˈO tˈæb.
+
+en-uk: OK (English engine (British sounds), same voice)
+  Tap the target.
+    asked: tˈap ðə tˈɑːɡɪt.
+  Set your stop loss, then place the order.
+    asked: sˈɛt jɔː stˈɒp lˈɒs, ðˈɛn plˈAs ði ˈɔːdə.
+  Trade from the chart, on the F n O tab.
+    asked: tɹˈAd fɹɒm ðə ʧˈɑːt, ˌɒn ði ˈɛf ˈɛn ˈQ tˈab.
+
+fno-now: OK (F n O spellings, as now)
+  Open the F n O tab.
+    asked: ˈQpən ðɪ ˈɛf ˈɛn ˈQ tˈab.
+  Open the F-n-O tab.
+    asked: ˈQpən ðɪ ˈɛfˈɛnˈQ tˈab.
+  Open the F and O tab.
+    asked: ˈQpən ðɪ ˈɛf and ˈQ tˈab.
+
+fno-fix: OK (F n O spellings, retroflex fix)
+  Open the F n O tab.
+    asked: ˈQpən ðɪ ˈɛf ˈɛn ˈQ tˈab
+    fixed: ˈQpən ðɪ ˈɛf ˈɛn ˈQ ʈˈab
+  Open the F-n-O tab.
+    asked: ˈQpən ðɪ ˈɛfˈɛnˈQ tˈab
+    fixed: ˈQpən ðɪ ˈɛfˈɛnˈQ ʈˈab
+  Open the F and O tab.
+    asked: ˈQpən ðɪ ˈɛf and ˈQ tˈab
+    fixed: ˈQpən ðɪ ˈɛf anɖ ˈQ ʈˈab
+
+hi-a: OK (Hindi intro A, everyday words)
+  Trading की next generation में आपका स्वागत है।
+    asked: tɹˈAdɪŋ ki nˈɛkst ʤˌɛnəɹˈAʃən mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Fin-ex में आपका स्वागत है।
+    asked: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    asked: tɹˈAdə mˈQd.
+
+hi-a-fix: OK (Hindi intro A, retroflex fix on English words)
+  Trading की next generation में आपका स्वागत है।
+    asked: tɹˈAdɪŋ ki nˈɛkst ʤˌɛnəɹˈAʃən mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+    fixed: ʈɹˈAɖɪŋ ki nˈɛksʈ ʤˌɛnəɹˈAʃən mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Fin-ex में आपका स्वागत है।
+    asked: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+    fixed: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    asked: tɹˈAdə mˈQd
+    fixed: ʈɹˈAɖə mˈQɖ
+
+hi-b: OK (Hindi intro B, English first line)
+  Welcome to the next generation of trading.
+    asked: wˈɛlkʌm tə ðə nˈɛkst ʤˌɛnəɹˈAʃən ɒv tɹˈAdɪŋ.
+  Fin-ex में आपका स्वागत है।
+    asked: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    asked: tɹˈAdə mˈQd.
+
+hi-b-fix: OK (Hindi intro B, retroflex fix)
+  Welcome to the next generation of trading.
+    asked: wˈɛlkʌm tə ðə nˈɛkst ʤˌɛnəɹˈAʃən ɒv tɹˈAdɪŋ
+    fixed: wˈɛlkʌm ʈə ðə nˈɛksʈ ʤˌɛnəɹˈAʃən ɒv ʈɹˈAɖɪŋ
+  Fin-ex में आपका स्वागत है।
+    asked: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+    fixed: fˈɪnˈɛks mẽː ˌaːpkˌaː sʋˈaːɡət hɛː
+  Trader Mode.
+    asked: tɹˈAdə mˈQd
+    fixed: ʈɹˈAɖə mˈQɖ

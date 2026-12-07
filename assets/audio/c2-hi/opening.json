@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/opening",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 11.779,
+ "cues": [
+  {
+   "id": "l1",
+   "text": "ट्रेडिंग की नई पीढ़ी में आपका स्वागत है।",
+   "start": 1.6,
+   "end": 4.241
+  },
+  {
+   "id": "finx",
+   "text": "FinX में आपका स्वागत है।",
+   "start": 5.541,
+   "end": 7.489
+  },
+  {
+   "id": "tm",
+   "text": "Trader Mode।",
+   "start": 8.489,
+   "end": 9.579
+  }
+ ]
+}

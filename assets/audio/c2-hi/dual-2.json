@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/dual-2",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 5.767,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। दूसरा chart बंद कीजिए, फिर दोबारा चालू कीजिए।",
+   "start": 0.3,
+   "end": 5.467
+  }
+ ]
+}

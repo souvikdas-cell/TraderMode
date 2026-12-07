@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/switch-0",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 8.195,
+ "cues": [
+  {
+   "id": "m",
+   "text": "आपका view बदल गया। अब आपको put चाहिए।",
+   "start": 0.3,
+   "end": 3.933
+  },
+  {
+   "id": "f",
+   "text": "Contract दोबारा ढूँढने में, मौका निकल जाता है।",
+   "start": 4.433,
+   "end": 7.795
+  }
+ ]
+}

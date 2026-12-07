@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/auto-tgsl-3",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 5.944,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। अपना target और stop loss सेट कीजिए, फिर Buy कीजिए।",
+   "start": 0.3,
+   "end": 5.544
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/chain-2",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 9.482,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Strategy बंद हो, तो strike पर tap करके उसे खोलिए।",
+   "start": 0.3,
+   "end": 3.777
+  },
+  {
+   "id": "s2",
+   "text": "Chart चुनिए, या Grot ladder।",
+   "start": 4.277,
+   "end": 6.058
+  },
+  {
+   "id": "s3",
+   "text": "और वह chart पर है, trade के लिए तैयार।",
+   "start": 6.558,
+   "end": 9.082
+  }
+ ]
+}

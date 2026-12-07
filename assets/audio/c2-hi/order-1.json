@@ -1,0 +1,39 @@
+{
+ "id": "v1hi/order-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 18.786,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Limit पर tap कीजिए। आपकी कीमत chart पर एक line की तरह दिखती है।",
+   "start": 0.3,
+   "end": 5.264
+  },
+  {
+   "id": "s2",
+   "text": "हर tap उसे एक tick हिलाता है।",
+   "start": 5.764,
+   "end": 7.902
+  },
+  {
+   "id": "s3",
+   "text": "Intraday या Delivery चुनिए।",
+   "start": 8.402,
+   "end": 10.361
+  },
+  {
+   "id": "s4",
+   "text": "एक lot जोड़िए। Buy button नई cost दिखाता है।",
+   "start": 10.861,
+   "end": 14.603
+  },
+  {
+   "id": "s5",
+   "text": "One click बंद हो, तो हर order आप confirm करते हैं।",
+   "start": 15.103,
+   "end": 18.386
+  }
+ ]
+}

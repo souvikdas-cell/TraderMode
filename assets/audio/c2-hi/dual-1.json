@@ -1,0 +1,45 @@
+{
+ "id": "v1hi/dual-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 16.85,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "ऊपर, option।",
+   "start": 0.3,
+   "end": 1.433
+  },
+  {
+   "id": "s2",
+   "text": "उसके नीचे, NIFTY खुद, उसी time axis पर।",
+   "start": 1.833,
+   "end": 4.667
+  },
+  {
+   "id": "s3",
+   "text": "एक बड़े chart के लिए split पर tap कीजिए।",
+   "start": 5.167,
+   "end": 7.768
+  },
+  {
+   "id": "s4",
+   "text": "Full height charts के लिए panel fold कीजिए।",
+   "start": 8.268,
+   "end": 10.85
+  },
+  {
+   "id": "s5",
+   "text": "पूरा chart toolkit यहीं है।",
+   "start": 11.35,
+   "end": 13.176
+  },
+  {
+   "id": "s6",
+   "text": "और Dark, पूरे workspace को dark कर देता है।",
+   "start": 13.676,
+   "end": 16.45
+  }
+ ]
+}

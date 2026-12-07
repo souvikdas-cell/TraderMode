@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/contract-2",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 3.935,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। दो strike ऊपर जाइए।",
+   "start": 0.3,
+   "end": 3.635
+  }
+ ]
+}

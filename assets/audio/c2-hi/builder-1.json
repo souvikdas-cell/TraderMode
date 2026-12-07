@@ -1,0 +1,51 @@
+{
+ "id": "v1hi/builder-1",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 24.352,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Market पर अपना view चुनिए।",
+   "start": 0.3,
+   "end": 2.278
+  },
+  {
+   "id": "s2",
+   "text": "एक तैयार strategy पर tap कीजिए। Legs अपने आप भर जाते हैं।",
+   "start": 2.778,
+   "end": 7.334
+  },
+  {
+   "id": "s3",
+   "text": "यह है best case, और worst case।",
+   "start": 7.834,
+   "end": 9.872
+  },
+  {
+   "id": "s4",
+   "text": "फिर breakeven, और ज़रूरी funds।",
+   "start": 10.372,
+   "end": 12.589
+  },
+  {
+   "id": "s5",
+   "text": "Payoff हर NIFTY level पर profit और loss दिखाता है।",
+   "start": 13.089,
+   "end": 16.543
+  },
+  {
+   "id": "s6",
+   "text": "NIFTY हिलाइए। P&L साथ चलता है।",
+   "start": 17.043,
+   "end": 20.471
+  },
+  {
+   "id": "s7",
+   "text": "Proceed आपको सीधे basket पर ले जाता है।",
+   "start": 20.971,
+   "end": 23.952
+  }
+ ]
+}

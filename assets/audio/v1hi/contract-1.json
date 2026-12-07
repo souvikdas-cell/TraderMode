@@ -1,0 +1,39 @@
+{
+ "id": "v1hi/contract-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 19.898,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Buy button \u092c\u0924\u093e\u0924\u093e \u0939\u0948 \u0915\u093f \u090f\u0915 lot \u0915\u093f\u0924\u0928\u0947 \u0915\u093e \u0939\u0948\u0964",
+   "start": 0.3,
+   "end": 3.135
+  },
+  {
+   "id": "s2",
+   "text": "\u090f\u0915 strike \u090a\u092a\u0930\u0964 Commit \u0915\u0930\u0928\u0947 \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940 cost \u092c\u0926\u0932 \u091c\u093e\u0924\u0940 \u0939\u0948\u0964",
+   "start": 3.635,
+   "end": 8.146
+  },
+  {
+   "id": "s3",
+   "text": "Chart \u0914\u0930 tab, \u0928\u090f strike \u0915\u0947 \u0938\u093e\u0925 \u091a\u0932\u0924\u0947 \u0939\u0948\u0902\u0964",
+   "start": 8.646,
+   "end": 11.387
+  },
+  {
+   "id": "s4",
+   "text": "Weekly \u0914\u0930 monthly options \u0915\u0947 \u0932\u093f\u090f expiry \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964",
+   "start": 11.887,
+   "end": 15.693
+  },
+  {
+   "id": "s5",
+   "text": "\u090f\u0915 \u091a\u0941\u0928\u093f\u090f\u0964 \u0938\u092c \u0915\u0941\u091b update \u0939\u094b \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
+   "start": 16.193,
+   "end": 19.498
+  }
+ ]
+}

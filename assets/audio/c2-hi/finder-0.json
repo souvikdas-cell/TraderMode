@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/finder-0",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 7.197,
+ "cues": [
+  {
+   "id": "m",
+   "text": "View है, लेकिन कोई strategy ध्यान में नहीं।",
+   "start": 0.3,
+   "end": 2.924
+  },
+  {
+   "id": "f",
+   "text": "एक एक strategy की तुलना करने में expertise चाहिए।",
+   "start": 3.424,
+   "end": 6.797
+  }
+ ]
+}

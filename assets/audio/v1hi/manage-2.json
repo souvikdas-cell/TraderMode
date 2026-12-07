@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/manage-2",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 4.878,
+ "cues": [
+  {
+   "id": "try",
+   "text": "\u0905\u092c \u0906\u092a\u0915\u0940 \u092c\u093e\u0930\u0940\u0964 \u0939\u0930\u0940 target line \u0915\u094b \u090a\u092a\u0930 drag \u0915\u0940\u091c\u093f\u090f\u0964",
+   "start": 0.3,
+   "end": 4.579
+  }
+ ]
+}

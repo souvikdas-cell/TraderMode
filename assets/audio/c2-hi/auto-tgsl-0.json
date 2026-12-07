@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/auto-tgsl-0",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 9.481,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Buy करने से पहले तय कीजिए कि बाहर कहाँ निकलना है।",
+   "start": 0.4,
+   "end": 4.071
+  },
+  {
+   "id": "f",
+   "text": "ज़्यादातर traders order लगा देते हैं, और exit भूल जाते हैं।",
+   "start": 4.571,
+   "end": 8.681
+  }
+ ]
+}

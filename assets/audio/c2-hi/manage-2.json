@@ -1,0 +1,15 @@
+{
+ "id": "v1hi/manage-2",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 4.878,
+ "cues": [
+  {
+   "id": "try",
+   "text": "अब आपकी बारी। हरी target line को ऊपर drag कीजिए।",
+   "start": 0.3,
+   "end": 4.579
+  }
+ ]
+}

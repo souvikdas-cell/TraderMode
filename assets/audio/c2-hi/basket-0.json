@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/basket-0",
+ "voice": "c2-hi (hf_beta, cyborg)",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 8.466,
+ "cues": [
+  {
+   "id": "m",
+   "text": "सारी legs तैयार हैं। उन्हें एक साथ लगाइए।",
+   "start": 0.3,
+   "end": 3.825
+  },
+  {
+   "id": "f",
+   "text": "एक एक करके लगाई legs, अलग अलग fill हो सकती हैं।",
+   "start": 4.325,
+   "end": 8.066
+  }
+ ]
+}

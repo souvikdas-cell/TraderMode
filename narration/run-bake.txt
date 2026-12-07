@@ -1,53 +1,106 @@
-auto-tgsl-0 OK
-auto-tgsl-1 OK
-auto-tgsl-2 OK
-auto-tgsl-3 OK
-basket-0 OK
-basket-1 OK
-basket-2 OK
-builder-0 OK
-builder-1 OK
-builder-2 OK
-chain-0 OK
-chain-1 OK
-chain-2 OK
-chain-3 OK
-contract-0 OK
-contract-1 OK
-contract-2 OK
-dual-0 OK
-dual-1 OK
-dual-2 OK
-end OK
-enter-0 OK
-enter-1 OK
-enter-2 OK
-finder-0 OK
-finder-1 OK
-finder-2 OK
-grot-0 OK
-grot-1 OK
-grot-2 OK
-grot-3 OK
-manage-0 OK
-manage-1 OK
-manage-2 OK
-margin-0 OK
-margin-1 OK
-margin-2 OK
-opening OK
-order-0 OK
-order-1 OK
-order-2 OK
-positions-0 OK
-positions-1 OK
-positions-2 OK
-rising-fast-0 OK
-rising-fast-1 OK
-rising-fast-2 OK
-switch-0 OK
-switch-1 OK
-switch-2 OK
-tools-0 OK
-tools-1 OK
-tools-2 OK
+c2 auto-tgsl-0 OK
+c2 auto-tgsl-1 OK
+c2 auto-tgsl-2 OK
+c2 auto-tgsl-3 OK
+c2 basket-0 OK
+c2 basket-1 OK
+c2 basket-2 OK
+c2 builder-0 OK
+c2 builder-1 OK
+c2 builder-2 OK
+c2 chain-0 OK
+c2 chain-1 OK
+c2 chain-2 OK
+c2 chain-3 OK
+c2 contract-0 OK
+c2 contract-1 OK
+c2 contract-2 OK
+c2 dual-0 OK
+c2 dual-1 OK
+c2 dual-2 OK
+c2 end OK
+c2 enter-0 OK
+c2 enter-1 OK
+c2 enter-2 OK
+c2 finder-0 OK
+c2 finder-1 OK
+c2 finder-2 OK
+c2 grot-0 OK
+c2 grot-1 OK
+c2 grot-2 OK
+c2 grot-3 OK
+c2 manage-0 OK
+c2 manage-1 OK
+c2 manage-2 OK
+c2 margin-0 OK
+c2 margin-1 OK
+c2 margin-2 OK
+c2 opening OK
+c2 order-0 OK
+c2 order-1 OK
+c2 order-2 OK
+c2 positions-0 OK
+c2 positions-1 OK
+c2 positions-2 OK
+c2 rising-fast-0 OK
+c2 rising-fast-1 OK
+c2 rising-fast-2 OK
+c2 switch-0 OK
+c2 switch-1 OK
+c2 switch-2 OK
+c2 tools-0 OK
+c2 tools-1 OK
+c2 tools-2 OK
+c2-hi auto-tgsl-0 OK
+c2-hi auto-tgsl-1 OK
+c2-hi auto-tgsl-2 OK
+c2-hi auto-tgsl-3 OK
+c2-hi basket-0 OK
+c2-hi basket-1 OK
+c2-hi basket-2 OK
+c2-hi builder-0 OK
+c2-hi builder-1 OK
+c2-hi builder-2 OK
+c2-hi chain-0 OK
+c2-hi chain-1 OK
+c2-hi chain-2 OK
+c2-hi chain-3 OK
+c2-hi contract-0 OK
+c2-hi contract-1 OK
+c2-hi contract-2 OK
+c2-hi dual-0 OK
+c2-hi dual-1 OK
+c2-hi dual-2 OK
+c2-hi end OK
+c2-hi enter-0 OK
+c2-hi enter-1 OK
+c2-hi enter-2 OK
+c2-hi finder-0 OK
+c2-hi finder-1 OK
+c2-hi finder-2 OK
+c2-hi grot-0 OK
+c2-hi grot-1 OK
+c2-hi grot-2 OK
+c2-hi grot-3 OK
+c2-hi manage-0 OK
+c2-hi manage-1 OK
+c2-hi manage-2 OK
+c2-hi margin-0 OK
+c2-hi margin-1 OK
+c2-hi margin-2 OK
+c2-hi opening OK
+c2-hi order-0 OK
+c2-hi order-1 OK
+c2-hi order-2 OK
+c2-hi positions-0 OK
+c2-hi positions-1 OK
+c2-hi positions-2 OK
+c2-hi rising-fast-0 OK
+c2-hi rising-fast-1 OK
+c2-hi rising-fast-2 OK
+c2-hi switch-0 OK
+c2-hi switch-1 OK
+c2-hi switch-2 OK
+c2-hi tools-0 OK
+c2-hi tools-1 OK
+c2-hi tools-2 OK

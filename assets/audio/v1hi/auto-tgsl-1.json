@@ -1,0 +1,57 @@
+{
+ "id": "v1hi/auto-tgsl-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 26.522,
+ "cues": [
+  {
+   "id": "look",
+   "text": "Chart \u0926\u0947\u0916\u093f\u090f\u0964",
+   "start": 0.3,
+   "end": 1.595
+  },
+  {
+   "id": "lines",
+   "text": "\u0906\u092a\u0915\u093e target \u0914\u0930 stop loss \u092a\u0939\u0932\u0947 \u0938\u0947 \u092c\u0928\u093e \u0939\u0948\u0964 Order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940\u0964",
+   "start": 1.945,
+   "end": 6.594
+  },
+  {
+   "id": "chip",
+   "text": "TG SL \u092c\u091f\u0928 \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964",
+   "start": 7.294,
+   "end": 9.603
+  },
+  {
+   "id": "auto",
+   "text": "Auto TG / SL \u091a\u093e\u0932\u0942 \u0930\u0916\u093f\u090f\u0964",
+   "start": 10.203,
+   "end": 12.374
+  },
+  {
+   "id": "tg",
+   "text": "Target \u0926\u0938 \u092a\u094d\u0930\u0924\u093f\u0936\u0924 \u0930\u0916\u093f\u090f\u0964",
+   "start": 12.874,
+   "end": 14.885
+  },
+  {
+   "id": "sl",
+   "text": "\u0914\u0930 stop loss \u092a\u093e\u0901\u091a \u092a\u094d\u0930\u0924\u093f\u0936\u0924\u0964",
+   "start": 15.385,
+   "end": 17.353
+  },
+  {
+   "id": "pts",
+   "text": "Points \u092e\u0947\u0902 \u091a\u093e\u0939\u093f\u090f? \u092f\u0939\u093e\u0901 \u092c\u0926\u0932 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
+   "start": 17.953,
+   "end": 21.097
+  },
+  {
+   "id": "save",
+   "text": "Save \u0915\u0940\u091c\u093f\u090f\u0964 \u0905\u092c \u092f\u0939 \u0939\u0930 \u0928\u090f order \u092a\u0930 \u0932\u093e\u0917\u0942 \u0939\u094b\u0917\u093e\u0964",
+   "start": 21.697,
+   "end": 25.522
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/margin-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.92,
+ "duration": 5.49,
+ "cues": [
+  {
+   "id": "m",
+   "text": "Order, funds \u0938\u0947 \u092c\u0921\u093c\u093e \u0939\u0948\u0964",
+   "start": 0.3,
+   "end": 1.914
+  },
+  {
+   "id": "f",
+   "text": "Reject \u0939\u0941\u0906 order, \u092e\u094c\u0915\u093e \u0917\u0901\u0935\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
+   "start": 2.414,
+   "end": 5.09
+  }
+ ]
+}

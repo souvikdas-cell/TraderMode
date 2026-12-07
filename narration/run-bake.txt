@@ -1,0 +1,5 @@
+auto-tgsl-0 OK
+auto-tgsl-1 OK
+auto-tgsl-2 OK
+auto-tgsl-3 OK
+opening OK

@@ -1,0 +1,3 @@
+a OK bed peak 0.40
+b OK bed peak 0.26
+c OK bed peak 0.34

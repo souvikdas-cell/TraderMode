@@ -41,3 +41,11 @@ Static site. On Vercel: framework preset Other, root `./`, no build command, no 
 ## Content rules
 
 Plain English, no em dashes, no unsupported claims. Every feature in the guide is verified in the App or flagged in `docs/verification.md`. All prices are simulated.
+
+## Evals
+
+Open `index.html?evals` in a desktop browser window and keep it visible. The suite drives every scene and checks the bug classes found in review: one story layer after any navigation (including rapid forward, rapid back and back-and-forth), no stale bottom sheet, story text fits, at most 45 words per scene, callouts at most 9 words and never over the phone or the story, focus rings inside the phone, no clipped labels in the phone, no dead controls, no missing demo targets or console errors, the intro's Skip button clear of other elements, no em dashes in guide copy. A panel lists failures; `window.__evalReport` has every result.
+
+## Visual direction
+
+Light Cyberpunk x Choice FinX: white canvas, Onest throughout, oversized uppercase headlines, small spaced technical labels that each mark something real (chapter index, active product region, callout step), thin rules and corner brackets, tabular numerals. Saturated colour stays under about 5 % of the canvas. The intro's Exploded Terminal splits the real Scalper screen into its three regions as shallow planes, then locks them into the phone. It is a presentation device: the App itself is flat. On phones and with reduced motion the planes assemble flat. The App UI inside the phone keeps the App's own styles.

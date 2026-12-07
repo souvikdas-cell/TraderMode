@@ -46,12 +46,12 @@ export const CHAPTERS = [
       { kind: "demo", setup: (s) => { s.screen = "fno"; }, run: async (c) => {
         c.step(0);
         await c.tap("fo-nav", { after: 500 });
-        await c.say("fo-tab", "F&O sits in the top bar, and first in the bottom bar. Open it.");
+        await c.say("fo-tab", "Open the F&O tab.");
         await c.wait(2400); c.step(1);
-        await c.say("enter-card", "The Trade from the Chart card sits right under Funds.");
+        await c.say("enter-card", "Trade from the Chart, under Funds.");
         await c.wait(2200); c.step(2);
         await c.tap("enter-tm", { after: 900 });
-        await c.say("tabs", "Trader Mode opens on a NIFTY chart, with the trade panel below.", { side: "left" });
+        await c.say("tabs", "Chart on top. Trade panel below.", { side: "left" });
         await c.wait(2600);
       } },
       { kind: "try", setup: (s) => { s.screen = "fno"; }, prompt: "Tap Enter Trader Mode on the card.", check: (s) => s.screen === "tm", success: "You are in Trader Mode." },
@@ -73,17 +73,17 @@ export const CHAPTERS = [
       { kind: "demo", setup: (s) => { s.screen = "fno"; s.dscroll = 0; }, run: async (c) => {
         for (let k = 1; k <= 12; k++) { c.act("dScroll", Math.round(230 * (1 - Math.pow(1 - k / 12, 3)))); await c.wait(40); }
         await c.wait(300); c.step(0);
-        await c.say("rf-nifty", "Nifty or Sensex. The card ranks options of that index.");
+        await c.say("rf-nifty", "Pick the index.");
         await c.wait(2200);
-        await c.say("rf-ring", "Live, with a countdown. The list refreshes every 15 seconds.", { side: "right" });
+        await c.say("rf-ring", "Refreshes every 15 seconds.", { side: "right" });
         await c.wait(2400); c.step(1);
-        await c.say("rf-idx", "Last 5 Min: how far the index itself moved.", { side: "right" });
+        await c.say("rf-idx", "How far the index moved.", { side: "right" });
         await c.wait(2200); c.step(2);
         const r = M.risingFast(c.s.t)[0];
-        await c.say("rf-0", `Top row: ${r.kind} ${r.strike} rose ${r.move.toFixed(2)}% in 5 minutes. Price ${Math.round(r.ltp)}.`);
+        await c.say("rf-0", `Up ${r.move.toFixed(2)}% in 5 minutes.`);
         await c.wait(2800); c.step(3);
         await c.tap("rf-0", { after: 1000 });
-        await c.say("contract", "That exact option opens in Trader Mode, ready to trade with Auto TG / SL.");
+        await c.say("contract", "That option, ready to trade.");
         await c.wait(2800);
       } },
       { kind: "try", setup: (s) => { s.screen = "fno"; s.dscroll = 230; }, prompt: "Tap any row on the Movers card.", check: (s) => s.screen === "tm" && s.tabs.some((t) => t.type === "scalper"), success: "That option is open in Trader Mode." },
@@ -105,13 +105,13 @@ export const CHAPTERS = [
       { kind: "demo", setup: (s) => tm(s), run: async (c) => {
         c.step(0);
         await c.tap("plus", { after: 700 });
-        await c.say("tool-scalper", "Six tools. Each opens as its own tab.");
+        await c.say("tool-scalper", "Six tools. Each one a tab.");
         await c.wait(2600); c.step(1);
         await c.tap("tool-builder", { after: 900 });
-        await c.say("tab-builder", "Strategy builder opened as a new tab. The chart tab is still there.");
+        await c.say("tab-builder", "New tab. The chart stays open.");
         await c.wait(2200); c.step(2);
         await c.tap("kebab", { after: 700 });
-        await c.say("ot-scalper", "Open tabs lists every tool with its type. Tap one to switch.");
+        await c.say("ot-scalper", "Every open tab, one tap away.");
         await c.wait(2200);
         await c.tap("ot-scalper", { after: 800 });
         await c.wait(800);
@@ -133,23 +133,23 @@ export const CHAPTERS = [
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
       { kind: "demo", setup: (s) => tm(s), run: async (c) => {
-        await c.say("chart-top", "Top: the NIFTY call you would trade.");
+        await c.say("chart-top", "The option.");
         await c.wait(2000);
-        await c.say("chart-spot", "Bottom: NIFTY spot. Same time axis.");
+        await c.say("chart-spot", "NIFTY itself. Same time axis.");
         await c.wait(2200); c.step(0);
         await c.tap("split", { after: 800 });
-        await c.say("chart-top", "Split off: one larger option chart.");
+        await c.say("chart-top", "One big chart.");
         await c.wait(1800);
         await c.tap("split", { after: 700 });
         c.step(1);
         await c.tap("drawer-toggle", { after: 800 });
-        await c.say("trade-pill", "The panel folds away. Both charts get the full height.");
+        await c.say("trade-pill", "Full-height charts.");
         await c.wait(2000); c.step(2);
         await c.tap("trade-pill", { after: 700 });
-        await c.say("tb-interval", "The toolbar keeps a full chart kit: intervals, indicators, drawing tools.", { side: "left" });
+        await c.say("tb-interval", "Full chart toolkit.", { side: "left" });
         await c.wait(2400); c.step(3);
         await c.tap("tb-dark", { after: 900 });
-        await c.say("tb-dark", "Dark turns the whole workspace dark. The button now reads Light.", { side: "left" });
+        await c.say("tb-dark", "Whole workspace, dark.", { side: "left" });
         await c.wait(2600);
         await c.tap("tb-dark", { after: 600 });
       } },
@@ -170,15 +170,15 @@ export const CHAPTERS = [
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
       { kind: "demo", setup: (s) => tm(s), run: async (c) => {
-        await c.say("kind-chip", "CE is a call. PE is a put. FUT is the future. Spot is the index.");
+        await c.say("kind-chip", "Call, put, future, index.");
         await c.wait(2400); c.step(0);
         await c.tap("kind-PE", { after: 900 });
-        await c.say("contract", `Chart, tab and panel now show the ${tab(c.s).inst.strike} put.`);
+        await c.say("contract", `Now the ${tab(c.s).inst.strike} put.`);
         await c.wait(2000); c.step(1);
         await c.tap("kind-FUT", { after: 900 });
         await c.wait(900); c.step(2);
         await c.tap("kind-SPOT", { after: 900 });
-        await c.say("buy", "On Spot, Buy and Sell switch off. Spot is for reading the index.");
+        await c.say("buy", "Spot is view only.");
         await c.wait(2400);
         await c.tap("kind-CE", { after: 700 });
       } },
@@ -200,19 +200,19 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => tm(s) },
       { kind: "demo", setup: (s) => tm(s), run: async (c) => {
         const before = nums(c.s).buyAmt;
-        await c.say("buy", `One lot of the ${tab(c.s).inst.strike} call costs about ${rs(before)}.`);
+        await c.say("buy", `One lot: ${rs(before)}.`);
         await c.wait(2200); c.step(0);
         await c.tap("strike-next", { after: 900 });
         c.step(1);
-        await c.say("buy", `One strike higher: ${tab(c.s).inst.strike} CE. Buy now shows ${rs(nums(c.s).buyAmt)}.`);
+        await c.say("buy", `${tab(c.s).inst.strike} CE: ${rs(nums(c.s).buyAmt)}.`);
         await c.wait(2600);
-        await c.say("tab-scalper", "The tab name and the chart followed the strike.", { side: "left" });
+        await c.say("tab-scalper", "Chart and tab follow.", { side: "left" });
         await c.wait(2000); c.step(2);
         await c.tap("expiry", { after: 800 });
-        await c.say("exp-1", "Weekly and monthly expiries in one row.");
+        await c.say("exp-1", "Weekly and monthly expiries.");
         await c.wait(2000);
         await c.tap("exp-1", { after: 800 });
-        await c.say("contract", `Now trading the ${M.EXPIRIES[1].label} expiry.`);
+        await c.say("contract", `${M.EXPIRIES[1].label} expiry.`);
         await c.wait(2000);
       } },
       { kind: "try", setup: (s) => tm(s), prompt: `Step to the ${ATM() + 100} strike.`, check: (s) => tab(s) && tab(s).inst.strike === ATM() + 100, success: "Two taps, two strikes, no search." },
@@ -234,19 +234,19 @@ export const CHAPTERS = [
       { kind: "demo", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
         c.step(0);
         await c.tap("lmt", { after: 700 });
-        await c.say("limit-line", "Lmt adds a LIMIT line on the chart at your price.");
+        await c.say("limit-line", "Your limit, on the chart.");
         await c.wait(1800);
         await c.tap("lmt-plus", { after: 250 }); await c.tap("lmt-plus", { after: 250 }); await c.tap("lmt-plus", { after: 600 });
-        await c.say("lmt-plus", `Limit price ${tab(c.s).lmt.toFixed(2)}. Each tap moves one 0.05 tick.`);
+        await c.say("lmt-plus", `${tab(c.s).lmt.toFixed(2)}. One tick per tap.`);
         await c.wait(2000);
         await c.tap("mkt", { after: 600 }); c.step(1);
         await c.tap("intraday", { after: 600 });
-        await c.say("intraday", "Intraday closes the same day. Delivery carries forward.");
+        await c.say("intraday", "Intraday or Delivery.");
         await c.wait(2200); c.step(2);
         await c.tap("qty-plus", { after: 800 });
-        await c.say("buy", `2 lots = ${tab(c.s).qty} units. Buy now shows ${rs(nums(c.s).buyAmt)}.`);
+        await c.say("buy", `2 lots: ${rs(nums(c.s).buyAmt)}.`);
         await c.wait(2400);
-        await c.say("oneclick", "1-Click Off: every Buy or Sell asks you to confirm first. On: orders go out on the first tap.");
+        await c.say("oneclick", "Off: confirm every order.");
         await c.wait(3000);
       } },
       { kind: "try", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Switch to Lmt and raise the limit price.", check: (s, ev, mem) => { const t = tab(s); if (t.otype === "Lmt" && mem.first == null) mem.first = t.lmt; return t.otype === "Lmt" && mem.first != null && t.lmt > mem.first; }, success: "Your LIMIT line moved with the price." },
@@ -267,44 +267,44 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
       { kind: "demo", label: "Set it once", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
         await c.zoom("chart-top", 1.25, "left");
-        await c.say("tgPreview", "Before any order, the chart already shows the target level...");
+        await c.say("tgPreview", "Target, before you buy.");
         await c.wait(2000);
-        await c.say("slPreview", "...and the stop-loss level, both from your saved default.");
+        await c.say("slPreview", "Stop loss, before you buy.");
         await c.wait(2200);
         await c.zoom(null);
         c.step(0);
         await c.tap("tgsl-chip", { after: 900 });
         c.step(1);
-        await c.say("tg-auto", "Auto TG / SL on means every new order carries both exits.");
+        await c.say("tg-auto", "On for every new order.");
         await c.wait(2400); c.step(2);
         await c.slide("tg-tg-slider", "tgSet", "tg", 10);
-        await c.say("tg-tg", "Target 10% above the entry price.");
+        await c.say("tg-tg", "Target +10%.");
         await c.wait(1500);
         await c.slide("tg-sl-slider", "tgSet", "sl", 5);
-        await c.say("tg-sl", "Stop loss 5% below it.");
+        await c.say("tg-sl", "Stop loss -5%.");
         await c.wait(1500);
-        await c.say("tg-pts", "Prefer points? Switch to Points. Steps follow the 0.05 tick.");
+        await c.say("tg-pts", "Or set it in points.");
         await c.wait(2200);
         await c.tap("tg-save", { after: 900 });
-        await c.say("tgsl-chip", "Saved. Applies to this tab and every new one.");
+        await c.say("tgsl-chip", "Saved for every tab.");
         await c.wait(2200);
       } },
       { kind: "demo", label: "One tap, three orders", setup: (s) => { tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }); s.tgsl = { auto: true, mode: "pct", tg: 10, sl: 5, preview: "BUY" }; }, run: async (c) => {
         c.step(3);
         await c.tap("buy", { after: 900 });
-        await c.say("confirm-ok", "The confirmation states the bracket: TG 10% SL 5%.");
+        await c.say("confirm-ok", "Bracket included.");
         await c.wait(2600);
         await c.tap("confirm-ok", { after: 1100 });
         await c.zoom("chart-top", 1.25, "left");
         const p = c.s.positions[0];
-        await c.say("target-tag", `Target sell order at ${p.tgt.toFixed(2)}, with the profit it would book.`);
+        await c.say("target-tag", `Target order ${p.tgt.toFixed(2)}.`);
         await c.wait(2600);
-        await c.say("sl-tag", `Stop-loss sell order at ${p.sl.toFixed(2)}, with the loss it would cap.`);
+        await c.say("sl-tag", `Stop-loss order ${p.sl.toFixed(2)}.`);
         await c.wait(2600);
         await c.zoom(null);
         await c.tap("positions", { after: 700 });
         await c.tap("ps-orders", { after: 900 });
-        await c.say("ord-tgt", "Orders shows them waiting: a Limit for the target and an SL for the stop loss.");
+        await c.say("ord-tgt", "One tap. Three orders.");
         await c.wait(3200);
       } },
       { kind: "try", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Set your own target and stop loss, save, then Buy and confirm.", check: (s) => s.positions.length > 0 && s.positions[0].tgt != null && s.positions[0].sl != null, success: "Your buy went out with its target and stop loss attached." },
@@ -324,13 +324,13 @@ export const CHAPTERS = [
     beats: [
       { kind: "intro", setup: (s) => { tm(s); ACTIONS.addEquity(s); tab(s).qty = 15000; } },
       { kind: "demo", setup: (s) => { tm(s); ACTIONS.addEquity(s); tab(s).qty = 15000; }, run: async (c) => {
-        await c.say("buy", `${M.inr(tab(c.s).qty, 0)} shares need ${rs(nums(c.s).buyAmt)}. Available is ${rs(c.s.funds)}.`);
+        await c.say("buy", `Needs ${rs(nums(c.s).buyAmt)}. Has ${rs(c.s.funds)}.`);
         await c.wait(2600); c.step(0);
         await c.tap("buy", { after: 900 }); c.step(1);
-        await c.say("margin-buy", `Not Enough Margin: your funds cover ${M.inr(c.s.sheet.can, 0)} shares.`);
+        await c.say("margin-buy", `Buy what you can afford.`);
         await c.wait(2800); c.step(2);
         await c.tap("add-funds", { after: 1100 });
-        await c.say(null, `Deposit opens with ${rs(c.s.deposit)} filled in: the exact shortfall.`);
+        await c.say(null, `Or add exactly ${rs(c.s.deposit)}.`);
         await c.wait(3000);
         await c.tap("dep-back", { after: 700 });
       } },
@@ -353,26 +353,26 @@ export const CHAPTERS = [
       { kind: "demo", setup: withPosition, run: async (c) => {
         await c.clock(0.05, 500);
         await c.zoom("chart-top", 1.25, "left"); c.step(0);
-        await c.say("pos-line", "Blue line: your entry, quantity and live P&L.");
+        await c.say("pos-line", "Live P&L.");
         await c.wait(2600); c.step(1);
-        await c.say("target-tag", "Green: the target order and the profit it would book.");
+        await c.say("target-tag", "Profit at target.");
         await c.wait(2400);
-        await c.say("sl-tag", "Orange: the stop-loss order and the loss it would cap.");
+        await c.say("sl-tag", "Loss at stop loss.");
         await c.wait(2400); c.step(2);
         await c.unsay();
         const p = c.s.positions[0];
         await c.drag("target", p.tgt + (p.tgt - p.avg) * 0.5);
-        await c.say("target-tag", `Target moved to ${c.s.positions[0].tgt.toFixed(2)}. The expected profit updated with it.`);
+        await c.say("target-tag", `Dragged to ${c.s.positions[0].tgt.toFixed(2)}.`);
         await c.wait(2600);
         await c.zoom(null); c.step(3);
         await c.tap("sl-edit", { after: 800 });
-        await c.say("mod-plus", "The pencil opens Modify order: quantity and new price.");
+        await c.say("mod-plus", "Or edit the price.");
         await c.wait(2000);
         await c.tap("mod-plus", { after: 300 }); await c.tap("mod-plus", { after: 700 });
-        await c.say("mod-plus", `Stop loss raised from ${c.s.sheet.from.toFixed(2)} to ${c.s.sheet.price.toFixed(2)}.`);
+        await c.say("mod-plus", `${c.s.sheet.from.toFixed(2)} to ${c.s.sheet.price.toFixed(2)}.`);
         await c.wait(2000);
         await c.tap("mod-confirm", { after: 900 });
-        await c.say("drawer", "Contract P&L in the panel ticks with the price.", { side: "left" });
+        await c.say("drawer", "Contract P&L, live.", { side: "left" });
         await c.wait(2200);
       } },
       { kind: "try", setup: withPosition, prompt: "Drag the green TARGET line higher by its handle.", check: (s, ev, mem) => { const p = s.positions[0]; if (!p) return false; if (mem.t0 == null) mem.t0 = p.tgt; return ev && ev.a === "dragEnd" && p.tgt > mem.t0; }, success: "Target moved. The expected profit followed." },
@@ -394,18 +394,18 @@ export const CHAPTERS = [
       { kind: "demo", setup: withPosition, run: async (c) => {
         c.step(0);
         await c.tap("positions", { after: 900 }); c.step(1);
-        await c.say("pos-row", "Positions grouped by F&O, Equity and MCX, with live P&L.");
+        await c.say("pos-row", "Every position, live P&L.");
         await c.wait(2600); c.step(2);
         await c.tap("ps-orders", { after: 800 });
-        await c.say("ot-Pending", "Orders: Pending shows the waiting target and stop loss. Executed, Rejected and Cancelled sit beside it.");
+        await c.say("ot-Pending", "Every order, by status.");
         await c.wait(2000);
         await c.tap("ot-Executed", { after: 800 });
         await c.wait(1600);
         await c.tap("ps-positions", { after: 700 }); c.step(3);
-        await c.say("exit-pos", "Exit closes this position. Exit All closes everything.");
+        await c.say("exit-pos", "Exit one, or all.");
         await c.wait(2400);
         await c.tap("exit-pos", { after: 1000 });
-        await c.say("ps-positions", "Position closed without leaving the chart.");
+        await c.say("ps-positions", "Closed. Chart still here.");
         await c.wait(2000);
       } },
       { kind: "try", setup: withPosition, prompt: "Open Positions and exit the position.", check: (s) => s.positions.length === 0, success: "Exited from inside Trader Mode." },
@@ -426,25 +426,25 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "builder", mode: "grid", view: "Up", view2: "Editor", legs: [], lots: 1 }); } },
       { kind: "demo", setup: (s) => { tm(s); addTab(s, { type: "builder", mode: "grid", view: "Up", view2: "Editor", legs: [], lots: 1 }); }, run: async (c) => {
         c.step(0);
-        await c.say("sb-Up", "Strategies grouped by market view.");
+        await c.say("sb-Up", "Pick your view.");
         await c.wait(2000); c.step(1);
         await c.tap("tile-BullCallSpread", { after: 1000 }); c.step(2);
         const st = M.stratStats(tab(c.s).legs, c.s.t, 1);
-        await c.say("tabs", `Buy ${tab(c.s).legs[0].strike} CE, sell ${tab(c.s).legs[1].strike} CE. Net premium ${st.net.toFixed(2)}.`, { side: "left" });
+        await c.say("tabs", `Legs filled in.`, { side: "left" });
         await c.wait(2600);
         await c.zoom("sbt-Editor", 1);
-        await c.say(".sb-mm", `Most it can make: ${rs(st.maxProfit)}. Most it can lose: ${rs(Math.abs(st.maxLoss))}.`);
+        await c.say(".sb-mm", `Best and worst case.`);
         await c.wait(2800);
-        await c.say(".sb-kv", `Breakeven ${st.breakeven[0].toFixed(2)}. Funds needed ${rs(st.funds)}.`);
+        await c.say(".sb-kv", `Breakeven and funds.`);
         await c.wait(2600); c.step(3);
         await c.tap("sbt-Payoff", { after: 900 });
-        await c.say("payoff", "Green: profit zone at expiry. Red: loss zone. The purple curve is today.");
+        await c.say("payoff", "Profit and loss, by NIFTY level.");
         await c.wait(2600);
         await c.slide("sb-target-slider", "sbTargetSet", null, Math.round(S0() + 150));
-        await c.say("payoff", "Move the NIFTY target. Today and Expiry P&L update.");
+        await c.say("payoff", "Move NIFTY. P&L follows.");
         await c.wait(2400); c.step(4);
         await c.tap("proceed", { after: 1000 });
-        await c.say("tab-basket", "Proceed opens the legs as a basket, ready to review.", { side: "left" });
+        await c.say("tab-basket", "Straight to the basket.", { side: "left" });
         await c.wait(2400);
       } },
       { kind: "try", setup: (s) => { tm(s); addTab(s, { type: "builder", mode: "editor", view: "Up", view2: "Editor", legs: M.legsFor("Bull Call Spread", S0()), lots: 1 }); }, prompt: "Open Payoff and move the NIFTY target.", check: (s) => { const t = tab(s); return t.type === "builder" && t.view2 === "Payoff" && t.target != null; }, success: "P&L at your target, today and at expiry." },
@@ -465,21 +465,21 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "finder", view: "Up", sort: { key: "pop", dir: "desc" } }); } },
       { kind: "demo", setup: (s) => { tm(s); addTab(s, { type: "finder", view: "Up", sort: { key: "pop", dir: "desc" } }); }, run: async (c) => {
         c.step(0);
-        await c.say("finder-views", "Start with your view of NIFTY.");
+        await c.say("finder-views", "Your view of NIFTY.");
         await c.wait(2000); c.step(1);
         const r = finderResults(c.s, "Up", tab(c.s).sort)[0];
-        await c.say("fd-card-0", `"Choose this if you think" ${r.think.replace("NIFTY", "NIFTY")}.`);
+        await c.say("fd-card-0", `When to choose it.`);
         await c.wait(2800); c.step(2);
         await c.tap("fd-sort", { after: 800 });
         await c.tap("fs-rr", { after: 500 });
         await c.tap("fs-apply", { after: 900 });
-        await c.say("fd-card-0", "Ranked by reward to risk.");
+        await c.say("fd-card-0", "Ranked your way.");
         await c.wait(2000);
         await c.tap("fv-Neutral", { after: 900 });
-        await c.say("fd-card-0", "Neutral view: range strategies, with the range they need.");
+        await c.say("fd-card-0", "Neutral view.");
         await c.wait(2600); c.step(3);
         await c.tap("fd-open-0", { after: 1000 });
-        await c.say("tabs", "Opened in Strategy builder with the legs filled in.", { side: "left" });
+        await c.say("tabs", "Opens ready to price.", { side: "left" });
         await c.wait(2200);
       } },
       { kind: "try", setup: (s) => { tm(s); addTab(s, { type: "finder", view: "Up", sort: { key: "pop", dir: "desc" } }); }, prompt: "Switch to Down and open the top strategy.", check: (s, ev, mem) => { if (ev && ev.a === "fView" && ev.arg === "Down") mem.down = true; return mem.down && tab(s).type === "builder"; }, success: "From a view to a priced strategy in two taps." },
@@ -500,29 +500,29 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "chain", exp: 1, strategy: true, legs: [] }); } },
       { kind: "demo", label: "Build a basket", setup: (s) => { tm(s); addTab(s, { type: "chain", exp: 1, strategy: true, legs: [] }); }, run: async (c) => {
         const a = ATM();
-        await c.say("oc-strategy", "Strategy on: tapping a price adds a leg.");
+        await c.say("oc-strategy", "Tap a price to add a leg.");
         await c.wait(2000); c.step(1);
         await c.tap(`ce-${a}`, { after: 800 });
-        await c.say("leg-buy", "Choose lots, then Buy or Sell.");
+        await c.say("leg-buy", "Buy or Sell.");
         await c.wait(1600);
         await c.tap("leg-buy", { after: 800 }); c.step(2);
         await c.tap(`ce-${a + 200}`, { after: 700 });
         await c.tap("leg-sell", { after: 900 });
-        await c.say(`row-${a}`, "B and S mark the legs on the chain.");
+        await c.say(`row-${a}`, "Legs marked on the chain.");
         await c.wait(2200); c.step(3);
         await c.tap("oc-basket", { after: 1000 });
-        await c.say("tab-basket", "Both legs land in the basket.", { side: "left" });
+        await c.say("tab-basket", "Into the basket.", { side: "left" });
         await c.wait(2000);
       } },
       { kind: "demo", label: "Open a strike on the chart", setup: (s) => { tm(s); addTab(s, { type: "chain", exp: 1, strategy: false, legs: [] }); }, run: async (c) => {
         const a = ATM(); c.step(4);
-        await c.say("oc-strategy", "Strategy off: a tap opens the strike in a tool.");
+        await c.say("oc-strategy", "Or open a strike.");
         await c.wait(2000);
         await c.tap(`ce-${a + 50}`, { after: 800 });
-        await c.say("openin-scalper", "Open in Scalper for the chart, or Grot for a ladder.");
+        await c.say("openin-scalper", "Chart or ladder.");
         await c.wait(2200);
         await c.tap("openin-scalper", { after: 1100 });
-        await c.say("tab-scalper", "That strike, on the chart, ready to trade.", { side: "left" });
+        await c.say("tab-scalper", "On the chart.", { side: "left" });
         await c.wait(2200);
       } },
       { kind: "try", setup: (s) => { tm(s); addTab(s, { type: "chain", exp: 1, strategy: true, legs: [] }); }, prompt: "Add one Buy leg and one Sell leg, then Open Basket.", check: (s) => { const t = tab(s); return t.type === "basket" && t.legs.length >= 2; }, success: "Your basket is ready to review." },
@@ -543,18 +543,18 @@ export const CHAPTERS = [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "basket", product: "Delivery", legs: M.legsFor("Bull Call Spread", S0()) }); } },
       { kind: "demo", setup: (s) => { tm(s); addTab(s, { type: "basket", product: "Delivery", legs: M.legsFor("Bull Call Spread", S0()) }); }, run: async (c) => {
         c.step(0);
-        await c.say("bk-leg-0", "Each leg: side, contract, LTP, Market or Limit, quantity.");
+        await c.say("bk-leg-0", "Every leg, one screen.");
         await c.wait(2400); c.step(1);
-        await c.say("place-all", `Required ${rs(basketRequired(c.s, tab(c.s)))} against Available ${rs(c.s.funds)}.`);
+        await c.say("place-all", `Needed vs available.`);
         await c.wait(2400);
         await c.tap("bk-plus-0", { after: 300 }); await c.tap("bk-plus-1", { after: 900 });
-        await c.say("bk-warn", "Two lots need more than Available. The warning appears before you place.");
+        await c.say("bk-warn", "Warned before you place.");
         await c.wait(2800);
         await c.tap("bk-minus-0", { after: 300 }); await c.tap("bk-minus-1", { after: 900 }); c.step(2);
         await c.tap("place-all", { after: 1200 });
         await c.tap("tab-scalper", { after: 600 });
         await c.tap("positions", { after: 900 });
-        await c.say("pos-row", "Both legs placed together and showing in Positions.");
+        await c.say("pos-row", "All legs, one tap.");
         await c.wait(2600);
       } },
       { kind: "try", setup: (s) => { tm(s); addTab(s, { type: "basket", product: "Delivery", legs: M.legsFor("Bull Call Spread", S0()) }); }, prompt: "Raise lots until Required passes Available.", check: (s) => { const t = tab(s); return t.type === "basket" && basketRequired(s, t) > s.funds; }, success: "The warning shows before any order is sent." },
@@ -576,25 +576,25 @@ export const CHAPTERS = [
       { kind: "intro", setup: grotSetup },
       { kind: "demo", label: "Set the rules", setup: grotSetup, run: async (c) => {
         c.step(0);
-        await c.say("grot-buy", "Buy scaling buys as price falls. Sell scaling does the reverse.");
+        await c.say("grot-buy", "Buy on the way down.");
         await c.wait(2400); c.step(1);
         const g = tab(c.s);
-        await c.say("grot-start", `Start Price ${g.start.toFixed(2)}: the first buy.`);
+        await c.say("grot-start", `First buy at ${g.start.toFixed(2)}.`);
         await c.wait(2200);
-        await c.say("grot-step", `Step ${g.step.toFixed(2)}: buy ${g.qty} more every ${g.step} points lower.`);
+        await c.say("grot-step", `Again every ${g.step} points lower.`);
         await c.wait(2400);
-        await c.say("grot-sq", `Square Off ${g.sq.toFixed(2)}: sell each piece ${g.sq} points above its own entry.`);
+        await c.say("grot-sq", `Each sold ${g.sq} points higher.`);
         await c.wait(2600);
       } },
       { kind: "demo", label: "Watch the ladder", setup: grotSetup, run: async (c) => {
         c.step(2);
         await c.tap("grot-start-btn", { after: 600 });
         c.step(3);
-        await c.say("ladder", "Price falls. Each step down, Grot buys one more lot.");
+        await c.say("ladder", "Falls: Grot buys.");
         await c.wait(9000);
-        await c.say("ladder", "Price bounces. Each lot sells at its own square-off price.");
+        await c.say("ladder", "Bounces: Grot books.");
         await c.wait(10000);
-        await c.say("grot-info", "Grot Pos and Grot P&L cover this session only.", { side: "left" });
+        await c.say("grot-info", "This session only.", { side: "left" });
         await c.wait(2600);
       } },
       { kind: "try", setup: grotSetup, prompt: "Change the Step, then tap Start Buy Scaling.", check: (s) => { const g = tab(s); return g.type === "grot" && g.step !== 5 && g.fills.length > 0; }, success: "Your ladder ran with your step size." },
@@ -605,3 +605,33 @@ export const CHAPTERS = [
 export const END = {
   id: "end", title: "What to tell a customer",
 };
+
+/* On-screen copy: one line each. The long fields above feed the printable guide and branch notes. */
+const SHORT = {
+  enter: ["Ready to trade on the F&O tab.", "Chart, order and positions sit on separate screens.", "One tap into a single trading screen."],
+  "rising-fast": ["Which option is moving right now?", "Scanning the chain strike by strike is too slow.", "See what is moving. Tap to trade it."],
+  tools: ["Chart, chain and strategy at once.", "Each tool usually means leaving the last one.", "Six tools, side by side as tabs."],
+  dual: ["Is NIFTY itself rising?", "An option chart alone hides the index.", "Option and index on one time axis."],
+  switch: ["The view flips. Now the put.", "Searching the contract again loses the moment.", "Call, put, future or index in one tap."],
+  contract: ["One strike higher fits the budget.", "Typing strikes and expiries slows the decision.", "Change strike or expiry. Cost updates live."],
+  order: ["How much, at what price, for how long?", "A blind price or wrong product means a wrong order.", "Price, product and lots set before the tap."],
+  "auto-tgsl": ["Before buying, know where to get out.", "Most traders place the buy and forget the exits.", "One Buy. Three orders: entry, target, stop loss."],
+  margin: ["The order is bigger than the funds.", "A rejected order loses the moment.", "Buy what you can afford, or add the exact gap."],
+  manage: ["Filled. Now watch and adjust.", "P&L on one screen, exits on another.", "P&L, target and stop loss live on the chart."],
+  positions: ["Time to check everything and get out.", "Leaving for Portfolio means losing the chart.", "See, review and exit without leaving."],
+  builder: ["Same view, with the worst case capped.", "Working out the maximum loss by hand is slow.", "Best case, worst case and breakeven before you order."],
+  finder: ["A view, but no strategy in mind.", "Comparing strategies one by one takes expertise.", "Strategies ranked for your view."],
+  chain: ["Many customers start from the option chain.", "Rebuilding each leg elsewhere doubles the work.", "The chain becomes the order screen."],
+  basket: ["All legs ready. Place them together.", "Legs placed one by one can fill unevenly.", "Every leg and the funds needed. One tap."],
+  grot: ["Buy a little now, more on dips, book each bounce.", "Doing every step by hand means watching all day.", "Grot runs the ladder by your rules."],
+};
+const TRY = {
+  enter: "Tap Enter Trader Mode.", "rising-fast": "Tap any row.", tools: "Open Strategy finder from +.", dual: "Turn the second chart off, then on.",
+  switch: "Switch to PE, then Spot.", contract: "Step two strikes up.", order: "Switch to Lmt and raise the price.", "auto-tgsl": "Set your exits, save, then Buy.",
+  margin: "Tap Buy, then buy what you can afford.", manage: "Drag the green target line up.", positions: "Exit the position.", builder: "Open Payoff and move the target.",
+  finder: "Pick Down, then open the top card.", chain: "Add a Buy and a Sell leg, then Open Basket.", basket: "Raise lots past your funds.", grot: "Change Step, then Start.",
+};
+CHAPTERS.forEach((c) => {
+  const s = SHORT[c.id]; if (s) { c.m = s[0]; c.f = s[1]; c.b = s[2]; }
+  const t = c.beats.find((b) => b.kind === "try"); if (t && TRY[c.id]) t.prompt = TRY[c.id];
+});

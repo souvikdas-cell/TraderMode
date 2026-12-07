@@ -1,0 +1,126 @@
+/* Light Cyberpunk x Choice FinX. Presentation shell only; the App UI inside the phone keeps its own styles. */
+:root {
+  --canvas: #FFFFFF; --surface: #F7F8FA; --ink: #0F0E16; --sub: #6F6E73; --border: #C6C6C9; --hair: #E4E5E9;
+  --navy: #1B1464; --blue: #2777F3; --green: #45B644; --red: #DE493B; --yellow: #F9EB21;
+  --tech: 600 12px/1 Onest, sans-serif;
+}
+body { background: var(--surface); }
+.stage { background: var(--canvas); font-variant-numeric: tabular-nums; }
+
+/* technical label voice: small, spaced, uppercase. Body copy stays sentence case. */
+.top .brand b, .top .brand span, .crumb, .top-idx, .kick, .region, .callout .n, .xtag, .h-label, .benefit::before, .where::before, .lab, .flag, .controls .txt { text-transform: uppercase; letter-spacing: .16em; }
+
+/* ---------- header ---------- */
+.top { border-bottom: 1px solid var(--hair); gap: 28px; }
+.top .brand img { width: 24px; height: 24px; }
+.top .brand b { font: 700 13px/1 Onest, sans-serif; color: var(--navy); letter-spacing: .18em; }
+.top .brand span { font: 600 11px/1 Onest, sans-serif; color: var(--sub); border-left: 1px solid var(--border); }
+.crumb { font: var(--tech); color: var(--sub); }
+.top-idx { font: 700 13px/1 Onest, sans-serif; color: var(--ink); min-width: 80px; text-align: right; }
+
+/* ---------- story ---------- */
+.story { left: 96px; width: 680px; }
+.kick { font: var(--tech); color: var(--navy); gap: 12px; align-items: center; }
+.kick .idx { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: .06em; }
+.kick .of { color: var(--sub); letter-spacing: .1em; }
+.kick .rule { flex: 1; height: 1px; background: var(--border); }
+.flag { background: var(--yellow); color: var(--ink); font: 700 11px/1 Onest, sans-serif; letter-spacing: .18em; padding: 5px 8px; border-radius: 0; }
+.story h1 { text-transform: uppercase; font-weight: 800; font-size: 64px; line-height: .96; letter-spacing: -.03em; color: var(--ink); margin: 22px 0 30px; }
+.story h1.long { font-size: 50px; }
+.beat.intro p.big { font-size: 34px; font-weight: 500; letter-spacing: -.01em; }
+.beat.intro p.mute { font-size: 24px; color: var(--sub); }
+.benefit { background: none; border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; padding: 14px 0 0; margin: 0 0 22px; position: relative; }
+.benefit::before { content: "Benefit"; display: block; font: var(--tech); letter-spacing: .18em; color: var(--green); margin-bottom: 12px; }
+.benefit p { font-size: 32px; font-weight: 600; line-height: 1.18; letter-spacing: -.015em; color: var(--ink); }
+body.flagship .benefit { border-top: 3px solid var(--navy); background: none; }
+body.flagship .benefit::before { content: "Flagship benefit"; color: var(--navy); }
+.where { font-size: 15px; color: var(--sub); }
+.where::before { content: "Where"; font: var(--tech); color: var(--ink); margin-right: 12px; }
+.lab { font: var(--tech); color: var(--blue); margin-bottom: 12px; }
+.beat.try .prompt { font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
+.status { font-size: 18px; }
+.status.ok { color: #2E8A2B; }
+.say-list li { border-bottom: 1px solid var(--hair); }
+.say-list b { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--navy); }
+
+/* ---------- phone, brackets and region marker ---------- */
+.phone-frame { background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 1px 0 #fff inset, 0 40px 80px -48px rgba(27, 20, 100, .35); padding: 11px; }
+.phone-vp { box-shadow: 0 0 0 1px var(--hair); }
+.phone-area::before {
+  content: ""; position: absolute; inset: -14px; pointer-events: none;
+  --c: var(--navy); --a: 22px; --t: 1.5px;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--a) var(--t), linear-gradient(var(--c), var(--c)) 0 0 / var(--t) var(--a),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--a) var(--t), linear-gradient(var(--c), var(--c)) 100% 0 / var(--t) var(--a),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--a) var(--t), linear-gradient(var(--c), var(--c)) 0 100% / var(--t) var(--a),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--a) var(--t), linear-gradient(var(--c), var(--c)) 100% 100% / var(--t) var(--a);
+  background-repeat: no-repeat; transition: inset .5s cubic-bezier(.16, 1, .3, 1);
+}
+.phone-area.locked::before { --c: var(--blue); inset: -6px; }
+.region { position: absolute; left: -42px; top: 0; bottom: 0; writing-mode: vertical-rl; transform: rotate(180deg); font: var(--tech); color: var(--navy); white-space: nowrap; text-align: right; }
+
+/* ---------- callouts, rings, leaders, pointer ---------- */
+.callout { background: rgba(255, 255, 255, .96); border: 1px solid var(--ink); border-radius: 0; padding: 10px 14px 12px; box-shadow: 0 18px 40px -24px rgba(15, 14, 22, .35); }
+.callout .n { display: block; font: 700 11px/1 Onest, sans-serif; color: var(--blue); margin-bottom: 7px; }
+.callout p { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.leader path { stroke: var(--ink); stroke-width: 1; }
+.leader circle { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+.focus-ring {
+  border: 0; border-radius: 0; box-shadow: none; background-color: rgba(39, 119, 243, .07);
+  --c: var(--blue); --a: 10px; --t: 2px;
+  background-image:
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-size: var(--a) var(--t), var(--t) var(--a), var(--a) var(--t), var(--t) var(--a), var(--a) var(--t), var(--t) var(--a), var(--a) var(--t), var(--t) var(--a);
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.pointer i { border: 2px solid var(--navy); background: rgba(255, 255, 255, .7); width: 28px; height: 28px; left: -14px; top: -14px; }
+.pointer.down i { background: rgba(39, 119, 243, .28); }
+.pointer .ripple { border: 1.5px solid var(--blue); border-radius: 50%; }
+
+/* ---------- controls ---------- */
+.controls { border-top: 1px solid var(--hair); }
+.controls button, .controls a { border-radius: 2px; }
+.controls .play { border-radius: 2px; background: var(--ink) !important; }
+.controls .txt { font: var(--tech); letter-spacing: .14em; border-color: var(--border); padding: 0 14px; }
+.progress .seg { height: 3px; border-radius: 0; background: var(--hair); }
+.progress .seg.done { background: var(--navy); opacity: .35; }
+.progress .seg.flag { background: var(--yellow); }
+.progress .seg.cur::after { border-radius: 0; background: var(--blue); }
+.menu { border-radius: 0; border: 1px solid var(--ink); box-shadow: 0 40px 90px -40px rgba(15, 14, 22, .45); }
+.menu .list b { border-radius: 0; background: none; border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.notes { border-left: 1px solid var(--ink); }
+.toast { border-radius: 0; }
+.btn { border-radius: 2px; }
+.btn.pri { background: var(--blue); border-color: var(--blue); }
+
+/* ---------- hero: Exploded Terminal ---------- */
+.hero { overflow: hidden; }
+.h-label { position: absolute; left: 96px; top: 70px; font: 700 13px/1 Onest, sans-serif; color: var(--navy); letter-spacing: .22em; }
+.h-problem { position: absolute; left: 96px; top: 140px; margin: 0; font-size: 78px; line-height: .94; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; color: var(--ink); }
+.h-title { position: absolute; left: 96px; top: 150px; display: flex; flex-direction: column; font-size: 148px; line-height: .86; font-weight: 800; letter-spacing: -.045em; text-transform: uppercase; color: var(--ink); }
+.h-title span:last-child { color: var(--navy); }
+.h-sub { position: absolute; left: 100px; top: 452px; margin: 0; font-size: 26px; color: var(--sub); }
+.h-cta { position: absolute; left: 100px; top: 530px; height: 56px; font-size: 18px; padding: 0 28px; }
+.h-skip { position: absolute; right: 20px; top: 18px; height: 40px; font-size: 14px; border: 1px solid var(--border); }
+.xstage { position: absolute; inset: 0; perspective: 1800px; pointer-events: none; }
+.xgroup { position: absolute; transform-style: preserve-3d; transform-origin: 50% 50%; will-change: transform; }
+.xplane-w { position: absolute; will-change: transform; }
+.xplane { position: absolute; inset: 0; overflow: hidden; background: #fff; outline: 1px solid var(--border); box-shadow: 0 30px 60px -36px rgba(27, 20, 100, .45); will-change: transform; }
+.xplane .phone { position: absolute; pointer-events: none; }
+.xtag { position: absolute; left: 0; top: -22px; font: 700 11px/1 Onest, sans-serif; color: var(--navy); background: #fff; padding: 4px 6px; outline: 1px solid var(--navy); }
+body.hero-exploded .phone-area::before { opacity: 0; }
+
+/* ---------- narrow ---------- */
+.stage.narrow .story h1 { font-size: 34px; }
+.stage.narrow .story h1.long { font-size: 28px; }
+.stage.narrow .benefit p { font-size: 20px; }
+.stage.narrow .region { display: none; }
+.stage.narrow .phone-area::before { inset: -4px; }
+.stage.narrow .h-problem { left: 20px; top: 40px; font-size: 44px; }
+.stage.narrow .h-title { left: 20px; top: 40px; font-size: 64px; }
+.stage.narrow .h-sub { left: 20px; top: 200px; font-size: 18px; }
+.stage.narrow .h-cta { left: 20px; top: 250px; }
+.stage.narrow .h-label { left: 20px; top: 14px; }
+body[data-kind="end"] .stage:not(.narrow) .story h1 { font-size: 48px; margin: 16px 0 18px; }

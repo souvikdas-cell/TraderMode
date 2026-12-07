@@ -9,6 +9,7 @@
 <link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/guide.css">
 <link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body data-kind="hero">
 <a class="skip-link" href="#story">Skip to guide text</a>
@@ -16,36 +17,26 @@
   <header class="top">
     <div class="brand"><img src="assets/brand/finx-mark.svg" alt=""><b>Trader Mode</b><span>App guide</span></div>
     <div class="crumb" id="crumb" aria-live="polite"></div>
-    <div class="sim-pill" title="All prices and orders in this guide are simulated">Simulated prices</div>
+    <div class="top-idx" id="top-idx" aria-hidden="true"></div>
   </header>
 
   <main class="story" id="story" tabindex="-1"></main>
 
   <section class="phone-area" aria-label="Trader Mode simulation">
+    <div class="region" id="region" aria-hidden="true"></div>
     <div class="phone-frame"><div class="phone-vp" id="vp"><div class="phone-zoom" id="zoom"><div class="phone" id="phone"></div></div></div></div>
   </section>
 
   <div class="fx" id="fx" aria-hidden="true"></div>
 
   <section class="hero" id="hero" aria-label="Introduction">
-    <div class="h-lines">
-      <p class="h-line">Chart on one screen.</p>
-      <p class="h-line">Order on another.</p>
-      <p class="h-line">Positions somewhere else.</p>
-    </div>
-    <div class="h-screens" aria-hidden="true">
-      <div class="h-scr"><svg viewBox="0 0 80 50"><path d="M6 40l12-10 10 6 14-18 12 8 18-16" fill="none" stroke="#0F0E16" stroke-width="2.4"/></svg><span>Chart</span></div>
-      <div class="h-scr"><svg viewBox="0 0 80 50"><rect x="8" y="10" width="64" height="10" rx="3" fill="#E6E7EA"/><rect x="8" y="26" width="30" height="14" rx="3" fill="#1E9E45"/><rect x="42" y="26" width="30" height="14" rx="3" fill="#DE493B"/></svg><span>Order</span></div>
-      <div class="h-scr"><svg viewBox="0 0 80 50"><rect x="8" y="8" width="64" height="8" rx="2" fill="#E6E7EA"/><rect x="8" y="21" width="64" height="8" rx="2" fill="#E6E7EA"/><rect x="8" y="34" width="64" height="8" rx="2" fill="#E6E7EA"/></svg><span>Positions</span></div>
-    </div>
-    <p class="h-tally" aria-hidden="true"></p>
-    <div class="h-promise">
-      <div class="h-word">Trader Mode</div>
-      <p class="h-claim">One screen for the whole trade.</p>
-      <p class="h-sub">Chart, contract, order, target, stop loss and positions, together.</p>
-    </div>
+    <div class="h-label" aria-hidden="true">Choice FinX / App</div>
+    <h2 class="h-problem">One trade.<br>Three screens.</h2>
+    <div class="h-title" aria-label="Trader Mode"><span>Trader</span><span>Mode</span></div>
+    <p class="h-sub">Chart, order and exits on one screen.</p>
     <button class="h-cta btn pri">Start the guide</button>
     <button class="h-skip btn ghost" id="hero-skip">Skip intro</button>
+    <div class="xstage" aria-hidden="true"></div>
   </section>
 
   <aside class="notes" id="notes" aria-label="Branch note"></aside>

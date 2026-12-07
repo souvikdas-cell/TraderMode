@@ -16,7 +16,7 @@ export class Director {
     this.paused = false;
     this.anims = new Set();
     this.zoomState = { z: 1, x: 0, y: 0 };
-    this.speed = 1;
+    this.speed = 1.35;
     this.reduced = false;
     this.ptr = { x: 0, y: 0, shown: false };
   }
@@ -193,7 +193,8 @@ export class Director {
     const ph = this.toStage(this.phoneVP.getBoundingClientRect());
     const box = document.createElement("div");
     box.className = `callout ${tone}`;
-    box.innerHTML = `<p>${text}</p>`;
+    tok.n = (tok.n || 0) + 1;
+    box.innerHTML = `<b class="n">${String(tok.n).padStart(2, "0")}</b><p>${text}</p>`;
     box.style.width = width + "px";
     this.fx.appendChild(box);
     const narrow = this.stage.classList.contains("narrow");
@@ -226,7 +227,11 @@ export class Director {
         if (r.w === 0 && r.h === 0) return;
         const L = Math.max(r.x - 4, p.x + 2), T = Math.max(r.y - 4, p.y + 2);
         const R = Math.min(r.x + r.w + 4, p.x + p.w - 2), B = Math.min(r.y + r.h + 4, p.y + p.h - 2);
-        Object.assign(ring.style, { left: L + "px", top: T + "px", width: Math.max(0, R - L) + "px", height: Math.max(0, B - T) + "px" });
+        const empty = R - L < 4 || B - T < 4;
+        ring.style.display = empty ? "none" : "";
+        leader.style.display = empty ? "none" : "";
+        if (empty) return;
+        Object.assign(ring.style, { left: L + "px", top: T + "px", width: R - L + "px", height: B - T + "px" });
         const cy = Math.max(T + 2, Math.min((T + B) / 2, B - 2));
         const x2 = side === "left" ? L : R;
         leader.querySelector("path").setAttribute("d", `M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${cy}, ${x2} ${cy}`);

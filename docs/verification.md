@@ -42,3 +42,7 @@ Not applied: arla6ka/skills "ai-lights" could not be found (the repository now r
 - Expiries are computed from the viewer's date: next Tuesdays strictly after today, so no expired or expiring-today contract is shown as current. Exchange holidays are not modelled.
 - Lot size 65 and the Sell margin and equity margin ratios are taken from the App screens of 7 Dec 2026.
 - Simulated funds are ₹50,000.
+
+## Second review (7 Dec 2026, afternoon)
+
+Fixed from the product owner's review: text from the previous scene stacking under the next when moving back or fast (one outgoing layer, removed on a timer); "Skip intro" overlapping the intro line; "Simulated prices" tag removed (risk statement stays in the wrap-up, printable guide and branch notes); on-screen copy cut to a headline, one line and the benefit, callouts cut to a few words. Restyled to the Light Cyberpunk x Choice FinX direction with the Exploded Terminal intro. Added an automated eval suite (`index.html?evals`). First full run: 421 of 427 checks passed; the six failures (rings measured outside the phone while a sheet slid in, a word count that included chart labels, the App's own dash placeholder) were fixed in code or in the check.

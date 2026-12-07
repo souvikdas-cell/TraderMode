@@ -1,0 +1,191 @@
+{
+  "out": "assets/audio",
+  "note": "Narration for every chapter except the opening and Auto TG / SL (in script.json). Track key = <chapter id>-<beat index>. Intro beats speak m and f. Demo beats speak s1..sN, one line per on-screen callout, in order: the guide shows each callout as its line starts and waits for the line to finish. Try beats speak 'try'. Generated in v1 (hf_beta), then bake.py writes the C2 cyborg version.",
+  "voices": { "v1": { "lang": "h", "voice": "hf_beta", "speed": 0.9 } },
+  "tracks": {
+    "enter-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "You're on the F and O tab, ready to trade.", "caption": "You're on the F&O tab, ready to trade.", "pause": 0.5 },
+      { "id": "f", "say": "But the chart, the order and your positions sit on separate screens.", "pause": 0.4 } ] },
+    "enter-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Open the F and O tab.", "caption": "Open the F&O tab.", "pause": 0.5 },
+      { "id": "s2", "say": "Find Trade from the Chart, just under Funds.", "pause": 0.5 },
+      { "id": "s3", "say": "One tap, and you're in. Chart on top. Trade panel below.", "pause": 0.4 } ] },
+    "enter-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Tap Enter Trader Mode.", "pause": 0.3 } ] },
+
+    "rising-fast-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Which option is moving, right now?", "pause": 0.5 },
+      { "id": "f", "say": "Scanning the chain strike by strike is too slow. The move is gone by then.", "pause": 0.4 } ] },
+    "rising-fast-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Pick the index. Nifty, or Sensex.", "pause": 0.5 },
+      { "id": "s2", "say": "The list refreshes every fifteen seconds.", "pause": 0.5 },
+      { "id": "s3", "say": "This is how far the index moved in the last five minutes.", "pause": 0.5 },
+      { "id": "s4", "say": "Each row is an option, with its five minute rise, and its price.", "pause": 0.5 },
+      { "id": "s5", "say": "Tap a row. That option opens in Trader Mode, ready to trade.", "pause": 0.4 } ] },
+    "rising-fast-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Tap any row on the Movers card.", "pause": 0.3 } ] },
+
+    "tools-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Sometimes you need the chart, the chain and a strategy, all at once.", "pause": 0.5 },
+      { "id": "f", "say": "Usually, each tool means leaving the last one.", "pause": 0.4 } ] },
+    "tools-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Tap plus. Six tools, and each one opens as a tab.", "pause": 0.5 },
+      { "id": "s2", "say": "A new tab opens. Your chart stays exactly where it was.", "pause": 0.5 },
+      { "id": "s3", "say": "Tap the three dots. Every open tab, one tap away.", "pause": 0.4 } ] },
+    "tools-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Open Strategy finder from the plus button.", "pause": 0.3 } ] },
+
+    "dual-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "You hold a Nifty call. Is Nifty itself rising?", "pause": 0.5 },
+      { "id": "f", "say": "An option chart alone hides what the index is doing.", "pause": 0.4 } ] },
+    "dual-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "On top, the option.", "pause": 0.4 },
+      { "id": "s2", "say": "Below it, Nifty itself, on the same time axis.", "pause": 0.5 },
+      { "id": "s3", "say": "Tap split for one big chart.", "pause": 0.5 },
+      { "id": "s4", "say": "Fold the panel for full height charts.", "pause": 0.5 },
+      { "id": "s5", "say": "The full chart toolkit sits right here.", "pause": 0.5 },
+      { "id": "s6", "say": "And Dark turns the whole workspace dark.", "pause": 0.4 } ] },
+    "dual-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Turn the second chart off, then on again.", "pause": 0.3 } ] },
+
+    "switch-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Your view flips. Now you want the put.", "pause": 0.5 },
+      { "id": "f", "say": "Searching for the contract again loses the moment.", "pause": 0.4 } ] },
+    "switch-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "This chip switches between the call, the put, the future and the index.", "pause": 0.5 },
+      { "id": "s2", "say": "Tap P E. The put, at the same strike and expiry.", "caption": "Tap PE. The put, at the same strike and expiry.", "pause": 0.5 },
+      { "id": "s3", "say": "Spot shows the index. Buy and Sell switch off here.", "pause": 0.4 } ] },
+    "switch-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Switch to the put, then to Spot.", "pause": 0.3 } ] },
+
+    "contract-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "One strike higher would fit the budget better.", "pause": 0.5 },
+      { "id": "f", "say": "Typing strikes and picking expiries slows the decision.", "pause": 0.4 } ] },
+    "contract-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "The Buy button shows what one lot costs.", "pause": 0.5 },
+      { "id": "s2", "say": "One strike higher. The cost changes before you commit.", "pause": 0.5 },
+      { "id": "s3", "say": "The chart and the tab follow the new strike.", "pause": 0.5 },
+      { "id": "s4", "say": "Tap the expiry for weekly and monthly options.", "pause": 0.5 },
+      { "id": "s5", "say": "Pick one. Everything updates.", "pause": 0.4 } ] },
+    "contract-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Step two strikes up.", "pause": 0.3 } ] },
+
+    "order-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "How much, at what price, and for how long?", "pause": 0.5 },
+      { "id": "f", "say": "A blind price, or the wrong product, means the wrong order.", "pause": 0.4 } ] },
+    "order-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Tap Limit. Your price appears as a line on the chart.", "pause": 0.5 },
+      { "id": "s2", "say": "Each tap moves it by one tick.", "pause": 0.5 },
+      { "id": "s3", "say": "Choose Intraday, or Delivery.", "pause": 0.5 },
+      { "id": "s4", "say": "Add a lot. The Buy button shows the new cost.", "pause": 0.5 },
+      { "id": "s5", "say": "With one click off, you confirm every order.", "pause": 0.4 } ] },
+    "order-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Switch to limit, and raise the price.", "pause": 0.3 } ] },
+
+    "margin-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "The order is bigger than the funds.", "pause": 0.5 },
+      { "id": "f", "say": "A rejected order loses the moment.", "pause": 0.4 } ] },
+    "margin-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "This order needs more than the funds available.", "pause": 0.5 },
+      { "id": "s2", "say": "Trader Mode stops it, and offers the quantity you can afford.", "pause": 0.5 },
+      { "id": "s3", "say": "Or add funds. The deposit opens with the exact gap filled in.", "pause": 0.4 } ] },
+    "margin-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Tap Buy, then buy what you can afford.", "pause": 0.3 } ] },
+
+    "manage-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "The order is filled. Now you watch, and adjust.", "pause": 0.5 },
+      { "id": "f", "say": "Usually, P and L is on one screen, and the exits are on another.", "caption": "Usually, P&L is on one screen, and the exits are on another.", "pause": 0.4 } ] },
+    "manage-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "The blue line is your position, with live P and L.", "caption": "The blue line is your position, with live P&L.", "pause": 0.5 },
+      { "id": "s2", "say": "The target line shows the profit it would book.", "pause": 0.5 },
+      { "id": "s3", "say": "The stop loss line shows the loss it would cap.", "pause": 0.5 },
+      { "id": "s4", "say": "Drag the target line. The order moves with it.", "pause": 0.5 },
+      { "id": "s5", "say": "Or tap the pencil, and edit the price.", "pause": 0.5 },
+      { "id": "s6", "say": "Each tap moves it one tick. Then confirm.", "pause": 0.5 },
+      { "id": "s7", "say": "Contract P and L stays live, right here.", "caption": "Contract P&L stays live, right here.", "pause": 0.4 } ] },
+    "manage-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Drag the green target line higher.", "pause": 0.3 } ] },
+
+    "positions-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Time to check everything, and get out.", "pause": 0.5 },
+      { "id": "f", "say": "Leaving for Portfolio means losing the chart.", "pause": 0.4 } ] },
+    "positions-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Every position, with live P and L.", "caption": "Every position, with live P&L.", "pause": 0.5 },
+      { "id": "s2", "say": "Orders shows every order, by status.", "pause": 0.5 },
+      { "id": "s3", "say": "Exit one position, or exit them all.", "pause": 0.5 },
+      { "id": "s4", "say": "Closed. And your chart is still right here.", "pause": 0.4 } ] },
+    "positions-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Exit the position.", "pause": 0.3 } ] },
+
+    "builder-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Same view on Nifty, but with the worst case capped.", "pause": 0.5 },
+      { "id": "f", "say": "Working out the maximum loss by hand is slow.", "pause": 0.4 } ] },
+    "builder-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Pick your view of the market.", "pause": 0.5 },
+      { "id": "s2", "say": "Tap a ready made strategy. The legs fill in.", "pause": 0.5 },
+      { "id": "s3", "say": "Here is the best case, and the worst case.", "pause": 0.5 },
+      { "id": "s4", "say": "Then the breakeven, and the funds you need.", "pause": 0.5 },
+      { "id": "s5", "say": "Payoff shows profit and loss at every Nifty level.", "pause": 0.5 },
+      { "id": "s6", "say": "Move Nifty. The P and L follows.", "caption": "Move Nifty. The P&L follows.", "pause": 0.5 },
+      { "id": "s7", "say": "Proceed takes you straight to the basket.", "pause": 0.4 } ] },
+    "builder-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Open Payoff, and move the target.", "pause": 0.3 } ] },
+
+    "finder-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "You have a view, but no strategy in mind.", "pause": 0.5 },
+      { "id": "f", "say": "Comparing strategies one by one takes expertise.", "pause": 0.4 } ] },
+    "finder-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Tell Finder your view of Nifty.", "pause": 0.5 },
+      { "id": "s2", "say": "Each card says when to choose it, and what you can make or lose.", "pause": 0.5 },
+      { "id": "s3", "say": "Sort them by what matters to you.", "pause": 0.5 },
+      { "id": "s4", "say": "Switch to a neutral view. The list changes.", "pause": 0.5 },
+      { "id": "s5", "say": "Open any card. It arrives priced, in the builder.", "pause": 0.4 } ] },
+    "finder-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Pick Down, then open the top card.", "pause": 0.3 } ] },
+
+    "chain-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Many customers start from the option chain.", "pause": 0.5 },
+      { "id": "f", "say": "Rebuilding each leg on another screen doubles the work.", "pause": 0.4 } ] },
+    "chain-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "With Strategy on, tap a price to add a leg.", "pause": 0.5 },
+      { "id": "s2", "say": "Choose Buy, or Sell.", "pause": 0.5 },
+      { "id": "s3", "say": "Your legs are marked right on the chain.", "pause": 0.5 },
+      { "id": "s4", "say": "Open Basket, and the legs move across.", "pause": 0.4 } ] },
+    "chain-2": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "With Strategy off, tap a strike to open it.", "pause": 0.5 },
+      { "id": "s2", "say": "Choose the chart, or the Grot ladder.", "pause": 0.5 },
+      { "id": "s3", "say": "And it's on the chart, ready to trade.", "pause": 0.4 } ] },
+    "chain-3": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Add a Buy leg and a Sell leg, then open the basket.", "pause": 0.3 } ] },
+
+    "basket-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "All the legs are ready. Place them together.", "pause": 0.5 },
+      { "id": "f", "say": "Legs placed one by one can fill unevenly.", "pause": 0.4 } ] },
+    "basket-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Every leg, on one screen.", "pause": 0.5 },
+      { "id": "s2", "say": "Funds needed, right next to funds available.", "pause": 0.5 },
+      { "id": "s3", "say": "Add too many lots, and you're warned before you place.", "pause": 0.5 },
+      { "id": "s4", "say": "Place all. Every leg goes in one tap.", "pause": 0.4 } ] },
+    "basket-2": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Raise the lots past your funds.", "pause": 0.3 } ] },
+
+    "grot-0": { "lead": 0.3, "segments": [
+      { "id": "m", "say": "Buy a little now, more on the dips, and book each bounce.", "pause": 0.5 },
+      { "id": "f", "say": "Doing every step by hand means watching the screen all day.", "pause": 0.4 } ] },
+    "grot-1": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Grot is an auto trader. Here, it buys on the way down.", "pause": 0.5 },
+      { "id": "s2", "say": "The first buy happens at the start price.", "pause": 0.5 },
+      { "id": "s3", "say": "It buys again at every step lower.", "pause": 0.5 },
+      { "id": "s4", "say": "And sells each piece once the price rises by the square off distance.", "pause": 0.4 } ] },
+    "grot-2": { "lead": 0.3, "segments": [
+      { "id": "s1", "say": "Start it. As the price falls, Grot buys each step.", "pause": 0.5 },
+      { "id": "s2", "say": "As the price bounces, Grot books each piece.", "pause": 0.5 },
+      { "id": "s3", "say": "Grot P and L counts this session only.", "caption": "Grot P&L counts this session only.", "pause": 0.4 } ] },
+    "grot-3": { "lead": 0.3, "segments": [
+      { "id": "try", "say": "Your turn. Change the step, then start.", "pause": 0.3 } ] },
+
+    "end": { "lead": 0.4, "segments": [
+      { "id": "e1", "say": "That's Trader Mode. Chart, order and exits, on one screen.", "pause": 0.6 },
+      { "id": "e2", "say": "Show it to your next customer.", "pause": 0.4 } ] }
+  }
+}

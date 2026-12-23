@@ -77,7 +77,7 @@ function dashboard(s) {
       <div class="d-pyv"><div class="h">Pick your view, get a Strategy</div><div class="sub">Build Strategy in 1 click</div>
         <div class="row"><span class="bear">Bearish</span><span class="neu">Neutral</span><span class="bull">Bullish</span></div></div>
     </div></div>
-    <div class="d-nav"><span class="on" ${act("hint", "foTab", "fo-nav")}>F&amp;O</span><span ${act("hint", "otherTab")}>Watchlist</span><span ${act("hint", "otherTab")}>Orders</span><span ${act("hint", "otherTab")}>Portfolio</span><span ${act("hint", "otherTab")}>More</span></div>
+    <div class="d-nav"><span class="on" ${act("hint", "foTab")}>F&amp;O</span><span ${act("hint", "otherTab")}>Watchlist</span><span ${act("hint", "otherTab")}>Orders</span><span ${act("hint", "otherTab")}>Portfolio</span><span ${act("hint", "otherTab")}>More</span></div>
   </div>`;
 }
 
@@ -153,6 +153,7 @@ function traderMode(s) {
 }
 
 /* ---------- Scalper ---------- */
+export const layout = { h: 844 }; // App screen height; main.js shortens it on small phones
 let chartGeom = {};
 export const chartGeometry = () => chartGeom;
 
@@ -161,7 +162,7 @@ function scalper(s, tab) {
   const inst = tab.inst;
   const pos = s.positions.find((p) => p.key === instKey(inst));
   const drawerH = tab.drawer ? 236 : 0;
-  const bodyH = 844 - 32 - 56 - 44 - 40 - drawerH - (tab.drawer ? 0 : 6);
+  const bodyH = layout.h - 32 - 56 - 44 - 40 - drawerH - (tab.drawer ? 0 : 6);
   const dual = tab.split && inst.kind !== "SPOT" && inst.kind !== "EQ";
   const h1 = dual ? Math.round(bodyH * 0.52) : bodyH;
   const h2 = dual ? bodyH - h1 - 10 : 0;
@@ -482,7 +483,7 @@ export const HINTS = {
   editBracket: "Opens the bracket order for editing in the App.",
   otherIndex: "This guide simulates NIFTY. In the App this opens the chosen index.",
   grotInfo: "Grot Pos and P&L cover this grot session only, not your overall holding.",
-  foTab: "F&O is the tab this guide works in: top bar, and first in the bottom bar.",
+  foTab: "F&O is the tab this guide works in.",
   otherTab: "This guide covers the F&O tab and Trader Mode.",
   rfNifty: "Nifty lists the fastest-rising NIFTY options.",
   rfSensex: "Sensex shows the fastest-rising SENSEX options. This guide simulates NIFTY.",

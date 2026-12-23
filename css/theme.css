@@ -90,7 +90,6 @@ body.flagship .benefit::before { content: "Flagship benefit"; color: var(--navy)
 .progress .seg.cur::after { border-radius: 0; background: var(--blue); }
 .menu { border-radius: 0; border: 1px solid var(--ink); box-shadow: 0 40px 90px -40px rgba(15, 14, 22, .45); }
 .menu .list b { border-radius: 0; background: none; border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
-.notes { border-left: 1px solid var(--ink); }
 .toast { border-radius: 0; }
 .btn { border-radius: 2px; }
 .btn.pri { background: var(--blue); border-color: var(--blue); }
@@ -112,25 +111,14 @@ body.flagship .benefit::before { content: "Flagship benefit"; color: var(--navy)
 .xtag { position: absolute; left: 0; top: -22px; font: 700 11px/1 Onest, sans-serif; color: var(--navy); background: #fff; padding: 4px 6px; outline: 1px solid var(--navy); }
 body.hero-exploded .phone-area::before { opacity: 0; }
 
-/* ---------- narrow ---------- */
-.stage.narrow .story h1 { font-size: 34px; }
-.stage.narrow .story h1.long { font-size: 28px; }
-.stage.narrow .benefit p { font-size: 20px; }
-.stage.narrow .region { display: none; }
-.stage.narrow .phone-area::before { inset: -4px; }
-.stage.narrow .h-problem { left: 20px; top: 40px; font-size: 44px; }
-.stage.narrow .h-title { left: 20px; top: 40px; font-size: 64px; }
-.stage.narrow .h-sub { left: 20px; top: 200px; font-size: 18px; }
-.stage.narrow .h-cta { left: 20px; top: 250px; }
-.stage.narrow .h-label { left: 20px; top: 14px; }
-body[data-kind="end"] .stage:not(.narrow) .story h1 { font-size: 48px; margin: 16px 0 18px; }
+body:is([data-kind="end"], [data-kind="contact"]) .stage:not(.narrow) .story h1 { font-size: 48px; margin: 16px 0 18px; }
 
 /* ---------- narration: caption bar and sound gate ---------- */
 .caption { position: absolute; left: 96px; width: 680px; bottom: 78px; z-index: 24; font-size: 20px; line-height: 1.35; font-weight: 500; color: var(--ink);
   padding: 10px 14px 10px 16px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-left: 2px solid var(--blue); opacity: 0; transform: translateY(6px); transition: opacity .2s ease-out, transform .25s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
 .caption.on { opacity: 1; transform: none; }
-body[data-kind="end"] .caption { display: none; }
+body:is([data-kind="end"], [data-kind="contact"]) .caption { display: none; }
 /* Sound choice: centred on the empty start screen. The full-stage box passes clicks through to Skip intro. */
 .h-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; z-index: 3; pointer-events: none; }
 .h-gate[hidden] { display: none; }
@@ -158,13 +146,9 @@ body[data-lang="hi"] .caption { line-height: 1.55; }
 .xplane { box-shadow: -22px 34px 60px -30px rgba(27, 20, 100, .42), -4px 8px 16px -10px rgba(27, 20, 100, .2); }
 .callout { background: rgba(255, 255, 255, .74); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
   border: 1px solid rgba(15, 14, 22, .85); box-shadow: -14px 22px 40px -26px rgba(27, 20, 100, .45); }
-.stage.narrow .caption { position: sticky; left: auto; width: auto; bottom: 64px; margin: 0 12px; font-size: 16px; }
-.stage.narrow .h-brand { left: 20px; top: 60px; } .stage.narrow .h-brand img { width: 52px; height: 52px; } .stage.narrow .h-brand span { font-size: 60px; }
-.stage.narrow .h-gate { padding: 0 20px; }
-.stage.narrow .h-problem { width: auto; font-size: 40px; }
 .story-in .where { margin-top: 26px; }
 /* The core motive line in chapter 1: stands apart from the problem line without a new colour. */
-.beat.intro .big.hub { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink, #0F0E16); font-weight: 800; color: var(--ink, #0F0E16); }
+.beat.intro .big.hub { font-size: 30px; white-space: nowrap; margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--ink, #0F0E16); font-weight: 800; color: var(--ink, #0F0E16); }
 
 /* ---------- start screen: one setup card ---------- */
 .g-card { pointer-events: auto; position: relative; width: 600px; padding: 30px 32px 24px; background: rgba(255, 255, 255, .86);
@@ -206,15 +190,19 @@ body[data-lang="hi"] .caption { line-height: 1.55; }
 .g-go:focus-visible, .g-quiet:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .g-note { margin: 14px 0 0; font-size: 13px; color: #6F6E73; text-align: center; }
 
-.stage.narrow .g-card { width: min(560px, 92vw); padding: 22px 18px 18px; }
-.stage.narrow .g-row { grid-template-columns: 1fr; gap: 8px; }
-.stage.narrow .g-actions { flex-direction: column; }
-.stage.narrow .g-go, .stage.narrow .g-quiet { flex: none; width: 100%; }
 @media (prefers-reduced-motion: reduce) { .g-seg::before { transition: none; } }
 .reduced .g-seg::before { transition: none; }
 
-/* control bar: language and voice as compact chips with a caption */
-.controls #btn-lang, .controls #btn-style { position: relative; min-width: 84px; padding: 14px 12px 0; flex-direction: column; gap: 0; font: 700 12px/1 Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: .08em; }
-.controls #btn-lang::before, .controls #btn-style::before { position: absolute; top: 7px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .2em; color: #6F6E73; }
+/* control bar: language as a compact chip with a caption */
+.controls #btn-lang { position: relative; min-width: 84px; padding: 14px 12px 0; flex-direction: column; gap: 0; font: 700 12px/1 Onest, "Noto Sans Devanagari", "Nirmala UI", sans-serif; letter-spacing: .08em; }
+.controls #btn-lang::before { position: absolute; top: 7px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .2em; color: #6F6E73; }
 .controls #btn-lang::before { content: "LANGUAGE"; }
-.controls #btn-style::before { content: "VOICE"; }
+
+/* ---------- queries slide ---------- */
+body[data-kind="contact"] .story-in { justify-content: center; }
+body[data-kind="end"] .hud-read { display: none; } /* it sat on the last customer line */
+.ask { margin: 0 0 14px; font-size: 22px; color: var(--sub); }
+.mail { align-self: flex-start; margin-bottom: 34px; font-size: 40px; font-weight: 700; letter-spacing: -.02em; color: var(--blue); }
+.stage.narrow .ask { font-size: 16px; }
+.stage.narrow .mail { font-size: min(24px, 6.1vw); margin-bottom: 22px; }
+.menu-pdf { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--blue); }

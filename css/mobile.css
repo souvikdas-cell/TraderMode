@@ -1,0 +1,125 @@
+/* Phones and small windows: everything on one screen, no page scroll.
+   Header, one strip of text, the App as large as the space allows, captions, controls.
+   js/main.js fit() measures the space and sets --phs (scale) and --phh (App screen height). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.narrow { background: #fff; overscroll-behavior: none; }
+.stage.narrow { position: fixed; inset: 0; width: auto; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+
+.stage.narrow .top { position: relative; flex: none; height: 44px; padding: 0 14px; gap: 10px; }
+.stage.narrow .brand { min-width: 0; }
+.stage.narrow .brand b, .stage.narrow .brand span { display: none; }
+.stage.narrow .crumb { text-align: left; font: 700 13px/1.15 Onest, sans-serif; letter-spacing: .01em; text-transform: none; color: var(--ink); }
+.stage.narrow .top-idx { min-width: 0; font-size: 12px; letter-spacing: .06em; white-space: nowrap; }
+
+/* ---------- text ---------- */
+.stage.narrow .story { position: relative; left: auto; top: auto; width: auto; height: auto; flex: none; padding: 12px 16px 0; }
+.stage.narrow .story-in { position: relative; inset: auto; }
+.stage.narrow .story-in.leaving { display: none; }
+.stage.narrow .story h1, .stage.narrow .story h1.long { font-size: 27px; line-height: 1; margin: 10px 0 12px; }
+/* Every chapter scene keeps one line above the App: the opener's line, then the benefit, then each callout as it lands.
+   The header already names the chapter and the captions carry the rest, so the App stays whole and never jumps. */
+body:is([data-kind="intro"], [data-kind="demo"]) .stage.narrow .story { height: 48px; padding: 0 14px; }
+body:is([data-kind="intro"], [data-kind="demo"]) .stage.narrow .story-in { height: 100%; justify-content: center; }
+body:is([data-kind="intro"], [data-kind="demo"]) .stage.narrow :is(.kick, .story h1, .beat.demo, .beat .mute, .where, .benefit .lab, .benefit > b), body[data-kind="demo"] .stage.narrow .benefit::before { display: none; }
+.stage.narrow .beat.intro p.big, .stage.narrow .beat.intro p.hub { margin: 0; padding: 0; border: 0; font-size: 16px; line-height: 1.2; font-weight: 700; }
+.stage.narrow .beat.intro p.hub { white-space: normal; }
+.stage.narrow .benefit, body.flagship .stage.narrow .benefit { border: 0; margin: 0; padding: 0; }
+.stage.narrow .benefit p { font-size: 15.5px; line-height: 1.2; }
+.stage.narrow .callout.bar { display: flex; align-items: center; gap: 10px; padding: 4px 14px; background: #fff; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; box-shadow: none; }
+.stage.narrow .callout.bar .n { margin: 0; }
+.stage.narrow .callout p { font-size: 15px; line-height: 1.2; }
+
+/* ---------- the App ---------- */
+.stage.narrow .phone-area { position: relative; left: auto; top: auto; flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: 4px; overflow: hidden; }
+.stage.narrow .phone-area::before, .stage.narrow .region { display: none; }
+.stage.narrow .phone-frame { flex: none; padding: 0; width: calc(390px * var(--phs) + 2px); height: calc(var(--phh) * var(--phs) + 2px); border-radius: 20px; box-shadow: 0 10px 26px -18px rgba(15, 14, 22, .5); }
+.stage.narrow .phone-vp { border-radius: 19px; }
+
+/* ---------- captions and controls ---------- */
+.stage.narrow .caption { position: relative; left: auto; bottom: auto; flex: none; width: auto; min-height: 42px; margin: 6px 12px; padding: 2px 10px; display: flex; align-items: center; font-size: 13.5px; line-height: 1.3; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.stage.narrow .controls { position: relative; flex: none; height: auto; padding: 5px 8px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); gap: 4px; justify-content: space-between; }
+.stage.narrow .controls .grp { gap: 4px; }
+.stage.narrow :is(#btn-restart, #btn-replay, #btn-cc, #btn-sfx, #btn-link, #btn-motion, #btn-full, .controls a.ic) { display: none; }
+.stage.narrow .controls .play { min-width: 48px; padding: 0 12px; }
+.stage.narrow .controls .play span { display: none; }
+.stage.narrow .controls .txt { padding: 0 9px; font-size: 11px; letter-spacing: .05em; white-space: nowrap; }
+@media (max-width: 380px) { .stage.narrow .controls .txt { padding: 0 6px; letter-spacing: .02em; } .stage.narrow .controls .play { min-width: 42px; } }
+.stage.narrow .controls #btn-lang { min-width: 52px; padding: 0 8px; }
+.stage.narrow .controls #btn-lang::before { display: none; }
+.stage.narrow .progress { position: absolute; left: 0; right: 0; top: -2px; height: 3px; gap: 2px; pointer-events: none; }
+.stage.narrow .menu { width: calc(100% - 24px); max-height: calc(100% - 24px); overflow: auto; padding: 14px 14px; }
+.stage.narrow .menu .list { grid-template-columns: 1fr; gap: 0; }
+.stage.narrow .menu .list button { padding: 2px 6px; font-size: 14px; }
+.stage.narrow .menu-foot { display: none; }
+.stage.narrow .toast { bottom: 70px; width: max-content; max-width: 90%; font-size: 14px; }
+.stage.narrow .hud { display: none; } /* the corner brackets collide with text at this size */
+
+/* ---------- start and intro ---------- */
+.stage.narrow .hero { top: 44px; bottom: 0; }
+body[data-kind="hero"] .stage.narrow .story { height: 252px; }
+.stage.narrow .h-label { left: 16px; top: 18px; font-size: 11px; }
+.stage.narrow .h-skip { right: 10px; top: 8px; height: 34px; padding: 0 12px; font-size: 13px; }
+.stage.narrow .h-problem { left: 16px; right: 16px; top: 56px; width: auto; font-size: 38px; }
+.stage.narrow .h-brand { left: 16px; top: 70px; gap: 14px; }
+.stage.narrow .h-brand img { width: 56px; height: 56px; }
+.stage.narrow .h-brand span { font-size: 64px; }
+.stage.narrow .h-title { left: 15px; top: 48px; font-size: 56px; }
+.stage.narrow .h-sub { left: 16px; right: 16px; top: 152px; font-size: 15px; line-height: 1.3; }
+.stage.narrow .h-cta { left: 16px; top: 200px; height: 42px; font-size: 15px; padding: 0 18px; }
+.stage.narrow .g-card { width: min(520px, calc(100vw - 28px)); padding: 20px 18px 16px; }
+.stage.narrow .g-row { grid-template-columns: 1fr; gap: 8px; }
+.stage.narrow .g-actions { flex-direction: column; gap: 8px; margin-top: 12px; }
+.stage.narrow .g-go, .stage.narrow .g-quiet { flex: none; height: 50px; }
+.stage.narrow .boot { position: absolute; inset: 44px 0 0; }
+
+/* Upright, the intro is a short title with the whole App under it. The title replaces the caption, and Skip sits in the header. */
+.stage.narrow:not(.land) .hero { top: 0; }
+body[data-kind="hero"] .stage.narrow:not(.land) .story { height: 102px; }
+body[data-kind="hero"] .stage.narrow:not(.land) :is(.caption, .h-label, .h-cta) { display: none; }
+.stage.narrow:not(.land) .h-skip { top: 5px; }
+.stage.narrow:not(.land) .h-problem { top: 58px; font-size: 27px; line-height: 1; }
+.stage.narrow:not(.land) .h-brand { top: 68px; }
+.stage.narrow:not(.land) .h-title { top: 57px; flex-direction: row; gap: .22em; font-size: 38px; line-height: 1; }
+.stage.narrow:not(.land) .h-sub { top: 100px; font-size: 14px; }
+
+/* ---------- wrap-up and queries ---------- */
+body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow .phone-area { display: none; }
+body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow .story { flex: 1; min-height: 0; padding-bottom: 10px; }
+body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow .story-in { height: 100%; }
+/* Sixteen customer lines never fit a phone, so only this list scrolls. */
+.stage.narrow .say-list { flex: 1; min-height: 0; overflow: auto; margin-bottom: 8px; padding-bottom: 18px; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.stage.narrow .say-list li { display: block; padding: 4px 0; font-size: 13px; line-height: 1.28; }
+.stage.narrow .say-list b { font-size: 11px; margin-right: 6px; }
+body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow .caption { display: none; }
+.stage.narrow .risk { margin: 0; font-size: 11px; line-height: 1.35; }
+body[data-kind="contact"] .stage.narrow .story-in { justify-content: center; }
+
+/* ---------- phone held sideways: text left, App right at full height ---------- */
+.stage.narrow.land { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 40px auto 1fr auto; grid-template-areas: "top app" "story app" "cap app" "ctl ctl"; }
+.stage.narrow.land .top { grid-area: top; height: 40px; }
+.stage.narrow.land .story { grid-area: story; }
+.stage.narrow.land .phone-area { grid-area: app; padding: 6px 16px 6px 4px; }
+.stage.narrow.land .caption { grid-area: cap; align-self: end; }
+.stage.narrow.land .controls { grid-area: ctl; }
+body[data-kind="hero"] .stage.narrow.land .story { height: auto; }
+body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow.land .story { grid-row: 2 / 4; grid-column: 1 / 3; }
+.stage.narrow .xtag { display: none; }
+.stage.narrow.land .hero { overflow: visible; }
+.stage.narrow.land .h-problem { right: 45%; font-size: 30px; }
+.stage.narrow.land .h-sub { right: 45%; }
+.stage.narrow.land .g-note, .stage.narrow.land .b-ring { display: none; }
+.stage.narrow.land .g-card { padding: 10px 18px; }
+.stage.narrow.land .g-kick { display: none; }
+.stage.narrow.land .g-actions { flex-direction: row; }
+.stage.narrow.land .g-go, .stage.narrow.land .g-quiet { flex: 1; }
+.stage.narrow.land .b-bar { margin-top: 12px; }
+.stage.narrow.land .b-log { margin-top: 6px; }
+/* The left side is wide here, so the benefit and callouts can be read from arm's length. */
+body:is([data-kind="intro"], [data-kind="demo"]) .stage.narrow.land .story { height: 120px; }
+.stage.narrow.land :is(.benefit, .callout, .beat.intro) p, .stage.narrow.land .beat.intro p:is(.big, .hub) { font-size: 25px; }
+.stage.narrow.land .callout.bar { border-bottom: 0; }
+.stage.narrow.land .menu .list { grid-template-columns: repeat(3, 1fr); }
+.stage.narrow.land .say-list { columns: 2; column-gap: 24px; }
+.stage.narrow.land .say-list li { break-inside: avoid; padding: 2px 0; font-size: 11.5px; line-height: 1.22; }
+.stage.narrow.land .say-list b { font-size: 10px; }
+.stage.narrow.land .h-skip { right: 215px; } /* clear of the App on the right */

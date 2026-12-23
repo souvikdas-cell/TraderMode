@@ -6,6 +6,7 @@ import { CHAPTERS, RISK } from "./content.js";
 import { ladderVisual } from "./visuals.js";
 import { Narrator, SFX } from "./audio.js";
 import { mountHUD, setHUDState } from "./hud.js";
+import { layout } from "./ui.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const stage = $("#stage"), storyEl = $("#story"), fx = $("#fx"), heroEl = $("#hero");
@@ -16,17 +17,13 @@ const director = new Director({ stage, fx, phoneVP: $("#vp"), phoneZoom: $("#zoo
 /* ---------- narration ---------- */
 const narrator = new Narrator();
 director.narrator = narrator; director.sfx = SFX;
-// Two voices, same speaker and pronunciation. Natural is the clean take (default); Cyborg adds the baked C2 effect.
-const VOICES = { natural: { name: "Natural", en: "v1", hi: "v1hi" }, cyborg: { name: "Cyborg", en: "c2", hi: "c2-hi" } };
-const pickVoice = (v) => (VOICES[v] ? v : "natural");
-let VOICE = pickVoice(new URLSearchParams(location.search).get("voice") || localStorage.getItem("tmg-voice-style"));
 // Intro bed "Neural link" (picked 7 Dec). Built so its last note lands 1.8 s in, where the first word starts in the source mix.
 const introBed = Object.assign(new Audio("assets/audio/sfx/intro-c.mp3"), { preload: "auto", volume: 0.9 });
 const BED_FIRST_WORD = 1.8;
 const bedStop = () => { try { introBed.pause(); } catch (_) {} };
-// Narration language: English or Hindi, same C2 voice. Hindi audio lives in <voice>-hi, its script in narration/hi.json.
+// Narration language: English (v1) or Hindi (v1hi), same speaker. The Hindi script is narration/hi.json.
 let LANG = new URLSearchParams(location.search).get("lang") || localStorage.getItem("tmg-lang") || "en";
-const audioDir = () => VOICES[VOICE][LANG === "hi" ? "hi" : "en"];
+const audioDir = () => (LANG === "hi" ? "v1hi" : "v1");
 // Bump whenever narration audio is regenerated: audio and its timing file must always come from the same build.
 const AUDIO_V = "2026-12-07e";
 const SCRIPTS = {};
@@ -80,7 +77,8 @@ narrator.on((e) => {
 const BEATS = [{ kind: "hero", id: "intro" }];
 // No Try-it steps: with Play on, each demo flows straight into the next chapter. bi keeps the beat index the narration keys use.
 CHAPTERS.forEach((ch, ci) => ch.beats.forEach((b, bi) => { if (b.kind !== "try") BEATS.push({ ...b, ch, ci, bi }); }));
-BEATS.push({ kind: "end", id: "end", audio: "end" });
+BEATS.push({ kind: "end", id: "end", audio: "end" }, { kind: "contact", id: "contact" });
+const END_I = BEATS.length - 2; // wrap-up; the queries slide follows it
 
 const P = { boot: true, i: 0, playing: true, runId: 0, demoDone: false, interacted: false, mem: {}, holdTimer: null };
 const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -90,12 +88,23 @@ document.documentElement.classList.toggle("reduced", reduced);
 
 /* ---------- stage scaling ---------- */
 function fit() {
-  const w = window.innerWidth, h = window.innerHeight;
-  const narrow = w < 960 || h < 540 || w / h < 1.15;
+  const { clientWidth: w, clientHeight: h } = document.documentElement; // innerWidth grows with wide content on phones
+  const narrow = w < 960 || h < 540 || w / h < 1.15, land = narrow && w > h && h < 540;
   stage.classList.toggle("narrow", narrow);
+  stage.classList.toggle("land", land);
   document.body.classList.toggle("narrow", narrow);
-  if (narrow) { stage.style.transform = ""; const ph = Math.min(1, (w - 28) / 406); document.documentElement.style.setProperty("--phs", ph.toFixed(3)); }
-  else { const s = Math.min(w / 1600, h / 900); stage.style.transform = `translate(${(w - 1600 * s) / 2}px, ${(h - 900 * s) / 2}px) scale(${s})`; document.documentElement.style.setProperty("--phs", "0.88"); }
+  let phs = 0.88, phh = 844;
+  if (narrow) {
+    stage.style.transform = "";
+    // Space left for the App once the header, text strip, captions and controls have theirs.
+    const free = stage.clientHeight - $(".controls").offsetHeight - (land ? 16 : 44 + 48 + 54 + 10);
+    const maxW = (land ? w * 0.45 : w - 20) / 390;
+    phh = Math.round(Math.max(740, Math.min(844, free / maxW))); // a shorter App screen, as on smaller phones, reads larger
+    phs = Math.min(maxW, free / phh);
+  } else { const s = Math.min(w / 1600, h / 900); stage.style.transform = `translate(${(w - 1600 * s) / 2}px, ${(h - 900 * s) / 2}px) scale(${s})`; }
+  document.documentElement.style.setProperty("--phs", phs.toFixed(3));
+  document.documentElement.style.setProperty("--phh", phh + "px");
+  if (layout.h !== phh) { layout.h = phh; if (store.s) store.render(); }
 }
 window.addEventListener("resize", () => { fit(); });
 new ResizeObserver(() => fit()).observe(document.documentElement);
@@ -113,7 +122,11 @@ function renderStory(b) {
   if (b.kind === "end") {
     html = `<div class="kick"><span>Wrap-up</span></div><h1>What to tell a customer</h1>
       <ol class="say-list">${CHAPTERS.map((c) => `<li><b>${esc(c.short)}</b><span>${esc(c.say)}</span></li>`).join("")}</ol>
-      <p class="risk">${esc(RISK)}</p><div class="end-cta"><a class="btn pri" href="print.html" target="_blank" rel="noopener">Open the printable guide</a><button class="btn" data-go="intro">Watch again</button></div>`;
+      <p class="risk">${esc(RISK)}</p>`;
+  } else if (b.kind === "contact") {
+    html = `<div class="kick"><span>Queries</span></div><h1>Any questions?</h1>
+      <p class="ask">For any queries, please connect with the Product team.</p><a class="mail" href="mailto:product@choicetechlab.com">product@choicetechlab.com</a>
+      <div class="end-cta"><a class="btn pri" href="print.html" target="_blank" rel="noopener">Get the PDFs</a><button class="btn" data-go="intro">Watch again</button></div>`;
   } else if (b.kind === "hero") {
     html = "";
   } else {
@@ -121,7 +134,8 @@ function renderStory(b) {
     html = chapterHead(ch, b.ci);
     // Short by design: the headline and one line set the scene, the animation and its callouts do the explaining.
     if (b.kind === "intro") {
-      html += `<div class="beat intro"><p class="big">${esc(ch.m || ch.moment)}</p><p class="big mute">${esc(ch.f || ch.friction)}</p>${ch.hub ? `<p class="big hub">${esc(ch.hub)}</p>` : ""}</div><div class="where">${esc(ch.where)}</div>`;
+      const mute = `<p class="big mute">${esc(ch.f || ch.friction)}</p>`;
+      html += `<div class="beat intro">${ch.hub ? `${mute}<p class="big hub">${esc(ch.hub)}</p>` : `<p class="big">${esc(ch.m || ch.moment)}</p>${mute}`}</div><div class="where">${esc(ch.where)}</div>`;
     } else if (b.kind === "demo") {
       html += `<div class="beat demo">${ch.visual ? `<div class="visual" id="visual"></div>` : ""}</div>${benefit(ch)}`;
     } else if (b.kind === "try") {
@@ -187,28 +201,21 @@ function updateVisual() {
   lp.t = setTimeout(step, 500);
 }
 
-/* ---------- notes ---------- */
-const notesEl = $("#notes");
-function renderNotes(b) {
-  if (!b.ch) { notesEl.innerHTML = `<h3>Branch note</h3><p>${b.kind === "hero" ? "Let the intro play. It ends on the promise: chart, contract, order, target and stop loss on one screen." : "Close by asking the customer to open Trader Mode on their own phone and set a target and stop loss."}</p><p class="risk">${esc(RISK)}</p>`; return; }
-  notesEl.innerHTML = `<h3>Branch note: ${esc(b.ch.title)}</h3><p>${esc(b.ch.note)}</p><div class="sayit"><span>Say it like this</span><p>“${esc(b.ch.say)}”</p></div><p class="risk">${esc(RISK)}</p>`;
-}
-function toggleNotes(force) { const on = force ?? !document.body.classList.contains("notes-on"); document.body.classList.toggle("notes-on", on); $("#btn-notes").setAttribute("aria-pressed", on); }
-
 /* ---------- navigation ---------- */
 function setHash(b) {
-  const h = b.kind === "hero" ? "#intro" : b.kind === "end" ? "#end" : `#${b.ch.id}${b.bi ? "/" + b.bi : ""}`;
+  const h = b.kind === "hero" ? "#intro" : !b.ch ? `#${b.id}` : `#${b.ch.id}${b.bi ? "/" + b.bi : ""}`;
   if (location.hash !== h) history.replaceState(null, "", h);
 }
 function parseHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h || h === "intro") return 0;
-  if (h === "end") return BEATS.length - 1;
+  if (h === "end") return END_I;
+  if (h === "contact") return END_I + 1;
   const [id, bi] = h.split("/");
   const k = BEATS.findIndex((b) => b.ch && b.ch.id === id && b.bi === (+bi || 0));
   return k < 0 ? 0 : k;
 }
-function goId(id) { if (id === "intro") return go(0); const k = BEATS.findIndex((b) => b.ch && b.ch.id === id && b.bi === 0); go(k < 0 ? 0 : k); }
+function goId(id) { if (id === "intro") return go(0); const k = BEATS.findIndex((b) => (b.ch ? b.ch.id === id && b.bi === 0 : b.id === id)); go(k < 0 ? 0 : k); }
 
 async function go(i, opts = {}) {
   i = Math.max(0, Math.min(BEATS.length - 1, i));
@@ -233,10 +240,9 @@ async function go(i, opts = {}) {
   document.body.dataset.kind = b.kind;
   document.body.classList.toggle("flagship", !!(b.ch && b.ch.flagship));
   store.instant = true;
-  store.reset((s) => { if (b.setup) b.setup(s); else if (b.kind === "end") M.withTraderMode(s); else if (b.kind === "hero") heroState(s); });
+  store.reset((s) => { if (b.setup) b.setup(s); else if (b.kind === "end" || b.kind === "contact") M.withTraderMode(s); else if (b.kind === "hero") heroState(s); });
   store.instant = false;
   renderStory(b);
-  renderNotes(b);
   updateChrome();
   if (revolve) { await revolveHalf(false); if (runId !== P.runId) return; }
   narrator.stop();
@@ -264,6 +270,8 @@ async function go(i, opts = {}) {
   } else if (b.kind === "try") {
     if (narrated) { await narrationDone(); if (runId === P.runId) hold(7000, runId, true); }
     else hold(9000, runId, true);
+  } else if (b.kind === "end") {
+    await narrationDone(); if (runId === P.runId) hold(9000, runId); // time to read the list, then the queries slide
   }
 }
 function hold(ms, runId, isTry) {
@@ -292,7 +300,7 @@ function setPlaying(on) {
     if (P.directorActive || (b.kind === "hero" && heroRunning)) { director.resume(); narrator.resume(); if (b.kind === "hero" && narrator.sound && SFX.on && introBed.currentTime > 0 && !introBed.ended) introBed.play().catch(() => {}); }
     else if (b.kind === "demo" && !P.demoDone) go(P.i);
     else if (b.kind === "hero") go(P.i);
-    else if (b.kind !== "end") { narrator.resume(); hold(900, P.runId); }
+    else if (b.kind !== "contact") { narrator.resume(); hold(b.kind === "end" ? 9000 : 900, P.runId); }
   } else {
     clearTimeout(P.holdTimer);
     director.pause();
@@ -327,12 +335,12 @@ store.on((ev) => {
 
 /* ---------- chrome ---------- */
 const prog = $("#progress");
-prog.innerHTML = `<button class="seg intro" data-i="0" aria-label="Intro"></button>` + CHAPTERS.map((c, ci) => `<button class="${"seg" + (c.flagship ? " flag" : "")}" data-ch="${ci}" aria-label="Chapter ${ci + 1}: ${c.title}" title="${ci + 1}. ${c.title}"></button>`).join("") + `<button class="seg end" data-i="${BEATS.length - 1}" aria-label="Wrap-up"></button>`;
+prog.innerHTML = `<button class="seg intro" data-i="0" aria-label="Intro"></button>` + CHAPTERS.map((c, ci) => `<button class="${"seg" + (c.flagship ? " flag" : "")}" data-ch="${ci}" aria-label="Chapter ${ci + 1}: ${c.title}" title="${ci + 1}. ${c.title}"></button>`).join("") + `<button class="seg end" data-i="${END_I}" aria-label="Wrap-up"></button><button class="seg end" data-i="${END_I + 1}" aria-label="Queries"></button>`;
 prog.addEventListener("click", (e) => { const x = e.target.closest("button"); if (!x) return; if (x.dataset.i) go(+x.dataset.i); else goId(CHAPTERS[+x.dataset.ch].id); });
 
 const menu = $("#menu");
-menu.querySelector(".list").innerHTML = `<button data-go="intro"><b>0</b><span>Intro</span></button>` + CHAPTERS.map((c, ci) => `<button data-go="${c.id}" class="${c.flagship ? "flag" : ""}"><b>${ci + 1}</b><span>${c.title}</span>${c.flagship ? "<em>Flagship</em>" : ""}</button>`).join("") + `<button data-go="end"><b>✓</b><span>What to tell a customer</span></button>`;
-menu.addEventListener("click", (e) => { const x = e.target.closest("[data-go]"); if (!x) return; toggleMenu(false); x.dataset.go === "end" ? go(BEATS.length - 1) : goId(x.dataset.go); });
+menu.querySelector(".list").innerHTML = `<button data-go="intro"><b>0</b><span>Intro</span></button>` + CHAPTERS.map((c, ci) => `<button data-go="${c.id}" class="${c.flagship ? "flag" : ""}"><b>${ci + 1}</b><span>${c.title}</span>${c.flagship ? "<em>Flagship</em>" : ""}</button>`).join("") + `<button data-go="end"><b>✓</b><span>What to tell a customer</span></button><button data-go="contact"><b>?</b><span>Queries</span></button>`;
+menu.addEventListener("click", (e) => { const x = e.target.closest("[data-go]"); if (!x) return; toggleMenu(false); goId(x.dataset.go); });
 function toggleMenu(force) { const on = force ?? !document.body.classList.contains("menu-on"); document.body.classList.toggle("menu-on", on); $("#btn-menu").setAttribute("aria-expanded", on); if (on) menu.querySelector("button").focus(); }
 
 function updateChrome() {
@@ -341,11 +349,11 @@ function updateChrome() {
   $("#btn-play").setAttribute("aria-label", P.playing ? "Pause autoplay" : "Play");
   $("#btn-prev").disabled = P.i === 0; $("#btn-next").disabled = P.i === BEATS.length - 1;
   const ti = document.getElementById("top-idx"); if (ti) ti.textContent = b.ch ? `${String(b.ci + 1).padStart(2, "0")} / ${String(CHAPTERS.length).padStart(2, "0")}` : "";
-  $("#crumb").textContent = b.ch ? `${b.ci + 1}. ${b.ch.title}` : b.kind === "hero" ? "Intro" : "Wrap-up";
+  $("#crumb").textContent = b.ch ? `${b.ci + 1}. ${b.ch.title}` : b.kind === "hero" ? "Intro" : b.kind === "end" ? "Wrap-up" : "Queries";
   prog.querySelectorAll(".seg").forEach((sg) => {
     const ci = sg.dataset.ch != null ? +sg.dataset.ch : null;
     const cur = (ci != null && b.ci === ci) || (sg.dataset.i != null && +sg.dataset.i === P.i);
-    const done = ci != null ? b.ci != null && ci < b.ci || b.kind === "end" : sg.classList.contains("intro") && P.i > 0;
+    const done = ci != null ? b.ci != null && ci < b.ci || P.i >= END_I : sg.classList.contains("intro") && P.i > 0;
     sg.classList.toggle("cur", cur); sg.classList.toggle("done", !!done);
     if (cur && ci != null) { const beats = b.ch.beats.filter((x) => x.kind !== "try").length; sg.style.setProperty("--p", ((b.bi + 1) / beats).toFixed(3)); }
   });
@@ -361,15 +369,13 @@ $("#btn-prev").onclick = () => prev();
 $("#btn-replay").onclick = () => replayChapter();
 $("#btn-restart").onclick = () => { P.playing = true; P.boot = true; gestured = false; go(0); }; // Restart: boot screen, then language and sound again
 $("#btn-menu").onclick = () => toggleMenu();
-$("#btn-notes").onclick = () => toggleNotes();
 $("#btn-full").onclick = () => fullscreen();
 $("#btn-link").onclick = async () => {
-  const b = BEATS[P.i]; const url = location.origin + location.pathname + (b.ch ? `#${b.ch.id}` : b.kind === "end" ? "#end" : "#intro");
+  const b = BEATS[P.i]; const url = location.origin + location.pathname + (`#${b.ch ? b.ch.id : b.id}`);
   try { await navigator.clipboard.writeText(url); toast("Chapter link copied."); } catch (_) { toast(url); }
 };
 $("#btn-motion").onclick = () => { reduced = !reduced; localStorage.setItem("tmg-reduced", reduced ? "1" : "0"); director.reduced = reduced; document.documentElement.classList.toggle("reduced", reduced); toast(reduced ? "Reduced motion on." : "Full motion on."); go(P.i); };
 $("#menu-close").onclick = () => toggleMenu(false);
-$("#notes-close").onclick = () => toggleNotes(false);
 function fullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
 
 document.addEventListener("keydown", (e) => {
@@ -383,9 +389,8 @@ document.addEventListener("keydown", (e) => {
   else if (k === "Home") { P.playing = true; go(0); }
   else if (k === "End") go(BEATS.length - 1);
   else if (k === "f" || k === "F") fullscreen();
-  else if (k === "n" || k === "N") toggleNotes();
   else if (k === "m" || k === "M" || k === "c" || k === "C") toggleMenu();
-  else if (k === "Escape") { toggleMenu(false); toggleNotes(false); }
+  else if (k === "Escape") toggleMenu(false);
   else if (/^[1-9]$/.test(k) && !e.ctrlKey) { const n = +k; if (CHAPTERS[n - 1]) goId(CHAPTERS[n - 1].id); }
 });
 window.addEventListener("hashchange", () => { const k = parseHash(); if (k !== P.i) go(k); });
@@ -498,7 +503,7 @@ async function runBoot(dead) {
   const hi = LANG === "hi";
   const steps = [
     { l: "Interface", run: () => document.fonts.ready.then(() => "ok") },
-    { l: `${VOICES[VOICE].name} voice / ${hi ? "हिंदी" : "English"}`, lang: hi ? "hi" : "en",
+    { l: `Voice / ${hi ? "हिंदी" : "English"}`, lang: hi ? "hi" : "en",
       run: async () => { const t = await trackFor("opening"); if (!t || !t.src) return "captions"; return mediaReady(t.src); } },
     { l: "Intro sound", run: () => mediaReady(introBed) },
     { l: "Chapter 01", run: () => trackFor("enter-0").then((t) => (t ? "ok" : "captions")) },
@@ -542,7 +547,7 @@ async function runHero(runId) {
   const label = heroEl.querySelector(".h-label"), problem = heroEl.querySelector(".h-problem"), brand = heroEl.querySelector(".h-brand"),
     title = heroEl.querySelector(".h-title"), sub = heroEl.querySelector(".h-sub"), cta = heroEl.querySelector(".h-cta"), gate = heroEl.querySelector(".h-gate");
   const phone = $(".phone-area");
-  const flat = reduced || stage.classList.contains("narrow");
+  const flat = reduced, narrow = stage.classList.contains("narrow");
   const A = (el, kf, o) => el.animate(kf, { duration: reduced ? 1 : o.duration, delay: reduced ? 0 : o.delay || 0, easing: o.easing || "cubic-bezier(.16,1,.3,1)", fill: "both" });
   const dead = () => tok.dead || runId !== P.runId;
   const W = (ms) => new Promise((res, rej) => { let left = ms, last = performance.now(); const loop = () => { if (dead()) return rej(CANCEL); const n = performance.now(); if (P.playing) left -= n - last; last = n; if (left <= 0) return res(); setTimeout(loop, 30); }; setTimeout(loop, 30); });
@@ -578,7 +583,7 @@ async function runHero(runId) {
     }
     const tr = await (trP || trackFor("opening"));
     if (dead()) throw CANCEL;
-    narrator.load(tr); narrator.setCinematic(false); // both voices carry their own treatment in the files; no live effect
+    narrator.load(tr); narrator.setCinematic(false);
     if (narrator.sound && SFX.on) {
       const l1 = narrator.cueById("l1");
       introBed.currentTime = Math.max(0, BED_FIRST_WORD - (l1 ? l1.start : BED_FIRST_WORD));
@@ -586,15 +591,16 @@ async function runHero(runId) {
     }
     narrator.play(0);
     label.style.opacity = 1; decode(label, "CHOICE FINX / APP", reduced ? 1 : 700);
-    const group = (xgroup = flat ? null : buildPlanes()); // narrow and reduced motion: no floating layers over the title
+    const group = (xgroup = flat ? null : buildPlanes()); // reduced motion: no floating layers
     const planes = group ? [...group.children] : [];
     planes.forEach((p) => (p.style.opacity = 0));
     if (group && !flat) {
       document.body.classList.add("hero-exploded");
-      group._base = "translateX(-240px) translateY(0px) rotateX(14deg) rotateY(-28deg) rotateZ(2.5deg) scale(.78)";
+      // Phones: the three parts slide into place where the App stands, flat, so nothing floats over the text.
+      group._base = narrow ? "none" : "translateX(-240px) translateY(0px) rotateX(14deg) rotateY(-28deg) rotateZ(2.5deg) scale(.78)";
       group.style.transform = group._base;
-      planes.forEach((p) => (p.style.transform = `translate3d(0, ${p._dy}px, ${p._z}px)`));
-      window.addEventListener("pointermove", heroParallax);
+      planes.forEach((p) => (p.style.transform = narrow ? `translate3d(0, ${p._dy / 5}px, 0)` : `translate3d(0, ${p._dy}px, ${p._z}px)`));
+      if (!narrow) window.addEventListener("pointermove", heroParallax);
     }
     // "Welcome to the next generation of trading": the first product layer, revealed by a narrow light sweep.
     await at("l1");
@@ -605,7 +611,7 @@ async function runHero(runId) {
       const sc = planes[1].querySelector(".xplane");
       A(sc, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)" });
       const beam = document.createElement("i"); beam.className = "xbeam"; planes[1].appendChild(beam);
-      A(beam, [{ left: "-4%" }, { left: "102%" }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)" });
+      A(beam, [{ left: "-4%", opacity: 1 }, { opacity: 1, offset: 0.85 }, { left: "102%", opacity: 0 }], { duration: 1400, easing: "cubic-bezier(.65,0,.35,1)" });
       A(planes[1].querySelector(".xtag"), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 900 });
     }
     // The pause: the remaining layers come into view.
@@ -666,7 +672,7 @@ const unlockVoice = () => {
 };
 window.addEventListener("pointerdown", unlockVoice, true);
 window.addEventListener("keydown", unlockVoice, true);
-window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG, setVoice, getVoice: () => VOICE, VOICES };
+window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG };
 if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => (new URLSearchParams(location.search).get("evals") === "flow" ? m.flow : m.run)(window.__guide));
 
 /* Region marker: names the product area in view, so the HUD label always means something. */
@@ -695,22 +701,8 @@ function syncSoundChrome() {
   if (lb) { lb.textContent = LANG === "hi" ? "हिंदी" : "EN"; lb.setAttribute("lang", LANG === "hi" ? "hi" : "en"); }
   document.querySelectorAll(".h-lang [data-lang]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.lang === LANG)));
   document.body.dataset.lang = LANG;
-  const sb = $("#btn-style");
-  if (sb) sb.textContent = VOICES[VOICE].name;
-  document.querySelectorAll(".h-voice [data-voice]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.voice === VOICE)));
   document.querySelectorAll(".g-seg.h-lang").forEach((s) => (s.dataset.pick = LANG === "hi" ? "1" : "0"));
-  document.querySelectorAll(".g-seg.h-voice").forEach((s) => (s.dataset.pick = VOICE === "cyborg" ? "1" : "0"));
 }
-/* Switching voice works like switching language: the current scene restarts in the new voice. */
-function setVoice(v, restart = true) {
-  v = pickVoice(v);
-  if (v === VOICE) return;
-  VOICE = v; localStorage.setItem("tmg-voice-style", v);
-  syncSoundChrome();
-  if (restart && BEATS[P.i].kind !== "hero") go(P.i);
-}
-document.querySelectorAll(".h-voice [data-voice]").forEach((b) => (b.onclick = () => setVoice(b.dataset.voice, false)));
-$("#btn-style").onclick = () => { setVoice(VOICE === "natural" ? "cyborg" : "natural"); toast(`${VOICES[VOICE].name} voice.`); };
 /* Switching language restarts the current scene so voice, captions and demo stay in step. */
 function setLang(l, restart = true) {
   if (l === LANG) return;
@@ -732,7 +724,7 @@ function syncHUD() {
   const b = BEATS[P.i];
   const voice = !narrator.sound ? "off" : !narrator.track ? "on" : narrator.playing ? "speaking" : "paused";
   if (b.ch) setHUDState({ chapter: b.ci + 1, total: CHAPTERS.length, scene: b.bi + 1, scenes: b.ch.beats.filter((x) => x.kind !== "try").length, voice });
-  else setHUDState({ chapter: null, label: b.kind === "end" ? "Wrap-up" : "Intro", scene: null, scenes: null, voice });
+  else setHUDState({ chapter: null, label: b.kind === "end" ? "Wrap-up" : b.kind === "contact" ? "Queries" : "Intro", scene: null, scenes: null, voice });
 }
 narrator.on(() => syncHUD());
 const _updateChrome = updateChrome;

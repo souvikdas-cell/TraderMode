@@ -39,13 +39,12 @@ export const CHAPTERS = [
     benefit: "One tap from the F&O home into the all-in-one trading hub: chart, order and positions in one command centre.",
     where: "F&O tab › Trade from the Chart › Enter Trader Mode",
     steps: ["Open the F&O tab.", "Find the Trade from the Chart card below Funds.", "Tap Enter Trader Mode."],
-    note: "Start on the customer's own F&O tab. Point at the card under Funds. Say: this is where chart trading starts.",
     say: "Tap Enter Trader Mode on your F&O tab. Everything for the trade opens on one screen.",
     beats: [
       { kind: "intro", setup: (s) => { s.screen = "fno"; } },
       { kind: "demo", setup: (s) => { s.screen = "fno"; }, run: async (c) => {
         c.step(0);
-        await c.tap("fo-nav", { after: 500 });
+        await c.wait(500); // already on this tab: highlight it, no tap pointer over its name
         await c.say("fo-tab", "Open the F&O tab.");
         await c.wait(2400); c.step(1);
         await c.say("enter-card", "Trade from the Chart, under Funds.");
@@ -66,7 +65,6 @@ export const CHAPTERS = [
     benefit: "From \"what is moving\" to that option's chart and trade panel in one tap, without searching the chain.",
     where: "F&O tab › the Movers card under Trade from the Chart",
     steps: ["Pick Nifty or Sensex.", "Read Last 5 Min: how much the index moved.", "Read each row: option, its 5-minute rise and its price.", "Tap a row to open it in Trader Mode."],
-    note: "The card title follows the time of day: Morning Movers, Mid Day Movers, Closing Hour Movers. After 4 PM it switches to MCX. Customers without F&O activation are taken to activation on tap. A fast rise can reverse just as fast. Pair every trade from this card with a stop loss.",
     say: "Rising Fast shows which options are moving in the last 5 minutes. Tap one to trade it from the chart.",
     beats: [
       { kind: "intro", setup: (s) => { s.screen = "fno"; s.dscroll = 230; } },
@@ -98,7 +96,6 @@ export const CHAPTERS = [
     benefit: "Scalper, Strategy builder, Strategy finder, Option chain, Basket order and Grot stay open side by side as tabs.",
     where: "Trader Mode › blue + (new tab), three dots (open tabs)",
     steps: ["Tap the blue + .", "Pick a tool. It opens as a new tab.", "Tap the three dots to see every open tab and switch."],
-    note: "Show the six tools once. Tell the customer each one is covered next. Do not explain them all here.",
     say: "Tap plus to open any trading tool as a tab. Your other tabs stay as you left them.",
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
@@ -128,7 +125,6 @@ export const CHAPTERS = [
     benefit: "The contract and the index move side by side, on the same time scale.",
     where: "Scalper › split button in the trade panel; chevron above the panel",
     steps: ["Tap the split button to turn the second chart on or off.", "Tap the chevron to fold the trade panel.", "Tap Trade to bring it back.", "Tap Dark for a dark workspace, Light to switch back."],
-    note: "Ask the customer what they check before buying a call. Most say NIFTY. Show both charts together. Dark changes the whole Trader Mode workspace: tabs, toolbar, charts and trade panel.",
     say: "Keep the option and NIFTY on one screen. Fold the panel when you only want to read the chart.",
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
@@ -165,7 +161,6 @@ export const CHAPTERS = [
     benefit: "One tap moves the chart and the trade panel to the call, put, future or index.",
     where: "Scalper › CE / PE / FUT / Spot chip on the chart",
     steps: ["Tap PE for the put at the same strike.", "Tap FUT for the NIFTY future.", "Tap Spot to view the index. Buy and Sell switch off on Spot."],
-    note: "Explain CE = call, PE = put, FUT = future, Spot = the index itself. Spot is for reading, not trading.",
     say: "Changed your view? Tap PE or CE on the chart. Same strike, no search.",
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
@@ -194,7 +189,6 @@ export const CHAPTERS = [
     benefit: "Chart, tab name, cost on the Buy button and target and stop-loss levels all update with each step.",
     where: "Scalper trade panel › ‹ contract › and the expiry button",
     steps: ["Tap › to move one strike higher, ‹ to move lower.", "Watch the Buy amount update.", "Tap the expiry to pick another week or month."],
-    note: "Show how the Buy amount falls as the strike moves out of the money. Do not recommend a strike. Explain ATM means at the money, nearest to the index price.",
     say: "Use the arrows to move strikes. The cost on Buy changes before you commit.",
     beats: [
       { kind: "intro", setup: (s) => tm(s) },
@@ -227,7 +221,6 @@ export const CHAPTERS = [
     benefit: "The limit price is set against the candles, and quantity always stays a whole number of lots.",
     where: "Scalper trade panel › Mkt / Lmt, Delivery / Intraday, quantity",
     steps: ["Tap Lmt and set the price with − and +.", "Pick Delivery or Intraday.", "Use − and + to change lots. Buy shows the new cost."],
-    note: "Explain Market buys at the current price, Limit waits for your price. Delivery carries the position to later days, Intraday closes the same day. One NIFTY lot is 65 units in the App today.",
     say: "Pick Market or Limit, Delivery or Intraday, and lots. The Buy button tells you the cost.",
     beats: [
       { kind: "intro", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
@@ -261,7 +254,6 @@ export const CHAPTERS = [
     benefit: "One Buy tap places three orders: the entry, a target sell and a stop-loss sell. Protection is never a separate step.",
     where: "Scalper trade panel › TG % SL % button › Default TG / SL",
     steps: ["Tap the TG SL button in the trade panel.", "Keep Auto TG / SL on. Choose Percent or Points.", "Set Target and Stop Loss, then Save.", "Tap Buy and confirm. The target and stop-loss orders are placed with it."],
-    note: "Lead with this feature. Ask: where do you exit if it goes wrong? Then show that Trader Mode places that exit for them. Define target (price to book profit) and stop loss (price to cap loss). Stress that a stop loss limits loss but does not guarantee the exit price in fast markets.",
     say: "Set your target and stop loss once. Every order you place from the chart carries them automatically.",
     beats: [
       { kind: "intro", audio: "auto-tgsl-0", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
@@ -331,7 +323,6 @@ export const CHAPTERS = [
     benefit: "Continue with the quantity you can afford in one tap, or top up the exact shortfall.",
     where: "Scalper › Buy with quantity above available funds",
     steps: ["Tap Buy with a quantity above your funds.", "Read the quantity your margin allows.", "Tap Buy N Shares to continue, or Add Funds."],
-    note: "This check appears before the order goes to the exchange. Shown on a stock here because that is the case verified in the App. Deposit opens with the shortfall as the amount.",
     say: "If funds fall short, Trader Mode tells you what you can buy now, or takes you to add the gap.",
     beats: [
       { kind: "intro", setup: (s) => { tm(s); ACTIONS.addEquity(s); tab(s).qty = 15000; } },
@@ -358,7 +349,6 @@ export const CHAPTERS = [
     benefit: "See profit, the planned exit and the worst case on the same chart, and adjust them without leaving it.",
     where: "Scalper chart after an order fills",
     steps: ["Read live P&L on the blue position line.", "Read expected profit and loss on the TARGET and SL lines.", "Drag a line by its handle to move that exit order.", "Or tap the pencil: Modify order lets you set quantity and new price, then Confirm."],
-    note: "Use the words expected profit and expected loss. They are what the target and stop-loss orders would book if filled at those prices.",
     say: "Your position, your target and your stop loss live on the chart. Drag a line to move it.",
     beats: [
       { kind: "intro", setup: withPosition },
@@ -410,7 +400,6 @@ export const CHAPTERS = [
     benefit: "Monitor, review orders and exit inside Trader Mode, with the chart still behind the sheet.",
     where: "Scalper trade panel › Positions",
     steps: ["Tap Positions.", "Review grouped positions and P&L.", "Tap Orders to see pending and executed orders.", "Tap Exit on a row, or Exit All."],
-    note: "Point out the P&L at the top of the sheet and Exit All. Remind the customer that exit sends a market order.",
     say: "Tap Positions to see and exit everything, right on top of your chart.",
     beats: [
       { kind: "intro", setup: withPosition },
@@ -443,7 +432,6 @@ export const CHAPTERS = [
     benefit: "The full risk picture, including the worst case, before a single order is placed.",
     where: "Trader Mode › + › Strategy builder",
     steps: ["Pick a view: Up, Down, Neutral or Other.", "Tap a ready-made strategy.", "Read Max Profit, Max Loss, Breakeven and Funds Needed.", "Open Payoff and move the NIFTY target.", "Tap Proceed to review the orders."],
-    note: "Use Bull Call Spread: buy one call, sell a higher call. Explain the sold call lowers the cost and caps the profit. Probability of profit is a model estimate, not a promise.",
     say: "Pick your view and a ready-made strategy. You see the most you can make and lose before you trade.",
     beats: [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "builder", mode: "grid", view: "Up", view2: "Editor", legs: [], lots: 1 }); } },
@@ -482,7 +470,6 @@ export const CHAPTERS = [
     benefit: "Strategies ranked for the view, each with its trade-off in one card. Open any card straight in the builder.",
     where: "Trader Mode › + › Strategy finder",
     steps: ["Pick a market view.", "Read each card: when to choose it, max profit, max loss, funds.", "Tap Sort to rank by what matters to you.", "Tap › to open it in Strategy builder."],
-    note: "Finder also works for MCX instruments such as crude oil in the App. Treat probability as an estimate.",
     say: "Tell Finder your view. It ranks the strategies and shows what you can make, lose and need.",
     beats: [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "finder", view: "Up", sort: { key: "pop", dir: "desc" } }); } },
@@ -517,7 +504,6 @@ export const CHAPTERS = [
     benefit: "The chain becomes the order screen: build a multi-leg basket, or jump to that contract's chart, in one tap.",
     where: "Trader Mode › + › Option chain › pick the underlying",
     steps: ["Turn Strategy on.", "Tap a call or put price. Choose lots, then Buy or Sell.", "Repeat for each leg. B and S mark your legs.", "Tap Open Basket.", "Strategy off: tap a strike to open it in Scalper or Grot."],
-    note: "Explain OI (open interest, contracts outstanding) and IV (implied volatility) once. The gear sets strikes per side and columns, including Greeks.",
     say: "Tap strikes on the chain to build a basket, or open any strike straight on the chart.",
     beats: [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "chain", exp: 1, strategy: true, legs: [] }); } },
@@ -560,7 +546,6 @@ export const CHAPTERS = [
     benefit: "Review every leg and the total funds required in one place, then place all legs with one tap.",
     where: "Trader Mode › Basket tab (from Proceed, Open Basket or + › Basket order)",
     steps: ["Check each leg: Buy or Sell, contract, Market or Limit, quantity.", "Compare Available with Required.", "Tap Place All."],
-    note: "If the warning shows, the customer needs to reduce lots or add funds. The App shows the warning before Place All.",
     say: "Check every leg and the funds required on one screen, then place them all together.",
     beats: [
       { kind: "intro", setup: (s) => { tm(s); addTab(s, { type: "basket", product: "Delivery", legs: M.legsFor("Bull Call Spread", S0()) }); } },
@@ -592,7 +577,6 @@ export const CHAPTERS = [
     benefit: "Your ladder runs by your rules: each step is bought and booked for you, and Grot P&L shows the result of that session.",
     where: "Trader Mode › + › Grot, or Option chain › strike › Open in Grot",
     steps: ["Choose Buy or Sell.", "Set Per Trade Qty, Start Price, Step and Square Off.", "Tap Start Buy Scaling.", "Watch each step fill and book on the price ladder."],
-    note: "Grot places real orders automatically once started. Grot Pos and P&L count this grot session only. The ladder here is an illustration of the rules, not a recorded session. Example: start 116, step 5, square off 5: buys at 116, 111, 106; each sells 5 points above its own entry.",
     say: "Grot buys in steps as price dips and books each step on the bounce, by the rules you set.",
     visual: "ladder",
     beats: [
@@ -629,7 +613,7 @@ export const END = {
   id: "end", title: "What to tell a customer",
 };
 
-/* On-screen copy: one line each. The long fields above feed the printable guide and branch notes. */
+/* On-screen copy: one line each. The long fields above feed the training deck. */
 const SHORT = {
   enter: ["Ready to trade on the F&O tab.", "Chart, order and positions sit on separate screens.", "One tap into your all-in-one trading hub."],
   "rising-fast": ["Which option is moving right now?", "Scanning the chain strike by strike is too slow.", "See what is moving. Tap to trade it."],
@@ -657,7 +641,7 @@ const TRY = {
 CHAPTERS.forEach((c) => {
   const s = SHORT[c.id]; if (s) { c.m = s[0]; c.f = s[1]; c.b = s[2]; }
   // The core motive, said once where the guide starts: separate screens are why Trader Mode is one command centre.
-  if (c.id === "enter") c.hub = "That is why Trader Mode is your all-in-one trading hub: one command centre.";
+  if (c.id === "enter") c.hub = "Trader Mode is your all-in-one trading hub.";
   const t = c.beats.find((b) => b.kind === "try"); if (t && TRY[c.id]) t.prompt = TRY[c.id];
   // Narration track per scene: <chapter id>-<beat index> (narration/chapters.json). A missing track means a silent scene.
   c.beats.forEach((b, i) => { if (b.kind === "try") delete b.audio; else if (!b.audio) b.audio = `${c.id}-${i}`; }); // no "Your turn" voice: it broke the flow

@@ -39,8 +39,8 @@ export async function run(G) {
   // Guide copy only: the App itself shows a dash placeholder in empty price fields.
   const EM = String.fromCharCode(0x2014);
   const content = await import("./content.js");
-  const copy = [...document.querySelectorAll("#story, .hero, .controls, .menu, .notes, .top")].map((e) => e.innerText).join(" ") +
-    JSON.stringify(content.CHAPTERS.map((c) => [c.title, c.moment, c.friction, c.feature, c.benefit, c.note, c.say, c.steps, c.m, c.f, c.b]));
+  const copy = [...document.querySelectorAll("#story, .hero, .controls, .menu, .top")].map((e) => e.innerText).join(" ") +
+    JSON.stringify(content.CHAPTERS.map((c) => [c.title, c.moment, c.friction, c.feature, c.benefit, c.say, c.steps, c.m, c.f, c.b]));
   copy.includes(EM) ? fail("global", "no em dashes in guide copy", "found") : pass("global", "no em dashes in guide copy");
 
   /* ---------- per scene: run to completion ---------- */
@@ -72,7 +72,14 @@ export async function run(G) {
     const st = live();
     if (st) {
       st.scrollHeight <= st.clientHeight + 2 ? pass(scene, "story fits") : fail(scene, "story fits", `${st.scrollHeight} > ${st.clientHeight}`);
-      if (b.kind !== "end") { const vis = st.querySelector(".visual"); const n = words(st.innerText) - (vis ? words(vis.innerText) : 0); n <= WORD_BUDGET ? pass(scene, `words <= ${WORD_BUDGET}`) : fail(scene, `words <= ${WORD_BUDGET}`, `${n} words`); }
+      if (b.ch) { const vis = st.querySelector(".visual"); const n = words(st.innerText) - (vis ? words(vis.innerText) : 0); n <= WORD_BUDGET ? pass(scene, `words <= ${WORD_BUDGET}`) : fail(scene, `words <= ${WORD_BUDGET}`, `${n} words`); }
+    }
+    if (document.body.classList.contains("narrow")) {
+      const root = document.documentElement, sr = rect(document.querySelector("#stage")), pr = rect(document.querySelector("#vp"));
+      root.scrollHeight <= innerHeight + 1 && root.scrollWidth <= innerWidth + 1 ? pass(scene, "one screen, no page scroll") : fail(scene, "one screen, no page scroll", `${root.scrollWidth} x ${root.scrollHeight}`);
+      const cut = [...document.querySelectorAll(".controls button, .top-idx, .crumb")].filter((e) => rect(e).width && !e.closest(".progress") && !inside(rect(e), sr));
+      cut.length ? fail(scene, "controls and header on screen", cut.map((e) => e.id || e.className).join(", ")) : pass(scene, "controls and header on screen");
+      if (b.kind === "demo") inside(pr, sr) && !inter(pr, rect(document.querySelector("#caption"))) && pr.bottom <= rect(document.querySelector(".controls")).top + 1 ? pass(scene, "whole App screen visible") : fail(scene, "whole App screen visible", `App ends ${Math.round(pr.bottom)}, captions start ${Math.round(rect(document.querySelector("#caption")).top)}`);
     }
     // watch callouts while the demo runs
     let calloutIssues = new Set();
@@ -177,7 +184,7 @@ export async function run(G) {
   director.speed = 40; narrator.rate = 40;
   for (const [label, from] of [["Play flow: demo to next chapter", BEATS.findIndex((x) => x.ch && x.ch.id === "switch" && x.kind === "demo")],
     ["Play flow: intro to demo", BEATS.findIndex((x) => x.ch && x.ch.id === "order" && x.kind === "intro")],
-    ["Play flow: last chapter to wrap-up", BEATS.length - 2]]) {
+    ["Play flow: last chapter to wrap-up", BEATS.length - 3], ["Play flow: wrap-up to queries", BEATS.length - 2]]) {
     P.playing = true; go(from);
     let moved = false;
     for (let k = 0; k < 120 && !moved; k++) { await sleep(100); moved = P.i > from; }
@@ -217,7 +224,7 @@ export async function run(G) {
    sped up, through every scene in English and Hindi with Play on. Real files expose what a simulated clock hides:
    end-of-file timing, decoding, gating. Flags any scene that stops moving and says why. */
 export async function flow(G) {
-  const { go, BEATS, director, P, narrator, setLang, setVoice } = G;
+  const { go, BEATS, director, P, narrator, setLang } = G;
   const RATE = 3;
   const results = [];
   const pass = (scene, check) => results.push({ scene, check, ok: true });
@@ -233,7 +240,7 @@ export async function flow(G) {
       `${n.gate != null ? ` at ${n.gate.toFixed(2)}` : ""}, file ended ${n.el.ended}, demo running ${!!P.directorActive}, demo done ${!!P.demoDone}`;
   };
   /* Every narration file must match its timing file: a stale or mismatched pair stalls or drifts. */
-  for (const dir of ["v1", "v1hi", "c2", "c2-hi"]) {
+  for (const dir of ["v1", "v1hi"]) {
     const keys = [...new Set(BEATS.map((b) => b.audio).filter(Boolean)), "opening"];
     const bad = [];
     for (const key of keys) {
@@ -250,8 +257,9 @@ export async function flow(G) {
     bad.length ? fail(`Audio files ${dir}`, "every file matches its timing file", bad.join("; ")) : pass(`Audio files ${dir}`, "every file matches its timing file");
   }
 
-  for (const [voice, lang] of [["natural", "en"], ["natural", "hi"], ["cyborg", "en"], ["cyborg", "hi"]]) {
-    setVoice(voice, false); setLang(lang, false);
+  const only = new URLSearchParams(location.search).get("lang"); // &lang=hi runs one language, so both can run side by side
+  for (const lang of only ? [only] : ["en", "hi"]) {
+    setLang(lang, false);
     Object.assign(narrator, { sound: true, forceMute: true, failed: false, rate: RATE });
     director.speed = 1.35 * RATE;
     P.playing = true;
@@ -261,7 +269,7 @@ export async function flow(G) {
     const t0 = performance.now();
     while (P.i < BEATS.length - 1) {
       await sleep(200);
-      panel.textContent = `Real-audio flow (${voice}, ${lang}): ${name(BEATS[P.i])} (${P.i}/${BEATS.length - 1})`;
+      panel.textContent = `Real-audio flow (${lang}): ${name(BEATS[P.i])} (${P.i}/${BEATS.length - 1})`;
       if (P.i !== last) { last = P.i; since = performance.now(); continue; }
       const b = BEATS[P.i];
       if (b.audio && narrator.track && narrator.track.key === b.audio && (narrator.failed || !narrator.track.src)) silent.add(name(b));
@@ -271,8 +279,8 @@ export async function flow(G) {
       if (!P.playing) { stuck = `Play turned off at ${name(b)}`; break; }
       if (performance.now() - t0 > 12 * 60 * 1000) { stuck = "took over 12 minutes"; break; }
     }
-    stuck ? fail(`Flow ${voice} ${lang}`, "plays from chapter 1 to the wrap-up without a tap", stuck) : pass(`Flow ${voice} ${lang}`, "plays from chapter 1 to the wrap-up without a tap");
-    silent.size ? fail(`Flow ${voice} ${lang}`, "every scene plays its real audio file", [...silent].join(", ")) : pass(`Flow ${voice} ${lang}`, "every scene plays its real audio file");
+    stuck ? fail(`Flow ${lang}`, "plays from chapter 1 to the queries slide without a tap", stuck) : pass(`Flow ${lang}`, "plays from chapter 1 to the queries slide without a tap");
+    silent.size ? fail(`Flow ${lang}`, "every scene plays its real audio file", [...silent].join(", ")) : pass(`Flow ${lang}`, "every scene plays its real audio file");
     P.playing = false; director.cancel(); narrator.stop();
   }
   Object.assign(narrator, { forceMute: false, rate: 1 });

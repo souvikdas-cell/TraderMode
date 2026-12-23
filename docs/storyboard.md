@@ -31,7 +31,7 @@ Every claim in the promise is verified in the App (see `feature-inventory.md`).
 
 Built order and numbering: see `coverage-map.md`. Rising Fast was added as chapter 2 after review on 7 Dec, and Auto TG / SL became the flagship (chapter 8). The table below keeps the original planning numbers.
 
-Each chapter has the same seven beats: The moment, The friction, The feature, The demonstration (one or more scenes), The benefit, Try it, Branch note (presenter drawer).
+Each chapter has the same six beats: The moment, The friction, The feature, The demonstration (one or more scenes), The benefit, Try it.
 
 | # | Chapter | Moment | Friction | Demonstration | Benefit on slide | Try it |
 |---|---|---|---|---|---|---|

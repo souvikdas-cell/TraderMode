@@ -224,17 +224,20 @@ export class Director {
     this.fx.appendChild(box);
     const narrow = this.stage.classList.contains("narrow");
     if (narrow || !e) {
+      // Phones: the callout takes the text strip above the App; the ring shows where to look.
+      const st = narrow ? this.toStage(document.getElementById("story").getBoundingClientRect()) : { x: ph.x, y: ph.y + ph.h + 8, w: ph.w };
       box.classList.add("bar");
-      box.style.left = ph.x + "px"; box.style.width = ph.w + "px";
-      box.style.top = ph.y + ph.h + 8 + "px";
-    } else {
+      Object.assign(box.style, { left: st.x + "px", width: st.w + "px", top: st.y + "px" });
+      if (narrow) box.style.height = st.h + "px";
+    }
+    if (e) {
       const h = box.offsetHeight;
       const r0 = this.toStage(e.getBoundingClientRect());
       const cy0 = Math.max(ph.y + 10, Math.min(r0.y + r0.h / 2, ph.y + ph.h - 10));
       const top = Math.max(70, Math.min(cy0 - h / 2, this.stage.offsetHeight - h - 80));
       const left = side === "left" ? ph.x - width - 44 : ph.x + ph.w + 44;
       const x1 = side === "left" ? left + width : left, y1 = top + h / 2;
-      box.style.left = left + "px"; box.style.top = top + "px";
+      if (!narrow) { box.style.left = left + "px"; box.style.top = top + "px"; }
       const leader = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       leader.setAttribute("class", "leader");
       leader.innerHTML = `<path/><circle r="4"/>`;
@@ -254,7 +257,7 @@ export class Director {
         const R = Math.min(r.x + r.w + 4, p.x + p.w - 2), B = Math.min(r.y + r.h + 4, p.y + p.h - 2);
         const empty = R - L < 4 || B - T < 4;
         ring.style.display = empty ? "none" : "";
-        leader.style.display = empty ? "none" : "";
+        leader.style.display = empty || narrow ? "none" : "";
         if (empty) return;
         Object.assign(ring.style, { left: L + "px", top: T + "px", width: R - L + "px", height: B - T + "px" });
         const cy = Math.max(T + 2, Math.min((T + B) / 2, B - 2));
@@ -268,7 +271,7 @@ export class Director {
     }
     this.callout = box;
     const parts = [box, box._leader, box._ring].filter(Boolean);
-    const anims = parts.map((p) => p.animate([{ opacity: 0, transform: p === box ? "translateY(6px)" : "none" }, { opacity: 1, transform: "none" }], { duration: this.reduced ? 1 : 320, easing: EASE, fill: "both" }));
+    const anims = parts.map((p) => p.animate([{ opacity: 0, transform: p === box && !narrow ? "translateY(6px)" : "none" }, { opacity: 1, transform: "none" }], { duration: this.reduced ? 1 : 320, easing: EASE, fill: "both" }));
     await Promise.all(anims.map((a) => this.track(a)));
   }
   async clearCallout(now) {

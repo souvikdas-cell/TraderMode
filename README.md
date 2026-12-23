@@ -1,20 +1,20 @@
 # Trader Mode App guide
 
-Interactive branch guide to Choice FinX Trader Mode on the App. Every feature is a chapter with the moment, the friction, a live simulation, the benefit, a "Try it" task and a branch note.
+Interactive guide to Choice FinX Trader Mode on the App. Every feature is a chapter with the moment, the friction, a live simulation and the benefit. The last slide gives the Product team address for queries.
 
-- `index.html`: the presentation (16:9 stage on desktop, stacked layout on phones).
-- `print.html`: printable guide with every chapter's steps, benefit and customer line.
+- `index.html`: the presentation (16:9 stage on desktop, one screen without page scroll on phones, `css/mobile.css`).
+- `print.html`: the two PDFs (training deck, product and sales deck) from `assets/docs/`.
 - Direct links: `index.html#<chapter-id>` (for example `#auto-tgsl`, `#rising-fast`, `#grot`). Add `/1`, `/2` for a later scene.
 
 ## Controls
 
-Arrows move, Space plays or pauses, R replays the chapter, Home restarts, 1 to 9 jump to a chapter, N opens the branch note, F goes full screen. Tapping the phone pauses autoplay; Play resumes. The half-moon button turns on reduced motion (also follows the system setting).
+Arrows move, Space plays or pauses, R replays the chapter, Home restarts, 1 to 9 jump to a chapter, F goes full screen. Tapping the phone pauses autoplay; Play resumes. The half-moon button turns on reduced motion (also follows the system setting).
 
 ## Structure
 
 | Path | What |
 |---|---|
-| `js/content.js` | Chapter copy, steps, benefits, notes and scene scripts |
+| `js/content.js` | Chapter copy, steps, benefits and scene scripts |
 | `js/director.js` | Timeline: pointer, taps, callouts, zoom, pause and cancel |
 | `js/sim.js` | Deterministic market, option pricing, expiries, strategies, Rising Fast, Grot ladder |
 | `js/store.js` | Simulation state and every action (shared by demos and viewer taps) |
@@ -40,12 +40,12 @@ Static site. On Vercel: framework preset Other, root `./`, no build command, no 
 
 ## Narration
 
-English and Hindi, one speaker in two voices: Kokoro-82M `hf_beta` (Apache 2.0). **Natural** (default) is the clean take (`assets/audio/v1`, `v1hi`); **Cyborg** adds the semi-robotic "C2" treatment baked in by ffmpeg (`c2`, `c2-hi`). Same script, pronunciation and timing in both. The start screen sets language and voice; the bar below switches either mid-guide. The viewer picks the language on the start screen; the EN / हिंदी button in the control bar switches mid-guide.
+English and Hindi, one speaker: Kokoro-82M `hf_beta` (Apache 2.0), in `assets/audio/v1` and `v1hi`. The viewer picks the language on the start screen; the EN / हिंदी button in the control bar switches mid-guide.
 
 - Scripts: `narration/chapters.json` (English) and `narration/hi.json` (Hindi). Track key = `<chapter id>-<scene index>`. Demo lines are `s1..sN`, one per on-screen callout, in order: a callout appears as its line starts and the voice waits for the scene (it never runs ahead).
 - Delivery: a breath between sentences, extra room between lines, speed 0.88. English T and D are said the Indian way (hard ट and ड, `hard_td: r1`); Hindi words keep their own sounds. Hindi is everyday Hinglish: product and trading terms in Latin, numbers as Hindi words.
-- Audio: `assets/audio/c2` and `assets/audio/c2-hi` (MP3 plus a timing JSON per track). Intro sound: `assets/audio/sfx/intro-c.mp3` ("Neural link"), synthesised, no samples.
-- Generating: audio is built on GitHub Actions on the `narration` branch (`.github/workflows/narration.yml`). Put the steps in `narration/ACTIVE` (for example `chapters.json hi.json bake`), push to `narration`, then copy `assets/audio/c2*` into `main`. Main never runs the workflow.
+- Audio: an MP3 plus a timing JSON per track. Intro sound: `assets/audio/sfx/intro-c.mp3` ("Neural link"), synthesised, no samples.
+- Generating: audio is built on GitHub Actions on the `narration` branch (`.github/workflows/narration.yml`). Put the steps in `narration/ACTIVE` (for example `chapters.json hi.json`), push to `narration`, then copy `assets/audio/v1*` into `main`. Main never runs the workflow.
 
 ## Content rules
 

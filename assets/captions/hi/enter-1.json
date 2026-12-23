@@ -1,0 +1,23 @@
+{
+ "duration": 11.625,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "F&O tab खोलिए।",
+   "start": 0.3,
+   "end": 1.902
+  },
+  {
+   "id": "s2",
+   "text": "Funds के ठीक नीचे, Trade from the Chart ढूँढिए।",
+   "start": 2.652,
+   "end": 5.902
+  },
+  {
+   "id": "s3",
+   "text": "एक tap, और आप अंदर। ऊपर chart, नीचे trade panel।",
+   "start": 6.652,
+   "end": 10.975
+  }
+ ]
+}

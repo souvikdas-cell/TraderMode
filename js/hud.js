@@ -5,7 +5,7 @@
 let root = null;
 let els = null;
 let visBound = false;
-const state = { chapter: null, total: null, label: null, scene: null, scenes: null, voice: null };
+const state = { chapter: null, total: null, label: null, scene: null, scenes: null };
 
 const isNum = (n) => typeof n === "number" && Number.isFinite(n);
 const pad = (n) => String(Math.max(0, Math.round(n))).padStart(2, "0");
@@ -88,7 +88,6 @@ function readoutHTML() {
   return `<div class="hud-read">
   <div class="hud-row hud-ch"><span class="hud-k">Chapter</span><b class="hud-v">Intro</b></div>
   <div class="hud-row hud-sc" hidden><span class="hud-k">Scene</span><b class="hud-v"></b></div>
-  <div class="hud-row hud-vo" hidden><span class="hud-k">Narration</span><span class="hud-vline"><i class="hud-dot"></i><b class="hud-v"></b></span></div>
 </div>`;
 }
 
@@ -104,8 +103,6 @@ function narrowHTML() {
 
 /* ---------- state rendering ---------- */
 
-const VOICE = { on: "Voice on", off: "Voice off", speaking: "Speaking", paused: "Paused" };
-
 function setText(el, text) {
   if (!el || el.textContent === text) return;
   el.textContent = text;
@@ -116,7 +113,7 @@ function setText(el, text) {
 
 function render() {
   if (!els) return;
-  const { chapter, total, label, scene, scenes, voice } = state;
+  const { chapter, total, label, scene, scenes } = state;
 
   let ch;
   if (isNum(chapter)) ch = isNum(total) ? `${pad(chapter)} / ${pad(total)}` : pad(chapter);
@@ -128,10 +125,6 @@ function render() {
   els.scRow.hidden = !hasScene;
   if (hasScene) setText(els.sc, `${pad(scene)} / ${pad(scenes)}`);
 
-  const v = VOICE[voice];
-  els.voRow.hidden = !v;
-  root.dataset.voice = v ? voice : "none";
-  if (v) setText(els.vo, v);
 }
 
 /* ---------- public API ---------- */
@@ -151,8 +144,6 @@ export function mountHUD(stageEl) {
     ch: root.querySelector(".hud-ch .hud-v"),
     scRow: root.querySelector(".hud-sc"),
     sc: root.querySelector(".hud-sc .hud-v"),
-    voRow: root.querySelector(".hud-vo"),
-    vo: root.querySelector(".hud-vo .hud-v"),
   };
 
   const syncVisibility = () => root && root.classList.toggle("is-paused", document.hidden);

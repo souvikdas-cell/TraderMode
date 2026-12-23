@@ -1,0 +1,53 @@
+{
+ "duration": 29.379,
+ "cues": [
+  {
+   "id": "look",
+   "text": "Chart देखिए।",
+   "start": 0.3,
+   "end": 1.599
+  },
+  {
+   "id": "lines",
+   "text": "आपका target और stop loss पहले से बना है। Order से पहले ही।",
+   "start": 2.199,
+   "end": 7.051
+  },
+  {
+   "id": "chip",
+   "text": "TG SL बटन पर tap कीजिए।",
+   "start": 8.001,
+   "end": 10.546
+  },
+  {
+   "id": "auto",
+   "text": "Auto TG / SL चालू रखिए।",
+   "start": 11.396,
+   "end": 13.661
+  },
+  {
+   "id": "tg",
+   "text": "Target दस percent रखिए।",
+   "start": 14.411,
+   "end": 16.344
+  },
+  {
+   "id": "sl",
+   "text": "और stop loss पाँच percent।",
+   "start": 17.094,
+   "end": 18.942
+  },
+  {
+   "id": "pts",
+   "text": "Points में चाहिए? यहाँ बदल सकते हैं।",
+   "start": 19.792,
+   "end": 23.232
+  },
+  {
+   "id": "save",
+   "text": "Save कीजिए। अब यह हर नए order पर apply होगा।",
+   "start": 24.082,
+   "end": 28.129
+  }
+ ]
+}

@@ -86,12 +86,6 @@
 .hud-row[hidden] { display: none; }
 .hud-k { margin-right: -.16em; }
 .hud-v { display: inline-block; font: 700 12px/1 Onest, system-ui, sans-serif; letter-spacing: .16em; color: var(--hud-ink); margin-right: -.16em; font-variant-numeric: tabular-nums; }
-.hud-vline { display: inline-flex; align-items: center; gap: 7px; }
-.hud-dot { display: block; width: 5px; height: 5px; box-sizing: border-box; border: 1px solid var(--hud-sub); }
-.hud[data-voice="on"] .hud-dot { background: var(--hud-blue); border-color: var(--hud-blue); }
-.hud[data-voice="paused"] .hud-dot { border-color: var(--hud-blue); }
-.hud[data-voice="speaking"] .hud-dot { background: var(--hud-blue); border-color: var(--hud-blue); box-shadow: 0 0 4px rgba(39, 119, 243, .6); animation: hud-breathe 2.4s ease-in-out infinite; }
-@keyframes hud-breathe { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .hud-chg { animation: hud-chg .5s cubic-bezier(.23, 1, .32, 1) both; }
 @keyframes hud-chg { from { opacity: .2; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 

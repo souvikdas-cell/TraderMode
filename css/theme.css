@@ -113,13 +113,13 @@ body.hero-exploded .phone-area::before { opacity: 0; }
 
 body:is([data-kind="end"], [data-kind="contact"]) .stage:not(.narrow) .story h1 { font-size: 48px; margin: 16px 0 18px; }
 
-/* ---------- narration: caption bar and sound gate ---------- */
+/* ---------- caption bar and start card ---------- */
 .caption { position: absolute; left: 96px; width: 680px; bottom: 78px; z-index: 24; font-size: 20px; line-height: 1.35; font-weight: 500; color: var(--ink);
   padding: 10px 14px 10px 16px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-left: 2px solid var(--blue); opacity: 0; transform: translateY(6px); transition: opacity .2s ease-out, transform .25s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
 .caption.on { opacity: 1; transform: none; }
 body:is([data-kind="end"], [data-kind="contact"]) .caption { display: none; }
-/* Sound choice: centred on the empty start screen. The full-stage box passes clicks through to Skip intro. */
+/* Start card: centred on the empty start screen. The full-stage box passes clicks through to Skip intro. */
 .h-gate { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; z-index: 3; pointer-events: none; }
 .h-gate[hidden] { display: none; }
 /* Hindi captions: Onest has no Devanagari, so fall back to a system Devanagari face. */
@@ -182,12 +182,9 @@ body[data-lang="hi"] .caption { line-height: 1.55; }
 .g-go { flex: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border: 0; border-radius: 4px; cursor: pointer;
   background: var(--blue, #2777F3); color: #fff; font: 700 17px Onest, sans-serif; letter-spacing: .01em;
   box-shadow: 0 14px 30px -14px rgba(39, 119, 243, .8); transition: transform .15s, box-shadow .2s; }
-.g-go svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .g-go:hover { transform: translateY(-1px); box-shadow: 0 18px 34px -14px rgba(39, 119, 243, .9); }
 .g-go:active { transform: translateY(1px); }
-.g-quiet { flex: 1; height: 58px; border: 1px solid rgba(15, 14, 22, .16); border-radius: 4px; background: #fff; cursor: pointer; color: #0F0E16; font: 600 15px Onest, sans-serif; transition: border-color .2s; }
-.g-quiet:hover { border-color: #0F0E16; }
-.g-go:focus-visible, .g-quiet:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.g-go:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .g-note { margin: 14px 0 0; font-size: 13px; color: #6F6E73; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { .g-seg::before { transition: none; } }

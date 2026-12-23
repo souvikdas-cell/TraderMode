@@ -256,9 +256,9 @@ export const CHAPTERS = [
     steps: ["Tap the TG SL button in the trade panel.", "Keep Auto TG / SL on. Choose Percent or Points.", "Set Target and Stop Loss, then Save.", "Tap Buy and confirm. The target and stop-loss orders are placed with it."],
     say: "Set your target and stop loss once. Every order you place from the chart carries them automatically.",
     beats: [
-      { kind: "intro", audio: "auto-tgsl-0", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
-      /* Narrated: every step waits on the voice's cue (narration/script.json, track auto-tgsl-1). */
-      { kind: "demo", label: "Set it once", audio: "auto-tgsl-1", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
+      { kind: "intro", captions: "auto-tgsl-0", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }) },
+      /* Every step waits on its caption (assets/captions/<language>/auto-tgsl-1.json). */
+      { kind: "demo", label: "Set it once", captions: "auto-tgsl-1", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), run: async (c) => {
         await c.cue("look");
         await c.zoom("chart-top", 1.25, "left");
         await c.cue("lines");
@@ -285,7 +285,7 @@ export const CHAPTERS = [
         await c.say("tgsl-chip", "Saved for every tab.");
         await c.cueEnd("save", 0.6);
       } },
-      { kind: "demo", label: "One tap, three orders", audio: "auto-tgsl-2", setup: (s) => { tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }); s.tgsl = { auto: true, mode: "pct", tg: 10, sl: 5, preview: "BUY" }; }, run: async (c) => {
+      { kind: "demo", label: "One tap, three orders", captions: "auto-tgsl-2", setup: (s) => { tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }); s.tgsl = { auto: true, mode: "pct", tg: 10, sl: 5, preview: "BUY" }; }, run: async (c) => {
         await c.cue("buy");
         await c.tap("buy", { after: 500 });
         await c.cue("confirm");
@@ -311,7 +311,7 @@ export const CHAPTERS = [
         await c.say("ord-tgt", "One tap. Three orders.");
         await c.cueEnd("three", 0.8);
       } },
-      { kind: "try", audio: "auto-tgsl-3", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Set your own target and stop loss, save, then Buy and confirm.", check: (s) => s.positions.length > 0 && s.positions[0].tgt != null && s.positions[0].sl != null, success: "Your buy went out with its target and stop loss attached." },
+      { kind: "try", captions: "auto-tgsl-3", setup: (s) => tm(s, { inst: { kind: "CE", strike: ATM() + 50, exp: 0 } }), prompt: "Set your own target and stop loss, save, then Buy and confirm.", check: (s) => s.positions.length > 0 && s.positions[0].tgt != null && s.positions[0].sl != null, success: "Your buy went out with its target and stop loss attached." },
     ],
   },
   /* ------------------------------------------------------------ 8 */
@@ -361,7 +361,7 @@ export const CHAPTERS = [
         await c.wait(2400);
         await c.say("sl-tag", "Loss at stop loss.");
         await c.wait(2400); c.step(2);
-        // Drag the target: the callout names the gesture, the voice explains it, then the line moves.
+        // Drag the target: the callout names the gesture, the caption explains it, then the line moves.
         const p = c.s.positions[0];
         await c.say("target-tag", "Hold the handle. Drag up.");
         await c.wait(1600);
@@ -643,6 +643,6 @@ CHAPTERS.forEach((c) => {
   // The core motive, said once where the guide starts: separate screens are why Trader Mode is one command centre.
   if (c.id === "enter") c.hub = "Trader Mode is your all-in-one trading hub.";
   const t = c.beats.find((b) => b.kind === "try"); if (t && TRY[c.id]) t.prompt = TRY[c.id];
-  // Narration track per scene: <chapter id>-<beat index> (narration/chapters.json). A missing track means a silent scene.
-  c.beats.forEach((b, i) => { if (b.kind === "try") delete b.audio; else if (!b.audio) b.audio = `${c.id}-${i}`; }); // no "Your turn" voice: it broke the flow
+  // Caption file per scene: assets/captions/<language>/<chapter id>-<beat index>.json.
+  c.beats.forEach((b, i) => { if (b.kind === "try") delete b.captions; else if (!b.captions) b.captions = `${c.id}-${i}`; });
 });

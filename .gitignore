@@ -2,7 +2,7 @@
 Thumbs.db
 *.log
 
-# Voice drafts and auditions live on the narration branch; the guide ships v1 (English), v1hi (Hindi) and sfx.
+# Local voice drafts from earlier versions. The guide has no voice.
 assets/audio/v2/
 assets/audio/v3/
 assets/audio/v4/

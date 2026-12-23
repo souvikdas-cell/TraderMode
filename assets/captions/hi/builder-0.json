@@ -1,0 +1,17 @@
+{
+ "duration": 8.215,
+ "cues": [
+  {
+   "id": "m",
+   "text": "NIFTY पर वही view, लेकिन worst case limit करके।",
+   "start": 0.3,
+   "end": 3.678
+  },
+  {
+   "id": "f",
+   "text": "Maximum loss हाथ से calculate करना slow है।",
+   "start": 4.428,
+   "end": 7.565
+  }
+ ]
+}

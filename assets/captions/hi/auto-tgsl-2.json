@@ -1,0 +1,47 @@
+{
+ "duration": 30.275,
+ "cues": [
+  {
+   "id": "buy",
+   "text": "अब Buy पर tap कीजिए।",
+   "start": 0.3,
+   "end": 2.042
+  },
+  {
+   "id": "confirm",
+   "text": "Confirmation में bracket पहले से है। Target दस percent। Stop loss पाँच।",
+   "start": 2.792,
+   "end": 8.994
+  },
+  {
+   "id": "ok",
+   "text": "Confirm।",
+   "start": 9.744,
+   "end": 10.741
+  },
+  {
+   "id": "tgt",
+   "text": "Target order chart पर आ गया, उस profit के साथ जो वह book करेगा।",
+   "start": 11.791,
+   "end": 16.385
+  },
+  {
+   "id": "slo",
+   "text": "और stop loss order, उस loss के साथ जिसे वह रोकेगा।",
+   "start": 17.135,
+   "end": 20.859
+  },
+  {
+   "id": "orders",
+   "text": "Orders खोलिए।",
+   "start": 21.809,
+   "end": 23.076
+  },
+  {
+   "id": "three",
+   "text": "एक tap। तीन orders। Entry, target, और stop loss।",
+   "start": 23.926,
+   "end": 28.825
+  }
+ ]
+}

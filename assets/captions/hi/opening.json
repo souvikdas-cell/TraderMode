@@ -1,0 +1,17 @@
+{
+ "duration": 10.49,
+ "cues": [
+  {
+   "id": "l1",
+   "text": "Welcome to the next generation of trading.",
+   "start": 1.6,
+   "end": 4.449
+  },
+  {
+   "id": "finx",
+   "text": "FinX Trader Mode में आपका स्वागत है।",
+   "start": 5.749,
+   "end": 8.29
+  }
+ ]
+}

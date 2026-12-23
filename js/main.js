@@ -221,6 +221,10 @@ async function go(i, opts = {}) {
   i = Math.max(0, Math.min(BEATS.length - 1, i));
   const from = P.i;
   const runId = ++P.runId;
+  // Every scene starts with its voice and animation, so the button must say Pause, whichever way the viewer got here.
+  // The queries slide has nothing to play. opts.still: the evals drive scenes without autoplay.
+  if (!opts.still) P.playing = BEATS[i].kind !== "contact";
+  P.started = false; P.due = 0;
   clearTimeout(P.holdTimer);
   director.cancel();
   if (!(from === 0 && i === 1)) narrator.stop(); // the opening's tail may finish under the revolve
@@ -246,14 +250,17 @@ async function go(i, opts = {}) {
   updateChrome();
   if (revolve) { await revolveHalf(false); if (runId !== P.runId) return; }
   narrator.stop();
-  if (b.kind === "hero") { runHero(runId); return; }
+  const pausedEarly = () => !opts.still && !P.playing && b.kind !== "contact"; // Pause tapped while the scene was still loading
+  if (pausedEarly()) return;
+  if (b.kind === "hero") { P.started = true; runHero(runId); return; }
   // Narrated beats: the narrator starts with the scene and its clock drives the script's cues.
   let narrated = false;
   if (b.audio) {
     const tr = await trackFor(b.audio);
-    if (runId !== P.runId) return;
+    if (runId !== P.runId || pausedEarly()) return;
     if (tr) { narrator.load(tr); narrator.setCinematic(false); narrator.play(0); narrated = true; }
   }
+  P.started = true;
   const narrationDone = () => narrated ? narrator.until(narrator.track ? narrator.track.duration : 0, { get dead() { return runId !== P.runId; } }).catch(() => {}) : Promise.resolve();
   if (b.kind === "demo" && b.run) {
     P.directorActive = true;
@@ -276,6 +283,7 @@ async function go(i, opts = {}) {
 }
 function hold(ms, runId, isTry) {
   clearTimeout(P.holdTimer);
+  P.due = ms; // the scene is over: only now may Play move on
   if (!P.playing) return;
   P.holdTimer = setTimeout(() => {
     if (runId !== P.runId || !P.playing) return;
@@ -296,11 +304,13 @@ function setPlaying(on) {
   updateChrome();
   const b = BEATS[P.i];
   if (on) {
+    if (b.kind === "contact") return go(0); // the guide is over: Play starts it again
+    if (!P.started) return go(P.i);
     // Resume where it stopped: voice and animation continue together.
     if (P.directorActive || (b.kind === "hero" && heroRunning)) { director.resume(); narrator.resume(); if (b.kind === "hero" && narrator.sound && SFX.on && introBed.currentTime > 0 && !introBed.ended) introBed.play().catch(() => {}); }
     else if (b.kind === "demo" && !P.demoDone) go(P.i);
     else if (b.kind === "hero") go(P.i);
-    else if (b.kind !== "contact") { narrator.resume(); hold(b.kind === "end" ? 9000 : 900, P.runId); }
+    else { narrator.resume(); if (P.due) hold(P.due, P.runId); } // mid-scene, go() moves on once the voice ends
   } else {
     clearTimeout(P.holdTimer);
     director.pause();
@@ -314,7 +324,7 @@ $("#phone").addEventListener("pointerdown", (e) => {
   if (!e.isTrusted) return;
   const b = BEATS[P.i];
   P.interacted = true;
-  if (b.kind === "demo" && !P.demoDone) { director.cancel(); store.clearTimers(); narrator.stop(); P.directorActive = false; P.demoDone = true; toast("You are in control. Press Play to replay this step."); }
+  if (b.kind === "demo" && !P.demoDone) { director.cancel(); store.clearTimers(); narrator.stop(); P.directorActive = false; P.demoDone = true; P.started = false; toast("You are in control. Press Play to replay this step."); }
   if (b.kind === "try") narrator.stop(); // Try it: guided voice and animation stop together
   if (P.playing && b.kind !== "try") { setPlaying(false); }
   if (b.kind === "try") { clearTimeout(P.holdTimer); const st = $("#try-status"); if (st && !st.classList.contains("ok")) st.textContent = "Go ahead. Next is there when you are ready."; }
@@ -658,9 +668,7 @@ heroEl.querySelector(".h-cta").addEventListener("click", () => next());
 $("#hero-skip").addEventListener("click", () => next());
 
 /* ---------- start ---------- */
-// Autoplay starts paused when the guide is opened on a chapter link, so the viewer is not rushed.
 const start = parseHash();
-if (start > 0) P.playing = false;
 // A refresh on a chapter link also gets the boot screen, then opens that chapter.
 if (start > 0 && !new URLSearchParams(location.search).has("evals")) { P.boot = false; queueMicrotask(() => runBoot(() => false).then(() => go(start))); } // after the HUD mounts
 else go(start);

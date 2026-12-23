@@ -10,7 +10,8 @@ const words = (t) => (t.trim().match(/\S+/g) || []).length;
 const WORD_BUDGET = 45;
 
 export async function run(G) {
-  const { go, BEATS, director, store, P, narrator, setPlaying, introBed } = G;
+  const { BEATS, director, store, P, narrator, setPlaying, introBed } = G;
+  const go = (i) => G.go(i, { still: true });
   const results = [];
   const fail = (scene, check, detail) => results.push({ scene, check, ok: false, detail });
   const pass = (scene, check) => results.push({ scene, check, ok: true });
@@ -159,6 +160,31 @@ export async function run(G) {
   narrator.time === tPaused ? pass("Pause", "voice stops on pause") : fail("Pause", "voice stops on pause", `moved ${(narrator.time - tPaused).toFixed(2)} s`);
   document.querySelector("#btn-play").click(); await sleep(400);
   narrator.time > tPaused ? pass("Play button", "voice resumes on Play") : fail("Play button", "voice resumes on Play", `time ${narrator.time.toFixed(2)}`);
+
+  /* ---------- changing chapter from paused: the scene plays, so the button must say Pause, and one tap must pause it ---------- */
+  const btn = document.querySelector("#btn-play"), says = () => btn.getAttribute("aria-label").split(" ")[0];
+  const routes = {
+    next: () => document.querySelector("#btn-next").click(), back: () => document.querySelector("#btn-prev").click(),
+    menu: () => document.querySelector('.menu .list [data-go="order"]').click(),
+    "arrow key": () => document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })),
+    replay: () => document.querySelector("#btn-replay").click(),
+  };
+  director.speed = 1; narrator.rate = 1;
+  for (const [route, move] of Object.entries(routes)) {
+    go(enterIntro + 1); await sleep(300); setPlaying(false); await sleep(100);
+    move(); await sleep(600);
+    narrator.playing && P.playing && says() === "Pause" ? pass(`Paused, then ${route}`, "sound on, button says Pause") : fail(`Paused, then ${route}`, "sound on, button says Pause", `voice ${narrator.playing}, button ${says()}`);
+    const at = P.i; btn.click(); await sleep(200);
+    !narrator.playing && says() === "Play" && P.i === at ? pass(`Paused, then ${route}`, "one tap pauses it") : fail(`Paused, then ${route}`, "one tap pauses it", `voice ${narrator.playing}, button ${says()}, scene ${at} to ${P.i}`);
+  }
+  document.querySelector("#btn-next").click(); btn.click(); await sleep(600); // paused before the scene has loaded
+  !narrator.playing && says() === "Play" ? pass("Pause while loading", "stays silent") : fail("Pause while loading", "stays silent", `voice ${narrator.playing}, button ${says()}`);
+  btn.click(); await sleep(600);
+  narrator.playing && says() === "Pause" ? pass("Pause while loading", "Play starts the scene") : fail("Pause while loading", "Play starts the scene", `voice ${narrator.playing}, button ${says()}`);
+  /* Pause and Play inside a chapter opener must carry on with that opener, not skip it. */
+  G.go(enterIntro); await sleep(500); btn.click(); await sleep(200); btn.click(); await sleep(1500);
+  P.i === enterIntro && narrator.playing ? pass("Pause then Play in an opener", "stays on the scene") : fail("Pause then Play in an opener", "stays on the scene", `scene ${enterIntro} to ${P.i}`);
+  P.playing = false; director.cancel(); narrator.stop(); director.speed = 40; narrator.rate = 40;
 
   /* ---------- fast next then back with audible playback: a start that was overtaken must not touch the newer scene ---------- */
   const realStart = narrator.start;

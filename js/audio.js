@@ -152,7 +152,7 @@ export class Narrator {
         await this.start(from, stale);
         if (stale()) return;
         this.virtual.running = false;
-      } catch (_) { if (stale()) return; this.failed = true; this.goVirtual(from); }
+      } catch (e) { if (stale() || e.name === "AbortError") return; /* Pause tapped as it started: resume() picks it up */ this.failed = true; this.goVirtual(from); }
     } else this.goVirtual(from);
     this.loop();
   }

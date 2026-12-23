@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trader Mode PDFs</title>
+<title>Trader Mode PDF</title>
 <link rel="icon" href="assets/brand/finx-mark.svg">
 <style>
 @font-face { font-family: Onest; src: url(assets/fonts/onest-latin.woff2) format("woff2"); font-weight: 100 900; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 32px); max-width: 1040px; margin: 0 auto; padding: 16px; font-family: Onest, sans-serif; color: #0F0E16; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 32px); max-width: 560px; margin: 0 auto; padding: 16px; font-family: Onest, sans-serif; color: #0F0E16; }
 header { display: flex; align-items: center; gap: 12px; }
 header img { width: 32px; }
 h1 { margin: 0; font-size: clamp(22px, 4vw, 34px); letter-spacing: -.02em; }
-main { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3vw, 28px); }
 article { border: 1px solid #C6C6C9; border-radius: 12px; overflow: hidden; }
 article img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 article div { padding: 14px 16px 16px; }
@@ -23,16 +22,13 @@ nav { display: flex; gap: 8px; margin-top: 12px; }
 .btn.pri { background: #2777F3; border-color: #2777F3; color: #fff; }
 .btn:focus-visible, a:focus-visible { outline: 3px solid #0F0E16; outline-offset: 2px; }
 a { color: #2777F3; }
-@media (max-width: 640px) { main { grid-template-columns: 1fr; } article img { height: 16vh; aspect-ratio: auto; object-position: top; } p.sub { display: none; } }
 </style>
 </head>
 <body>
-<header><img src="assets/brand/finx-mark.svg" alt=""><h1>Trader Mode PDFs</h1></header>
+<header><img src="assets/brand/finx-mark.svg" alt=""><h1>Trader Mode PDF</h1></header>
 <main>
   <article><img src="assets/docs/training.jpg" alt="Cover of the training deck"><div><h2>Training Deck</h2><p>17 slides. How to use each feature and what to tell a customer.</p>
     <nav><a class="btn pri" href="assets/docs/trader-mode-training-deck.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="assets/docs/trader-mode-training-deck.pdf" download>Download</a></nav></div></article>
-  <article><img src="assets/docs/sales.jpg" alt="Cover of the product and sales deck"><div><h2>Product and Sales Deck</h2><p>13 slides. A quick look at Trader Mode for clients.</p>
-    <nav><a class="btn pri" href="assets/docs/trader-mode-sales-deck.pdf" target="_blank" rel="noopener">Open</a><a class="btn" href="assets/docs/trader-mode-sales-deck.pdf" download>Download</a></nav></div></article>
 </main>
 <p><a href="index.html">Open the interactive guide</a></p>
 </body>

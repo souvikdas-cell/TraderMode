@@ -125,8 +125,8 @@ function renderStory(b) {
       <p class="risk">${esc(RISK)}</p>`;
   } else if (b.kind === "contact") {
     html = `<div class="kick"><span>Queries</span></div><h1>Any questions?</h1>
-      <p class="ask">For any queries, please connect with the Product team.</p><a class="mail" href="mailto:product@choicetechlab.com">product@choicetechlab.com</a>
-      <div class="end-cta"><a class="btn pri" href="print.html" target="_blank" rel="noopener">Get the PDFs</a><button class="btn" data-go="intro">Watch again</button></div>`;
+      <p class="ask">For any queries, please connect with the Product team.</p><a class="mail" href="mailto:finxproduct@choicetechlab.com">finxproduct@choicetechlab.com</a>
+      <div class="end-cta"><a class="btn pri" href="print.html" target="_blank" rel="noopener">Get the PDF</a><button class="btn" data-go="intro">Watch again</button></div>`;
   } else if (b.kind === "hero") {
     html = "";
   } else {

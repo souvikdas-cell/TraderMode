@@ -3,7 +3,7 @@
 Interactive guide to Choice FinX Trader Mode on the App. Every feature is a chapter with the moment, the friction, a live simulation and the benefit. The last slide gives the Product team address for queries.
 
 - `index.html`: the presentation (16:9 stage on desktop, one screen without page scroll on phones, `css/mobile.css`).
-- `print.html`: the two PDFs (training deck, product and sales deck) from `assets/docs/`.
+- `print.html`: the training deck PDF from `assets/docs/`.
 - Direct links: `index.html#<chapter-id>` (for example `#auto-tgsl`, `#rising-fast`, `#grot`). Add `/1`, `/2` for a later scene.
 
 ## Controls

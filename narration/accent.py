@@ -6,6 +6,9 @@
 import os, re, subprocess
 import numpy as np
 import soundfile as sf
+import torch
+if not hasattr(torch.jit, "script"):  # new torch dropped it; the English engine only uses it as a decorator
+    torch.jit.script = lambda f=None, *a, **k: f
 from kokoro import KPipeline
 
 SR, OUT, VOICE, SPEED = 24000, "assets/audio/accent", "hf_beta", 0.88

@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/finder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 11.454,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Strategy Finder। यह आपके view के हिसाब से strategy rank करता है।",
+   "start": 0.231,
+   "end": 4.356
+  },
+  {
+   "id": "m",
+   "text": "Market पर view है, पर कौन सी strategy चुनें, पता नहीं।",
+   "start": 5.073,
+   "end": 7.843
+  },
+  {
+   "id": "f",
+   "text": "एक एक strategy compare करने के लिए expertise चाहिए।",
+   "start": 8.209,
+   "end": 11.054
+  }
+ ]
+}

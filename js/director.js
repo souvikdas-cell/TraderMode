@@ -16,7 +16,7 @@ export class Director {
     this.paused = false;
     this.anims = new Set();
     this.zoomState = { z: 1, x: 0, y: 0 };
-    this.speed = 1.35;
+    this.speed = 1.75; // demo keeps pace with the 1.3x voice
     this.reduced = false;
     this.ptr = { x: 0, y: 0, shown: false };
   }
@@ -76,8 +76,8 @@ export class Director {
   ctx(tok) {
     const D = this;
     const alive = () => { if (tok.dead) throw CANCEL; };
-    let said = 0, spoken = null; // captioned callout count and the caption now showing
-    // Line k+1 waits until callout k+1 is reached, so captions never run ahead of the demo. Line 1 plays freely.
+    let said = 0, spoken = null; // narrated callout count and the line now being spoken
+    // Line k+1 waits until callout k+1 is reached, so the voice never runs ahead of the demo. Line 1 plays freely.
     const gateNext = () => { const n = D.narrator; if (!n || !n.cueById("s1")) return; const q = n.cueById("s" + Math.max(2, said + 1)); n.gateAt(q ? q.start - 0.15 : null); };
     gateNext();
     const wait = (ms) => new Promise((res, rej) => {
@@ -95,12 +95,12 @@ export class Director {
     const c = {
       store: D.store,
       get s() { return D.store.s; },
-      /* After a captioned callout, a wait also lasts until that caption is done (never shorter than the scripted wait). */
+      /* After a narrated callout, a wait lasts until that line is spoken. Long waits (the Grot ladder playing out) run in full. */
       wait: async (ms) => {
         alive();
         const id = spoken; spoken = null;
         const q = id && D.narrator && D.narrator.cueById(id);
-        if (q) { tok.reason = CANCEL; await Promise.all([wait(ms), D.narrator.until(q.end + 0.25, tok)]); } else await wait(ms);
+        if (q) { tok.reason = CANCEL; await Promise.all([wait(ms > 3000 ? ms : Math.min(ms, 600)), D.narrator.until(Math.min(q.end + 0.1, D.narrator.gate ?? Infinity), tok)]); } else await wait(ms);
         alive();
       },
       async move(hit, { dur = 650, dx = 0, dy = 0 } = {}) {
@@ -122,13 +122,13 @@ export class Director {
         await wait(opts.after ?? 450); alive();
       },
       act(a, arg) { alive(); D.store.dispatch(a, arg, "demo"); },
-      /* Caption-driven timing: wait for the caption clock, never a separate timer. */
+      /* Narration-driven timing: wait for the narrator's clock, never a separate timer. */
       async cue(id) { alive(); if (D.narrator) { tok.reason = CANCEL; await D.narrator.at(id, tok); } alive(); },
-      async cueEnd(id, extra = 0) { alive(); const n = D.narrator, q = n && n.cueById(id); if (q) { tok.reason = CANCEL; await n.until(q.end + extra, tok); } alive(); },
+      async cueEnd(id, extra = 0) { alive(); const n = D.narrator, q = n && n.cueById(id); if (q) { tok.reason = CANCEL; await n.until(Math.min(q.end + extra, n.gate ?? Infinity), tok); } alive(); },
       sfx(name, ...a) { if (D.sfx && D.sfx[name]) D.sfx[name](...a); },
       async sweep(hit) { alive(); await D.sweep(hit, tok); alive(); },
       async trace(from, to, opts) { alive(); await D.trace(from, to, opts || {}, tok); alive(); },
-      /* Captioned scenes (cues s1..sN): callout k appears when line k starts. */
+      /* Narrated scenes (cues s1..sN): callout k appears when line k starts. */
       async say(hit, text, opts = {}) {
         alive();
         const n = D.narrator, id = "s" + ++said;

@@ -1,0 +1,45 @@
+{
+ "id": "v1hi/dual-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 14.821,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "ऊपर, option।",
+   "start": 0.231,
+   "end": 1.123
+  },
+  {
+   "id": "s2",
+   "text": "उसके नीचे NIFTY, उसी time axis पर।",
+   "start": 1.489,
+   "end": 3.649
+  },
+  {
+   "id": "s3",
+   "text": "एक ही बड़ा chart चाहिए? Split button से दूसरा chart हटाइए।",
+   "start": 4.015,
+   "end": 7.557
+  },
+  {
+   "id": "s4",
+   "text": "Full height charts के लिए panel fold कीजिए।",
+   "start": 7.923,
+   "end": 9.972
+  },
+  {
+   "id": "s5",
+   "text": "पूरा chart toolkit यहीं है।",
+   "start": 10.337,
+   "end": 11.818
+  },
+  {
+   "id": "s6",
+   "text": "और Dark से, पूरा workspace dark हो जाता है।",
+   "start": 12.184,
+   "end": 14.44
+  }
+ ]
+}

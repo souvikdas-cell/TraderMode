@@ -1,0 +1,27 @@
+{
+ "id": "v1/order-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.719,
+ "cues": [
+  {
+   "id": "n",
+   "text": "These are the order controls, in the trade panel.",
+   "start": 0.231,
+   "end": 2.337
+  },
+  {
+   "id": "m",
+   "text": "You decide how much, at what price, and for how long.",
+   "start": 3.052,
+   "end": 5.369
+  },
+  {
+   "id": "f",
+   "text": "A blind price, or the wrong product, means the wrong order.",
+   "start": 5.736,
+   "end": 8.339
+  }
+ ]
+}

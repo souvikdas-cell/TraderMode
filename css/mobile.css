@@ -39,7 +39,7 @@ body:is([data-kind="intro"], [data-kind="demo"]) .stage.narrow :is(.kick, .story
 .stage.narrow .caption { position: relative; left: auto; bottom: auto; flex: none; width: auto; min-height: 42px; margin: 6px 12px; padding: 2px 10px; display: flex; align-items: center; font-size: 13.5px; line-height: 1.3; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .stage.narrow .controls { position: relative; flex: none; height: auto; padding: 5px 8px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); gap: 4px; justify-content: space-between; }
 .stage.narrow .controls .grp { gap: 4px; }
-.stage.narrow :is(#btn-restart, #btn-replay, #btn-cc, #btn-link, #btn-motion, #btn-full, .controls a.ic) { display: none; }
+.stage.narrow :is(#btn-restart, #btn-replay, #btn-cc, #btn-sfx, #btn-link, #btn-motion, #btn-full, .controls a.ic) { display: none; }
 .stage.narrow .controls .play { min-width: 48px; padding: 0 12px; }
 .stage.narrow .controls .play span { display: none; }
 .stage.narrow .controls .txt { padding: 0 9px; font-size: 11px; letter-spacing: .05em; white-space: nowrap; }
@@ -69,7 +69,7 @@ body[data-kind="hero"] .stage.narrow .story { height: 252px; }
 .stage.narrow .g-card { width: min(520px, calc(100vw - 28px)); padding: 20px 18px 16px; }
 .stage.narrow .g-row { grid-template-columns: 1fr; gap: 8px; }
 .stage.narrow .g-actions { flex-direction: column; gap: 8px; margin-top: 12px; }
-.stage.narrow .g-go { flex: none; height: 50px; }
+.stage.narrow .g-go, .stage.narrow .g-quiet { flex: none; height: 50px; }
 .stage.narrow .boot { position: absolute; inset: 44px 0 0; }
 
 /* Upright, the intro is a short title with the whole App under it. The title replaces the caption, and Skip sits in the header. */
@@ -111,7 +111,7 @@ body:is([data-kind="end"], [data-kind="contact"]) .stage.narrow.land .story { gr
 .stage.narrow.land .g-card { padding: 10px 18px; }
 .stage.narrow.land .g-kick { display: none; }
 .stage.narrow.land .g-actions { flex-direction: row; }
-.stage.narrow.land .g-go { flex: 1; }
+.stage.narrow.land .g-go, .stage.narrow.land .g-quiet { flex: 1; }
 .stage.narrow.land .b-bar { margin-top: 12px; }
 .stage.narrow.land .b-log { margin-top: 6px; }
 /* The left side is wide here, so the benefit and callouts can be read from arm's length. */

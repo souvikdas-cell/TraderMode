@@ -1,0 +1,27 @@
+{
+ "id": "v1/positions-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.864,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is your Positions list. It opens right over your chart.",
+   "start": 0.231,
+   "end": 3.343
+  },
+  {
+   "id": "m",
+   "text": "Say you want to check everything, and exit.",
+   "start": 4.059,
+   "end": 5.968
+  },
+  {
+   "id": "f",
+   "text": "Leaving for Portfolio means losing the chart.",
+   "start": 6.334,
+   "end": 8.468
+  }
+ ]
+}

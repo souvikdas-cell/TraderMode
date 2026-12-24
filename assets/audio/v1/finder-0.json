@@ -1,0 +1,27 @@
+{
+ "id": "v1/finder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.864,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is Strategy Finder. It ranks strategies for your view.",
+   "start": 0.231,
+   "end": 3.312
+  },
+  {
+   "id": "m",
+   "text": "You have a view, but no strategy in mind.",
+   "start": 4.034,
+   "end": 5.791
+  },
+  {
+   "id": "f",
+   "text": "Comparing strategies one by one takes expertise.",
+   "start": 6.156,
+   "end": 8.478
+  }
+ ]
+}

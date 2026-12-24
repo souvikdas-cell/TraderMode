@@ -1,0 +1,21 @@
+{
+ "id": "v1hi/end",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 9.399,
+ "cues": [
+  {
+   "id": "e1",
+   "text": "तो यह था Trader Mode। आपका all-in-one trading command centre। Chart, order और positions, एक ही screen पर।",
+   "start": 0.308,
+   "end": 6.096
+  },
+  {
+   "id": "e2",
+   "text": "अपने अगले customer को Trader Mode ज़रूर दिखाइए।",
+   "start": 6.467,
+   "end": 9.018
+  }
+ ]
+}

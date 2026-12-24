@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/rising-fast-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.179,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Rising Fast। F&O tab पर, Movers card में मिलेगा।",
+   "start": 0.231,
+   "end": 3.824
+  },
+  {
+   "id": "m",
+   "text": "यह दिखाता है कि अभी कौन से options ऊपर जा रहे हैं।",
+   "start": 4.54,
+   "end": 7.392
+  },
+  {
+   "id": "f",
+   "text": "Chain में एक एक strike देखने में time लगता है। तब तक move हो चुका होता है।",
+   "start": 7.765,
+   "end": 11.798
+  }
+ ]
+}

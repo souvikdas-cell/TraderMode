@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/basket-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.849,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Basket Order। एक से ज़्यादा legs वाले trades के लिए।",
+   "start": 0.231,
+   "end": 3.737
+  },
+  {
+   "id": "m",
+   "text": "सारी legs तैयार हैं। अब उन्हें एक साथ place कीजिए।",
+   "start": 4.457,
+   "end": 7.576
+  },
+  {
+   "id": "f",
+   "text": "एक एक करके place करें, तो हो सकता है एक leg का order fill हो, और दूसरी का रह जाए।",
+   "start": 7.942,
+   "end": 12.468
+  }
+ ]
+}

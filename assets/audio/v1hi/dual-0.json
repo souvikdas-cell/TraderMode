@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/dual-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.518,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है dual chart। आपका option और NIFTY, एक ही screen पर।",
+   "start": 0.231,
+   "end": 3.788
+  },
+  {
+   "id": "m",
+   "text": "मान लीजिए, आपके पास NIFTY call है। पर क्या NIFTY भी ऊपर जा रहा है?",
+   "start": 4.503,
+   "end": 8.471
+  },
+  {
+   "id": "f",
+   "text": "सिर्फ़ option chart देखने से, index का move पता नहीं चलता।",
+   "start": 8.837,
+   "end": 12.138
+  }
+ ]
+}

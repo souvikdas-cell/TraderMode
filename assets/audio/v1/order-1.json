@@ -1,0 +1,39 @@
+{
+ "id": "v1/order-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.648,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Tap Limit. Your price appears as a line on the chart.",
+   "start": 0.231,
+   "end": 3.028
+  },
+  {
+   "id": "s2",
+   "text": "Each tap moves it by one tick.",
+   "start": 3.388,
+   "end": 4.861
+  },
+  {
+   "id": "s3",
+   "text": "Choose Intraday, or Delivery.",
+   "start": 5.226,
+   "end": 6.675
+  },
+  {
+   "id": "s4",
+   "text": "Add a lot. The Buy button shows the new cost.",
+   "start": 7.041,
+   "end": 9.545
+  },
+  {
+   "id": "s5",
+   "text": "1-Click is off here, so you confirm every order.",
+   "start": 9.91,
+   "end": 12.272
+  }
+ ]
+}

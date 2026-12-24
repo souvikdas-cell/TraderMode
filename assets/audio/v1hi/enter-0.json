@@ -1,0 +1,33 @@
+{
+ "id": "v1hi/enter-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 16.919,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Trader Mode में आप सीधे chart से trade करते हैं।",
+   "start": 0.231,
+   "end": 2.498
+  },
+  {
+   "id": "m",
+   "text": "आप F&O tab पर हैं, trade के लिए तैयार।",
+   "start": 3.215,
+   "end": 5.539
+  },
+  {
+   "id": "f",
+   "text": "लेकिन आमतौर पर chart, order और positions, अलग अलग screens पर होते हैं।",
+   "start": 5.906,
+   "end": 9.888
+  },
+  {
+   "id": "h",
+   "text": "इसीलिए Trader Mode है आपका all-in-one trading hub। एक command centre, जहाँ chart, order और positions, एक ही screen पर हैं।",
+   "start": 10.254,
+   "end": 16.538
+  }
+ ]
+}

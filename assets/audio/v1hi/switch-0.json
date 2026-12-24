@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/switch-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 9.843,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Trader Mode में आप chart पर ही contract switch कर सकते हैं।",
+   "start": 0.231,
+   "end": 2.857
+  },
+  {
+   "id": "m",
+   "text": "आपका view बदल गया। अब आपको put चाहिए।",
+   "start": 3.572,
+   "end": 6.366
+  },
+  {
+   "id": "f",
+   "text": "Contract दोबारा ढूँढने में, मौका निकल जाता है।",
+   "start": 6.735,
+   "end": 9.451
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/manage-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.058,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यहाँ आप अपना trade, सीधे chart पर manage करते हैं।",
+   "start": 0.231,
+   "end": 2.982
+  },
+  {
+   "id": "m",
+   "text": "Order fill हो गया। अब price पर नज़र रखिए, और ज़रूरत हो तो exit बदलिए।",
+   "start": 3.697,
+   "end": 8.015
+  },
+  {
+   "id": "f",
+   "text": "आमतौर पर P&L एक screen पर होता है, और exits दूसरी पर।",
+   "start": 8.381,
+   "end": 11.677
+  }
+ ]
+}

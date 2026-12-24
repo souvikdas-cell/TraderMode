@@ -1,0 +1,27 @@
+{
+ "id": "v1/switch-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.178,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "This chip switches between the call, the put, the future and the index.",
+   "start": 0.231,
+   "end": 3.312
+  },
+  {
+   "id": "s2",
+   "text": "Tap PE. The put, at the same strike and expiry.",
+   "start": 3.683,
+   "end": 6.608
+  },
+  {
+   "id": "s3",
+   "text": "Spot shows the index. Buy and Sell switch off here.",
+   "start": 6.974,
+   "end": 9.797
+  }
+ ]
+}

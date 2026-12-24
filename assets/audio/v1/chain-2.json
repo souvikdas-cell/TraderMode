@@ -1,0 +1,27 @@
+{
+ "id": "v1/chain-2",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 7.279,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "With Strategy off, tap a strike to open it.",
+   "start": 0.231,
+   "end": 2.318
+  },
+  {
+   "id": "s2",
+   "text": "Choose the chart, or Grot, the auto trader ladder.",
+   "start": 2.692,
+   "end": 4.825
+  },
+  {
+   "id": "s3",
+   "text": "And it's on the chart, ready to trade.",
+   "start": 5.19,
+   "end": 6.881
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/contract-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.155,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यहाँ से आप strike और expiry बदलते हैं।",
+   "start": 0.231,
+   "end": 2.352
+  },
+  {
+   "id": "m",
+   "text": "मान लीजिए, एक strike ऊपर वाला option आपके budget में fit होता है।",
+   "start": 3.068,
+   "end": 6.563
+  },
+  {
+   "id": "f",
+   "text": "Search में जाकर strike type करेंगे, तो time निकल जाएगा।",
+   "start": 6.932,
+   "end": 9.77
+  }
+ ]
+}

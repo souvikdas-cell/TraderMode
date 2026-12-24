@@ -1,0 +1,27 @@
+{
+ "id": "v1/enter-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.489,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Open the F&O tab.",
+   "start": 0.231,
+   "end": 1.598
+  },
+  {
+   "id": "s2",
+   "text": "Find Trade from the Chart, just under Funds.",
+   "start": 1.965,
+   "end": 4.108
+  },
+  {
+   "id": "s3",
+   "text": "One tap, and you're in. Chart on top. Trade panel below.",
+   "start": 4.473,
+   "end": 8.109
+  }
+ ]
+}

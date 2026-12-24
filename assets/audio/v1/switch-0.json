@@ -1,0 +1,27 @@
+{
+ "id": "v1/switch-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.616,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Trader Mode lets you switch the contract right on the chart.",
+   "start": 0.231,
+   "end": 2.704
+  },
+  {
+   "id": "m",
+   "text": "Your view flips. Now you want the put.",
+   "start": 3.421,
+   "end": 5.555
+  },
+  {
+   "id": "f",
+   "text": "Searching for the contract again loses the moment.",
+   "start": 5.921,
+   "end": 8.235
+  }
+ ]
+}

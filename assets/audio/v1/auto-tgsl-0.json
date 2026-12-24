@@ -1,0 +1,27 @@
+{
+ "id": "v1/auto-tgsl-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 9.765,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is Auto Target and Stop Loss. Your exits go in with your order.",
+   "start": 0.308,
+   "end": 3.855
+  },
+  {
+   "id": "m",
+   "text": "Before you buy, decide where you will get out.",
+   "start": 4.77,
+   "end": 6.65
+  },
+  {
+   "id": "f",
+   "text": "Most traders place the order, and forget the exits.",
+   "start": 7.016,
+   "end": 9.384
+  }
+ ]
+}

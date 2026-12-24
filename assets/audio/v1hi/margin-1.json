@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/margin-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 13.382,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "इस order के लिए जितने funds चाहिए, उतने available नहीं हैं।",
+   "start": 0.231,
+   "end": 3.377
+  },
+  {
+   "id": "s2",
+   "text": "Trader Mode order रोक देता है, और बताता है कि आप कितनी quantity buy कर सकते हैं।",
+   "start": 3.742,
+   "end": 7.866
+  },
+  {
+   "id": "s3",
+   "text": "या funds add कीजिए। जितना कम है, उतना amount Deposit में पहले से भरा मिलता है।",
+   "start": 8.235,
+   "end": 13.001
+  }
+ ]
+}

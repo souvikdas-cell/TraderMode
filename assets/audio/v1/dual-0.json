@@ -1,0 +1,27 @@
+{
+ "id": "v1/dual-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.471,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is the dual chart. Your option and Nifty, on one screen.",
+   "start": 0.231,
+   "end": 3.64
+  },
+  {
+   "id": "m",
+   "text": "You hold a Nifty call. Is Nifty itself rising?",
+   "start": 4.355,
+   "end": 7.202
+  },
+  {
+   "id": "f",
+   "text": "An option chart alone hides what the index is doing.",
+   "start": 7.567,
+   "end": 10.09
+  }
+ ]
+}

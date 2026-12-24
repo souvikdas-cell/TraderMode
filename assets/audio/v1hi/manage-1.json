@@ -1,0 +1,69 @@
+{
+ "id": "v1hi/manage-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 35.02,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "नीली line आपकी position है, live P&L के साथ।",
+   "start": 0.231,
+   "end": 3.172
+  },
+  {
+   "id": "s2",
+   "text": "Target line बताती है, target hit होने पर कितना profit होगा।",
+   "start": 3.537,
+   "end": 6.925
+  },
+  {
+   "id": "s3",
+   "text": "Stop loss line बताती है, hit होने पर कितना loss होगा।",
+   "start": 7.29,
+   "end": 10.258
+  },
+  {
+   "id": "s4",
+   "text": "Target बदलना है? Target line को ऊपर drag कीजिए।",
+   "start": 10.623,
+   "end": 13.83
+  },
+  {
+   "id": "s5",
+   "text": "Target order line के साथ चलता है। Drag करते ही expected profit update हो जाता है।",
+   "start": 14.195,
+   "end": 18.959
+  },
+  {
+   "id": "s6",
+   "text": "Stop loss भी ऐसे ही। उसे ऊपर, अपनी entry के पास drag कीजिए।",
+   "start": 19.325,
+   "end": 23.249
+  },
+  {
+   "id": "s7",
+   "text": "अब आपका possible loss कम हो गया।",
+   "start": 23.615,
+   "end": 25.476
+  },
+  {
+   "id": "s8",
+   "text": "Exact price चाहिए? Pencil पर tap करके, price बदलिए।",
+   "start": 25.842,
+   "end": 29.247
+  },
+  {
+   "id": "s9",
+   "text": "हर tap पर एक tick। फिर confirm कीजिए।",
+   "start": 29.613,
+   "end": 32.286
+  },
+  {
+   "id": "s10",
+   "text": "Contract P&L, यहीं live रहता है।",
+   "start": 32.652,
+   "end": 34.64
+  }
+ ]
+}

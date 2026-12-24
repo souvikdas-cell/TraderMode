@@ -1,0 +1,69 @@
+{
+ "id": "v1/manage-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 29.238,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "The blue line is your position, with live P&L.",
+   "start": 0.231,
+   "end": 2.637
+  },
+  {
+   "id": "s2",
+   "text": "The target line shows the profit it would book.",
+   "start": 3.002,
+   "end": 5.182
+  },
+  {
+   "id": "s3",
+   "text": "The stop loss line shows your loss if it hits.",
+   "start": 5.547,
+   "end": 7.525
+  },
+  {
+   "id": "s4",
+   "text": "To change your target, just drag the target line higher.",
+   "start": 7.89,
+   "end": 10.435
+  },
+  {
+   "id": "s5",
+   "text": "The target order moves with the line. The expected profit updates as you drag.",
+   "start": 10.79,
+   "end": 14.496
+  },
+  {
+   "id": "s6",
+   "text": "The stop loss works the same way. Drag it up, closer to your entry.",
+   "start": 14.861,
+   "end": 18.402
+  },
+  {
+   "id": "s7",
+   "text": "Now your possible loss is smaller.",
+   "start": 18.767,
+   "end": 20.35
+  },
+  {
+   "id": "s8",
+   "text": "Want an exact price? Tap the pencil, and edit it.",
+   "start": 20.711,
+   "end": 23.67
+  },
+  {
+   "id": "s9",
+   "text": "Each tap moves it one tick. Then confirm.",
+   "start": 24.035,
+   "end": 26.571
+  },
+  {
+   "id": "s10",
+   "text": "Contract P&L stays live, right here.",
+   "start": 26.928,
+   "end": 28.857
+  }
+ ]
+}

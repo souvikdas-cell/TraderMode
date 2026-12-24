@@ -1,0 +1,27 @@
+{
+ "id": "v1/rising-fast-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.306,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is Rising Fast, the Movers card on your F&O tab.",
+   "start": 0.231,
+   "end": 3.204
+  },
+  {
+   "id": "m",
+   "text": "It shows which options are moving up, right now.",
+   "start": 3.923,
+   "end": 5.893
+  },
+  {
+   "id": "f",
+   "text": "Scanning the chain strike by strike is too slow. The move is gone by then.",
+   "start": 6.266,
+   "end": 9.925
+  }
+ ]
+}

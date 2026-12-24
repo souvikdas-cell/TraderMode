@@ -1,0 +1,18 @@
+{
+  "out": "assets/audio/snippets",
+  "note": "Indian female voice candidates with the sonic opening. fx.py bakes the effects into <id>-sonic.mp3.",
+  "voices": {
+    "f1": { "lang": "h", "voice": "hf_beta", "speed": 0.9 },
+    "f2": { "lang": "h", "voice": "hf_alpha", "speed": 0.9 },
+    "f3": { "lang": "a", "voice": "hf_beta:0.6,af_heart:0.4", "speed": 0.88 },
+    "f4": { "lang": "b", "voice": "hf_alpha:0.55,bf_emma:0.45", "speed": 0.9 },
+    "f5": { "lang": "a", "voice": "hf_beta:0.7,af_nicole:0.3", "speed": 0.86 }
+  },
+  "tracks": {
+    "snip": { "lead": 1.8, "segments": [
+      { "id": "l1", "say": "Welcome to the next generation of trading.", "pause": 1.3 },
+      { "id": "finx", "say": "Welcome to Fin-ex.", "caption": "Welcome to FinX.", "pause": 1.0 },
+      { "id": "tm", "say": "Trader Mode.", "pause": 2.2 },
+      { "id": "inst", "say": "Tap the target and stop loss button. Set them once. Every order then carries both.", "pause": 0.4 } ] }
+  }
+}

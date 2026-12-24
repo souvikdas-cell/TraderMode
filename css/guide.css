@@ -111,8 +111,8 @@ body.hero-on .story, body[data-kind="hero"] .story { opacity: 0; pointer-events:
 .h-skip { position: absolute; right: 20px; top: 18px; height: 40px; font-size: 15px; }
 
 /* ---------- menu ---------- */
-.menu { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -46%) scale(.98); opacity: 0; pointer-events: none; background: #fff; border-radius: 20px; box-shadow: 0 40px 90px -30px rgba(15, 14, 22, .5), 0 0 0 1px var(--line); padding: 22px 26px; z-index: 40; transition: opacity .25s, transform .35s var(--ease); }
-body.menu-on .menu { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.menu { position: absolute; left: 50%; top: 50%; width: 760px; transform: translate(-50%, -46%) scale(.98); opacity: 0; visibility: hidden; pointer-events: none; background: #fff; border-radius: 20px; box-shadow: 0 40px 90px -30px rgba(15, 14, 22, .5), 0 0 0 1px var(--line); padding: 22px 26px; z-index: 40; transition: opacity .25s, transform .35s var(--ease), visibility .25s; }
+body.menu-on .menu { visibility: visible; transition: opacity .25s, transform .35s var(--ease); opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
 body.menu-on .stage::after { content: ""; position: absolute; inset: 0; background: rgba(15, 14, 22, .25); z-index: 35; }
 .menu-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .menu-h b { font-size: 22px; color: var(--navy); }

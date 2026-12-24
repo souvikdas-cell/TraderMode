@@ -1,0 +1,21 @@
+{
+ "id": "v1/end",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.151,
+ "cues": [
+  {
+   "id": "e1",
+   "text": "That's Trader Mode. Your all-in-one trading command centre. Chart, order and positions, on one screen.",
+   "start": 0.308,
+   "end": 5.636
+  },
+  {
+   "id": "e2",
+   "text": "Show Trader Mode to your next customer.",
+   "start": 6.004,
+   "end": 7.77
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/builder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.152,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Strategy Builder। Ready made strategy, और order से पहले ही risk दिख जाता है।",
+   "start": 0.231,
+   "end": 4.861
+  },
+  {
+   "id": "m",
+   "text": "आपको लगता है NIFTY ऊपर जाएगा, पर loss limited चाहिए।",
+   "start": 5.576,
+   "end": 8.689
+  },
+  {
+   "id": "f",
+   "text": "Maximum loss खुद calculate करने में time लगता है।",
+   "start": 9.061,
+   "end": 11.767
+  }
+ ]
+}

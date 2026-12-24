@@ -1,0 +1,33 @@
+{
+ "id": "v1/grot-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.421,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "With Buy selected, Grot buys on the way down.",
+   "start": 0.231,
+   "end": 2.26
+  },
+  {
+   "id": "s2",
+   "text": "The first buy happens at the start price.",
+   "start": 2.627,
+   "end": 4.424
+  },
+  {
+   "id": "s3",
+   "text": "It buys again at every step lower.",
+   "start": 4.79,
+   "end": 6.419
+  },
+  {
+   "id": "s4",
+   "text": "And sells each part once the price rises by the square off distance.",
+   "start": 6.784,
+   "end": 10.039
+  }
+ ]
+}

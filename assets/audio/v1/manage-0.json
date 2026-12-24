@@ -1,0 +1,27 @@
+{
+ "id": "v1/manage-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.397,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is where you manage your trade, right on the chart.",
+   "start": 0.231,
+   "end": 2.348
+  },
+  {
+   "id": "m",
+   "text": "Your order is filled. Now you watch the price, and move your exit if you need to.",
+   "start": 3.073,
+   "end": 6.737
+  },
+  {
+   "id": "f",
+   "text": "Usually, P&L is on one screen, and the exits are on another.",
+   "start": 7.103,
+   "end": 10.016
+  }
+ ]
+}

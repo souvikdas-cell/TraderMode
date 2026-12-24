@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/chain-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.94,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Option Chain। Order भी सीधे यहीं से बना सकते हैं।",
+   "start": 0.231,
+   "end": 3.572
+  },
+  {
+   "id": "m",
+   "text": "बहुत से customers यहीं से शुरू करते हैं।",
+   "start": 4.291,
+   "end": 6.515
+  },
+  {
+   "id": "f",
+   "text": "हर leg दूसरी screen पर फिर से बनानी पड़े, तो काम double हो जाता है।",
+   "start": 6.881,
+   "end": 10.559
+  }
+ ]
+}

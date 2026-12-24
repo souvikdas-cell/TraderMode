@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/tools-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.493,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Trader Mode में छह tools हैं, एक ही workspace में।",
+   "start": 0.231,
+   "end": 2.621
+  },
+  {
+   "id": "m",
+   "text": "कभी कभी chart, chain और strategy, साथ में देखने पड़ते हैं।",
+   "start": 3.343,
+   "end": 6.492
+  },
+  {
+   "id": "f",
+   "text": "आमतौर पर, दूसरा tool खोलने के लिए पहला छोड़ना पड़ता है।",
+   "start": 6.865,
+   "end": 10.109
+  }
+ ]
+}

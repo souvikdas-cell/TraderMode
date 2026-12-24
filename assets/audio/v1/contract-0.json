@@ -1,0 +1,27 @@
+{
+ "id": "v1/contract-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.318,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is where you change the strike and the expiry.",
+   "start": 0.231,
+   "end": 2.345
+  },
+  {
+   "id": "m",
+   "text": "Say one strike higher fits your budget better.",
+   "start": 3.061,
+   "end": 5.04
+  },
+  {
+   "id": "f",
+   "text": "Typing it into a separate search slows the decision.",
+   "start": 5.409,
+   "end": 7.931
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "v1hi/finder-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 16.195,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Finder को NIFTY पर अपना view बताइए।",
+   "start": 0.231,
+   "end": 2.181
+  },
+  {
+   "id": "s2",
+   "text": "हर card बताता है कि उसे कब चुनें, और कितना profit या loss हो सकता है।",
+   "start": 2.547,
+   "end": 6.549
+  },
+  {
+   "id": "s3",
+   "text": "Sort से, list अपने हिसाब से लगाइए।",
+   "start": 6.914,
+   "end": 8.85
+  },
+  {
+   "id": "s4",
+   "text": "Neutral view पर जाइए। List बदल जाती है।",
+   "start": 9.223,
+   "end": 12.021
+  },
+  {
+   "id": "s5",
+   "text": "कोई भी card खोलिए। वह builder में, price के साथ खुलता है।",
+   "start": 12.387,
+   "end": 15.815
+  }
+ ]
+}

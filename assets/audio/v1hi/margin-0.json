@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/margin-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.661,
+ "cues": [
+  {
+   "id": "n",
+   "text": "अब देखते हैं Not Enough Margin alert। यह order जाने से पहले ही आ जाता है।",
+   "start": 0.231,
+   "end": 4.324
+  },
+  {
+   "id": "m",
+   "text": "मान लीजिए, order बड़ा है, और funds कम हैं।",
+   "start": 5.04,
+   "end": 7.332
+  },
+  {
+   "id": "f",
+   "text": "Order reject हुआ, तो मौका हाथ से निकल जाता है।",
+   "start": 7.697,
+   "end": 10.28
+  }
+ ]
+}

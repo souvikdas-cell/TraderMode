@@ -1,0 +1,33 @@
+{
+ "id": "v1hi/positions-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.709,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "हर open trade, live P&L के साथ।",
+   "start": 0.231,
+   "end": 2.263
+  },
+  {
+   "id": "s2",
+   "text": "Orders में हर order, उसके status के साथ।",
+   "start": 2.629,
+   "end": 4.799
+  },
+  {
+   "id": "s3",
+   "text": "एक position exit कीजिए, या सारी।",
+   "start": 5.164,
+   "end": 7.122
+  },
+  {
+   "id": "s4",
+   "text": "Position exit हो गई। और आपका chart यहीं है।",
+   "start": 7.487,
+   "end": 10.321
+  }
+ ]
+}

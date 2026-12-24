@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/positions-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.599,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है आपकी Positions list। यह chart के ऊपर ही खुलती है।",
+   "start": 0.231,
+   "end": 3.56
+  },
+  {
+   "id": "m",
+   "text": "मान लीजिए, आपको सब कुछ check करके exit करना है।",
+   "start": 4.275,
+   "end": 7.136
+  },
+  {
+   "id": "f",
+   "text": "Portfolio पर जाएँगे, तो chart सामने से हट जाएगा।",
+   "start": 7.505,
+   "end": 10.219
+  }
+ ]
+}

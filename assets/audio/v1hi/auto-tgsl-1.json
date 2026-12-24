@@ -1,0 +1,57 @@
+{
+ "id": "v1hi/auto-tgsl-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 20.294,
+ "cues": [
+  {
+   "id": "look",
+   "text": "Chart देखिए।",
+   "start": 0.231,
+   "end": 1.23
+  },
+  {
+   "id": "lines",
+   "text": "Target और stop loss की lines chart पर दिख रही हैं। वह भी order से पहले ही।",
+   "start": 1.595,
+   "end": 5.715
+  },
+  {
+   "id": "chip",
+   "text": "TG SL बटन पर tap कीजिए।",
+   "start": 6.07,
+   "end": 8.025
+  },
+  {
+   "id": "auto",
+   "text": "Auto TG / SL चालू रखिए।",
+   "start": 8.39,
+   "end": 10.139
+  },
+  {
+   "id": "tg",
+   "text": "Target दस percent रखिए।",
+   "start": 10.498,
+   "end": 11.984
+  },
+  {
+   "id": "sl",
+   "text": "और stop loss पाँच percent।",
+   "start": 12.341,
+   "end": 13.768
+  },
+  {
+   "id": "pts",
+   "text": "Points में चाहिए? यहाँ बदल सकते हैं।",
+   "start": 14.129,
+   "end": 16.605
+  },
+  {
+   "id": "save",
+   "text": "Save कीजिए। अब यह हर नए order पर apply होगा।",
+   "start": 16.971,
+   "end": 19.914
+  }
+ ]
+}

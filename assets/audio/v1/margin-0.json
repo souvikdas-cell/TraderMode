@@ -1,0 +1,27 @@
+{
+ "id": "v1/margin-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.75,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Next, the Not Enough Margin alert. It comes before the order is sent.",
+   "start": 0.231,
+   "end": 3.662
+  },
+  {
+   "id": "m",
+   "text": "Say your order is bigger than your funds.",
+   "start": 4.377,
+   "end": 6.229
+  },
+  {
+   "id": "f",
+   "text": "A rejected order loses the moment.",
+   "start": 6.601,
+   "end": 8.369
+  }
+ ]
+}

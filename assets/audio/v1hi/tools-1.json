@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/tools-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.071,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Plus पर tap कीजिए। छह tools, और हर tool अपने tab में खुलता है।",
+   "start": 0.231,
+   "end": 4.098
+  },
+  {
+   "id": "s2",
+   "text": "नया tab खुला। आपका chart वहीं का वहीं है।",
+   "start": 4.463,
+   "end": 7.331
+  },
+  {
+   "id": "s3",
+   "text": "तीन dots पर tap कीजिए। जो भी tab खुला है, एक tap में मिल जाएगा।",
+   "start": 7.705,
+   "end": 11.69
+  }
+ ]
+}

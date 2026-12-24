@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/chain-2",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 8.595,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Strategy off हो, तो strike पर tap करके उसे खोलिए।",
+   "start": 0.231,
+   "end": 3.028
+  },
+  {
+   "id": "s2",
+   "text": "Chart चुनिए, या Grot, यानी auto trader ladder।",
+   "start": 3.396,
+   "end": 5.633
+  },
+  {
+   "id": "s3",
+   "text": "और यह chart पर आ गया, trade के लिए तैयार।",
+   "start": 5.999,
+   "end": 8.214
+  }
+ ]
+}

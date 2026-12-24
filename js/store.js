@@ -319,7 +319,7 @@ export class Store {
     this.clock = setInterval(() => { this.s.t = Math.min(this.s.t + rate, 200); if (!this.s.dragging) this.render(); }, every);
   }
   stopClock() { clearInterval(this.clock); this.clock = null; }
-  runGrot(speed = 650) {
+  runGrot(speed = 500) {
     this.stopGrot();
     const g = M.activeTab(this.s);
     const path = M.grotPath(g.start, g.step);

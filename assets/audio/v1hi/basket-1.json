@@ -1,0 +1,33 @@
+{
+ "id": "v1hi/basket-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 11.539,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "सारी legs, एक ही screen पर।",
+   "start": 0.231,
+   "end": 1.865
+  },
+  {
+   "id": "s2",
+   "text": "कितना fund चाहिए, और कितना available है, दोनों साथ में।",
+   "start": 2.231,
+   "end": 5.191
+  },
+  {
+   "id": "s3",
+   "text": "Lots ज़्यादा हो जाएँ, तो order से पहले ही warning आ जाती है।",
+   "start": 5.556,
+   "end": 8.63
+  },
+  {
+   "id": "s4",
+   "text": "Place All। सारी legs, एक ही tap में।",
+   "start": 8.995,
+   "end": 11.158
+  }
+ ]
+}

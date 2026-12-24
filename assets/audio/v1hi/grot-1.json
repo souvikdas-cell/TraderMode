@@ -1,0 +1,33 @@
+{
+ "id": "v1hi/grot-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.612,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Buy select है, तो price गिरने पर Grot खरीदता है।",
+   "start": 0.231,
+   "end": 2.892
+  },
+  {
+   "id": "s2",
+   "text": "पहला buy start price पर होता है।",
+   "start": 3.258,
+   "end": 5.026
+  },
+  {
+   "id": "s3",
+   "text": "फिर price जब भी एक step गिरे, दोबारा खरीदता है।",
+   "start": 5.392,
+   "end": 8.184
+  },
+  {
+   "id": "s4",
+   "text": "और हर हिस्सा तब बेचता है, जब price square off distance जितना ऊपर जाए।",
+   "start": 8.55,
+   "end": 12.231
+  }
+ ]
+}

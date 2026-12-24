@@ -1,0 +1,27 @@
+{
+ "id": "v1/builder-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.459,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is Strategy Builder. Ready made strategies, with the risk shown before you order.",
+   "start": 0.231,
+   "end": 4.272
+  },
+  {
+   "id": "m",
+   "text": "You expect Nifty to rise, but want the worst case capped.",
+   "start": 5.003,
+   "end": 7.58
+  },
+  {
+   "id": "f",
+   "text": "Working out the maximum loss by hand is slow.",
+   "start": 7.945,
+   "end": 10.058
+  }
+ ]
+}

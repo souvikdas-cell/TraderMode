@@ -1,0 +1,33 @@
+{
+ "id": "v1/enter-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 15.301,
+ "cues": [
+  {
+   "id": "n",
+   "text": "Trader Mode lets you trade straight from the chart.",
+   "start": 0.231,
+   "end": 2.258
+  },
+  {
+   "id": "m",
+   "text": "You're on the F&O tab, ready to trade.",
+   "start": 2.973,
+   "end": 4.947
+  },
+  {
+   "id": "f",
+   "text": "But usually, the chart, the order and your positions sit on separate screens.",
+   "start": 5.315,
+   "end": 8.74
+  },
+  {
+   "id": "h",
+   "text": "That is why Trader Mode is your all-in-one trading hub. A command centre: chart, order and positions on one screen.",
+   "start": 9.107,
+   "end": 14.92
+  }
+ ]
+}

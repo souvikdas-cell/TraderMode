@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/switch-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.687,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "इस chip से call, put, future या index पर switch कीजिए।",
+   "start": 0.231,
+   "end": 2.88
+  },
+  {
+   "id": "s2",
+   "text": "PE पर tap कीजिए। वही strike, वही expiry, अब put।",
+   "start": 3.249,
+   "end": 6.568
+  },
+  {
+   "id": "s3",
+   "text": "Spot पर index दिखता है। यहाँ Buy और Sell बंद हो जाते हैं।",
+   "start": 6.934,
+   "end": 10.307
+  }
+ ]
+}

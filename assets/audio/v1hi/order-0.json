@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/order-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 12.231,
+ "cues": [
+  {
+   "id": "n",
+   "text": "ये हैं order controls। Trade panel में ही मिलेंगे।",
+   "start": 0.231,
+   "end": 3.114
+  },
+  {
+   "id": "m",
+   "text": "कितनी quantity, किस price पर, और कितने time के लिए, यह आप तय करते हैं।",
+   "start": 3.841,
+   "end": 7.623
+  },
+  {
+   "id": "f",
+   "text": "Price बिना सोचे रखा, या product गलत चुना, तो order भी गलत हो जाएगा।",
+   "start": 7.993,
+   "end": 11.85
+  }
+ ]
+}

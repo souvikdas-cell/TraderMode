@@ -1,0 +1,27 @@
+{
+ "id": "v1hi/grot-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 13.464,
+ "cues": [
+  {
+   "id": "n",
+   "text": "यह है Grot। एक auto trader, जो steps में काम करता है।",
+   "start": 0.231,
+   "end": 3.614
+  },
+  {
+   "id": "m",
+   "text": "यह पहले थोड़ा खरीदता है, dip पर थोड़ा और, फिर हर bounce पर profit book करता है।",
+   "start": 4.543,
+   "end": 9.01
+  },
+  {
+   "id": "f",
+   "text": "हर step का order खुद लगाएँ, तो पूरा दिन market पर नज़र रखनी पड़ती है।",
+   "start": 9.384,
+   "end": 13.07
+  }
+ ]
+}

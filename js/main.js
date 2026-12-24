@@ -14,18 +14,33 @@ const store = new Store($("#phone"));
 const story = { step: (i) => highlightStep(i) };
 const director = new Director({ stage, fx, phoneVP: $("#vp"), phoneZoom: $("#zoom"), store, story });
 
-/* ---------- captions and sound ---------- */
+/* ---------- narration ---------- */
 const narrator = new Narrator();
 director.narrator = narrator; director.sfx = SFX;
-// Intro bed "Neural link" (picked 7 Dec). Built so its last note lands 1.8 s in, where the first caption starts.
+// Intro bed "Neural link" (picked 7 Dec). Built so its last note lands 1.8 s in, where the first word starts in the source mix.
 const introBed = Object.assign(new Audio("assets/audio/sfx/intro-c.mp3"), { preload: "auto", volume: 0.9 });
 const BED_FIRST_WORD = 1.8;
 const bedStop = () => { try { introBed.pause(); } catch (_) {} };
-// Caption language: English or Hindi.
+// Narration language: English (v1) or Hindi (v1hi), same speaker. The Hindi script is narration/hi.json.
 let LANG = new URLSearchParams(location.search).get("lang") || localStorage.getItem("tmg-lang") || "en";
+const audioDir = () => (LANG === "hi" ? "v1hi" : "v1");
+// Bump whenever narration audio is regenerated: audio and its timing file must always come from the same build.
+const AUDIO_V = "2026-12-24d";
+const SCRIPTS = {};
 let gestured = false;
+async function loadScript() {
+  if (!SCRIPTS[LANG]) {
+    const get = (f) => fetch(f).then((r) => r.json()).catch(() => ({ tracks: {} }));
+    const files = LANG === "hi" ? ["narration/hi.json"] : ["narration/script.json", "narration/chapters.json"]; // later file wins
+    const parts = await Promise.all(files.map(get));
+    SCRIPTS[LANG] = { tracks: Object.assign({}, ...parts.map((p) => p.tracks || {})) };
+  }
+  return SCRIPTS[LANG];
+}
+/* A track is the generated MP3 with its timing file. Without one, timings are estimated from the script so the
+   same cue clock runs silently with captions. */
 /* The opening says "Welcome to FinX Trader Mode" (or "FinX Trader Mode में आपका स्वागत है") as one natural line.
-   The intro still needs the moment "Trader Mode" lands, so a "tm" mark is placed inside that line by where the
+   The intro still needs the moment "Trader Mode" is spoken, so a "tm" mark is placed inside that line by where the
    words sit in the text. It never shows a caption: the welcome line keeps the caption. */
 function withTraderModeCue(key, cues) {
   if (key !== "opening" || cues.some((c) => c.id === "tm")) return cues;
@@ -35,13 +50,22 @@ function withTraderModeCue(key, cues) {
   const at = Math.min(w.end - 0.2, Math.max(w.start + 1.1, w.start + (w.end - w.start) * (k / Math.max(1, (w.text || "").length))));
   return [...cues, { id: "tm", text: w.text, start: +at.toFixed(3), end: w.end, mark: true }];
 }
-/* Captions and their timings for one scene. Without the file the scene runs on its own timers. */
 async function trackFor(key) {
+  const sc = await loadScript();
+  const segs = (sc.tracks[key] && sc.tracks[key].segments) || [];
   try {
-    const r = await fetch(`assets/captions/${LANG === "hi" ? "hi" : "en"}/${key}.json`);
-    if (r.ok) { const j = await r.json(); return { key, duration: j.duration, cues: withTraderModeCue(key, j.cues) }; }
+    const r = await fetch(`assets/audio/${audioDir()}/${key}.json?v=${AUDIO_V}`);
+    if (r.ok) {
+      const j = await r.json();
+      j.cues.forEach((c, i) => { c.id = c.id || (segs[i] && segs[i].id); });
+      j.cues = withTraderModeCue(key, j.cues);
+      return { key, src: `assets/audio/${audioDir()}/${key}.mp3?v=${AUDIO_V}`, duration: j.duration, cues: j.cues };
+    }
   } catch (_) {}
-  return null;
+  if (!segs.length) return null;
+  let t = sc.tracks[key].lead || 0.3;
+  const cues = segs.map((s) => { const d = Math.max(0.9, s.say.split(/\s+/).length / 2.6); const c = { id: s.id, text: s.caption || s.say, start: t, end: t + d }; t += d + (s.beat ?? s.pause ?? 0.45); return c; });
+  return { key, src: null, duration: t, cues: withTraderModeCue(key, cues) };
 }
 const capEl = () => document.getElementById("caption");
 narrator.on((e) => {
@@ -51,9 +75,9 @@ narrator.on((e) => {
 
 /* ---------- beats ---------- */
 const BEATS = [{ kind: "hero", id: "intro" }];
-// No Try-it steps: with Play on, each demo flows straight into the next chapter. bi keeps the beat index the caption files use.
+// No Try-it steps: with Play on, each demo flows straight into the next chapter. bi keeps the beat index the narration keys use.
 CHAPTERS.forEach((ch, ci) => ch.beats.forEach((b, bi) => { if (b.kind !== "try") BEATS.push({ ...b, ch, ci, bi }); }));
-BEATS.push({ kind: "end", id: "end", captions: "end" }, { kind: "contact", id: "contact" });
+BEATS.push({ kind: "end", id: "end", audio: "end" }, { kind: "contact", id: "contact" });
 const END_I = BEATS.length - 2; // wrap-up; the queries slide follows it
 
 const P = { boot: true, i: 0, playing: true, runId: 0, demoDone: false, interacted: false, mem: {}, holdTimer: null };
@@ -197,7 +221,7 @@ async function go(i, opts = {}) {
   i = Math.max(0, Math.min(BEATS.length - 1, i));
   const from = P.i;
   const runId = ++P.runId;
-  // Every scene starts with its captions and animation, so the button must say Pause, whichever way the viewer got here.
+  // Every scene starts with its voice and animation, so the button must say Pause, whichever way the viewer got here.
   // The queries slide has nothing to play. opts.still: the evals drive scenes without autoplay.
   if (!opts.still) P.playing = BEATS[i].kind !== "contact";
   P.started = false; P.due = 0;
@@ -206,7 +230,9 @@ async function go(i, opts = {}) {
   if (!(from === 0 && i === 1)) narrator.stop(); // the opening's tail may finish under the revolve
   P.directorActive = false;
   store.clearTimers();
+  bootOff();
   const revolve = from === 0 && i === 1 && !reduced && !opts.instant;
+  P.i = i; // set before the phone turn, so a second arrow press during it counts from the new chapter
   if (revolve) {
     // Morph out of the intro: the phone turns away, the hero copy dissolves.
     heroEl.querySelectorAll(".h-promise, .h-cta, .h-skip").forEach((n) => n.animate([{ opacity: getComputedStyle(n).opacity }, { opacity: 0, transform: "translateX(-24px)" }], { duration: 420, fill: "forwards", easing: "cubic-bezier(.4,0,1,1)" }));
@@ -214,7 +240,7 @@ async function go(i, opts = {}) {
     if (runId !== P.runId) return;
   }
   heroCancel(revolve);
-  P.i = i; P.demoDone = false; P.interacted = false; P.mem = {};
+  P.demoDone = false; P.interacted = false; P.mem = {};
   const b = BEATS[i];
   setHash(b);
   document.body.dataset.kind = b.kind;
@@ -229,12 +255,12 @@ async function go(i, opts = {}) {
   const pausedEarly = () => !opts.still && !P.playing && b.kind !== "contact"; // Pause tapped while the scene was still loading
   if (pausedEarly()) return;
   if (b.kind === "hero") { P.started = true; runHero(runId); return; }
-  // Captioned beats: the clock starts with the scene and drives the script's cues.
+  // Narrated beats: the narrator starts with the scene and its clock drives the script's cues.
   let narrated = false;
-  if (b.captions) {
-    const tr = await trackFor(b.captions);
+  if (b.audio) {
+    const tr = await trackFor(b.audio);
     if (runId !== P.runId || pausedEarly()) return;
-    if (tr) { narrator.load(tr); narrator.play(0); narrated = true; }
+    if (tr) { narrator.load(tr); narrator.setCinematic(false); narrator.play(0); narrated = true; }
   }
   P.started = true;
   const narrationDone = () => narrated ? narrator.until(narrator.track ? narrator.track.duration : 0, { get dead() { return runId !== P.runId; } }).catch(() => {}) : Promise.resolve();
@@ -267,13 +293,12 @@ function hold(ms, runId, isTry) {
     autoNext();
   }, ms);
 }
-// Autoplay flows from each demo straight into the next chapter. Try-it steps stay one arrow press away.
+// Autoplay flows from each demo straight into the next chapter.
 function autoNext() { let j = P.i + 1; while (BEATS[j] && BEATS[j].kind === "try") j++; go(j); }
-const next = () => go(P.i + 1);
-const prev = () => {
-  // Previous jumps to the start of the beat if a demo is part-way, else to the previous beat.
-  go(P.i - 1);
-};
+// Arrows move a whole chapter, from anywhere inside it. Autoplay still walks every scene.
+const STARTS = BEATS.flatMap((b, i) => (b.bi ? [] : [i]));
+const next = () => { const i = STARTS.find((x) => x > P.i); if (i != null) go(i); };
+const prev = () => { if (P.i) go(STARTS[STARTS.findLastIndex((x) => x <= P.i) - 1]); };
 function replayChapter() { const b = BEATS[P.i]; if (!b.ch) return go(P.i); go(BEATS.findIndex((x) => x.ch === b.ch)); }
 function setPlaying(on) {
   P.playing = on;
@@ -282,11 +307,11 @@ function setPlaying(on) {
   if (on) {
     if (b.kind === "contact") return go(0); // the guide is over: Play starts it again
     if (!P.started) return go(P.i);
-    // Resume where it stopped: captions and animation continue together.
-    if (P.directorActive || (b.kind === "hero" && heroRunning)) { director.resume(); narrator.resume(); if (b.kind === "hero" && SFX.on && introBed.currentTime > 0 && !introBed.ended) introBed.play().catch(() => {}); }
+    // Resume where it stopped: voice and animation continue together.
+    if (P.directorActive || (b.kind === "hero" && heroRunning)) { director.resume(); narrator.resume(); if (b.kind === "hero" && narrator.sound && SFX.on && introBed.currentTime > 0 && !introBed.ended) introBed.play().catch(() => {}); }
     else if (b.kind === "demo" && !P.demoDone) go(P.i);
     else if (b.kind === "hero") go(P.i);
-    else { narrator.resume(); if (P.due) hold(P.due, P.runId); } // mid-scene, go() moves on once the captions end
+    else { narrator.resume(); if (P.due) hold(P.due, P.runId); } // mid-scene, go() moves on once the voice ends
   } else {
     clearTimeout(P.holdTimer);
     director.pause();
@@ -301,7 +326,7 @@ $("#phone").addEventListener("pointerdown", (e) => {
   const b = BEATS[P.i];
   P.interacted = true;
   if (b.kind === "demo" && !P.demoDone) { director.cancel(); store.clearTimers(); narrator.stop(); P.directorActive = false; P.demoDone = true; P.started = false; toast("You are in control. Press Play to replay this step."); }
-  if (b.kind === "try") narrator.stop(); // Try it: captions and animation stop together
+  if (b.kind === "try") narrator.stop(); // Try it: guided voice and animation stop together
   if (P.playing && b.kind !== "try") { setPlaying(false); }
   if (b.kind === "try") { clearTimeout(P.holdTimer); const st = $("#try-status"); if (st && !st.classList.contains("ok")) st.textContent = "Go ahead. Next is there when you are ready."; }
 }, true);
@@ -353,7 +378,7 @@ $("#btn-play").onclick = () => setPlaying(!P.playing);
 $("#btn-next").onclick = () => next();
 $("#btn-prev").onclick = () => prev();
 $("#btn-replay").onclick = () => replayChapter();
-$("#btn-restart").onclick = () => { P.playing = true; P.boot = true; gestured = false; go(0); }; // Restart: boot screen, then the language choice again
+$("#btn-restart").onclick = () => { P.playing = true; P.boot = true; gestured = false; go(0); }; // Restart: boot screen, then language and sound again
 $("#btn-menu").onclick = () => toggleMenu();
 $("#btn-full").onclick = () => fullscreen();
 $("#btn-link").onclick = async () => {
@@ -379,7 +404,9 @@ document.addEventListener("keydown", (e) => {
   else if (k === "Escape") toggleMenu(false);
   else if (/^[1-9]$/.test(k) && !e.ctrlKey) { const n = +k; if (CHAPTERS[n - 1]) goId(CHAPTERS[n - 1].id); }
 });
-window.addEventListener("hashchange", () => { const k = parseHash(); if (k !== P.i) go(k); });
+// A clicked button keeps focus, and Space would press it again instead of pausing. Keyboard clicks (detail 0) keep focus.
+document.addEventListener("click", (e) => { if (e.detail && e.target instanceof Element) e.target.closest(".controls button, .menu button")?.blur(); });
+window.addEventListener("hashchange", () => { if (location.hash === "#story") return; /* the skip link */ const k = parseHash(); if (k !== P.i) go(k); });
 
 /* ---------- phone revolve (intro → chapter 1) ---------- */
 async function revolveHalf(out) {
@@ -410,7 +437,7 @@ function heroCancel(keepPhone) {
   heroEl.querySelectorAll("*").forEach((n) => n.getAnimations().forEach((a) => a.cancel()));
   heroEl.querySelector(".xstage").innerHTML = "";
   window.removeEventListener("pointermove", heroParallax);
-  if (!keepPhone) $(".phone-area").getAnimations().forEach((a) => a.cancel());
+  if (!keepPhone) [".phone-area", ".phone-frame"].forEach((q) => $(q).getAnimations().forEach((a) => a.cancel()));
 }
 
 /* Exploded Terminal: the real Scalper screen, split into its three regions as shallow planes.
@@ -470,14 +497,21 @@ function buildPlanes() {
   return group;
 }
 /* ---------- boot: a short technical load before the intro. Every status is a real load result. ---------- */
-function mediaReady(a) {
+function mediaReady(src) {
   return new Promise((res) => {
+    const a = typeof src === "string" ? Object.assign(new Audio(), { preload: "auto", src }) : src;
     if (a.readyState >= 3) return res("ok");
     const done = (v) => () => { a.removeEventListener("canplaythrough", ok); a.removeEventListener("error", bad); res(v); };
     const ok = done("ok"), bad = done("missing");
     a.addEventListener("canplaythrough", ok); a.addEventListener("error", bad);
+    if (a.preload !== "auto") a.preload = "auto";
+    if (typeof src === "string") { try { a.load(); } catch (_) {} } // never reset the shared intro element
     setTimeout(done("slow"), 5000);
   });
+}
+function bootOff() {
+  const boot = $("#boot"); boot.hidden = true; boot.getAnimations().forEach((a) => a.cancel());
+  stage.querySelector(".hud")?.classList.remove("hud-boot");
 }
 async function runBoot(dead) {
   const boot = $("#boot"), log = boot.querySelector(".b-log"), arc = boot.querySelector(".b-arc"),
@@ -486,11 +520,12 @@ async function runBoot(dead) {
   const hi = LANG === "hi";
   const steps = [
     { l: "Interface", run: () => document.fonts.ready.then(() => "ok") },
-    { l: `Captions / ${hi ? "हिंदी" : "English"}`, lang: hi ? "hi" : "en", run: () => trackFor("opening").then((t) => (t ? "ok" : "missing")) },
+    { l: `Voice / ${hi ? "हिंदी" : "English"}`, lang: hi ? "hi" : "en",
+      run: async () => { const t = await trackFor("opening"); if (!t || !t.src) return "captions"; return mediaReady(t.src); } },
     { l: "Intro sound", run: () => mediaReady(introBed) },
-    { l: "Chapter 01", run: () => trackFor("enter-0").then((t) => (t ? "ok" : "missing")) },
+    { l: "Chapter 01", run: () => trackFor("enter-0").then((t) => (t ? "ok" : "captions")) },
   ];
-  const LABEL = { ok: "Ready", slow: "Slow link", missing: "Skipped" };
+  const LABEL = { ok: "Ready", captions: "Captions", slow: "Slow link", missing: "Captions" };
   log.innerHTML = steps.map((s, k) => `<li><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="l"${s.lang === "hi" ? ' lang="hi"' : ""}>${esc(s.l)}</span><span class="s">Loading</span></li>`).join("");
   const rows = [...log.children];
   boot.hidden = false; boot.style.opacity = "";
@@ -515,12 +550,14 @@ async function runBoot(dead) {
       setTimeout(tick, 30);
     };
     tick();
-  }).finally(() => { if (dead()) { boot.hidden = true; if (hud) hud.classList.remove("hud-boot"); } });
+  });
   // Hand over: the boot dissolves, the frame settles, the choice rises into the same spot.
   await new Promise((r) => setTimeout(r, reduced ? 0 : 260));
+  if (dead()) throw CANCEL; // go() has already hidden this boot, and a newer one may be showing
   const out = boot.animate([{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(6px)", transform: "scale(1.02)" }], { duration: reduced ? 1 : 520, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
   if (hud) hud.classList.remove("hud-boot");
   await Promise.race([out.finished.catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
+  if (dead()) throw CANCEL;
   boot.hidden = true; out.cancel();
 }
 async function runHero(runId) {
@@ -541,16 +578,20 @@ async function runHero(runId) {
     phone.style.opacity = 0;
     // First load and Restart: the boot screen loads the real assets, then hands over to the choice.
     if (P.boot) { P.boot = false; await runBoot(dead); }
-    // Pick the caption language once. The tap also lets the browser play the intro sound.
+    // Sound needs one tap from the viewer. Offer it once; silent viewing gets the same timeline with captions.
     let trP = null;
     if (!gestured) {
       gate.hidden = false;
       A(gate, [{ opacity: 0, transform: "translateY(12px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 560 });
-      await new Promise((res, rej) => {
-        gate.querySelector(".g-go").onclick = res;
+      const choice = await new Promise((res, rej) => {
+        const done = (v) => () => res(v);
+        gate.querySelector("[data-sound=on]").onclick = done(true);
+        gate.querySelector("[data-sound=off]").onclick = done(false);
         const poll = () => { if (dead()) return rej(CANCEL); setTimeout(poll, 100); }; poll();
       });
       gestured = true;
+      narrator.setSound(choice);
+      if (choice && !SFX.on) SFX.set(true); // "Start with sound" means the whole soundtrack, intro sound included
       updateChrome();
       // No hard cut: the choice dissolves while the opening loads, then a short breath before the first sound.
       trP = trackFor("opening");
@@ -561,8 +602,8 @@ async function runHero(runId) {
     }
     const tr = await (trP || trackFor("opening"));
     if (dead()) throw CANCEL;
-    narrator.load(tr);
-    if (SFX.on) {
+    narrator.load(tr); narrator.setCinematic(false);
+    if (narrator.sound && SFX.on) {
       const l1 = narrator.cueById("l1");
       introBed.currentTime = Math.max(0, BED_FIRST_WORD - (l1 ? l1.start : BED_FIRST_WORD));
       introBed.play().catch(() => {});
@@ -638,8 +679,16 @@ $("#hero-skip").addEventListener("click", () => next());
 /* ---------- start ---------- */
 const start = parseHash();
 // A refresh on a chapter link also gets the boot screen, then opens that chapter.
-if (start > 0 && !new URLSearchParams(location.search).has("evals")) { P.boot = false; queueMicrotask(() => runBoot(() => false).then(() => go(start))); } // after the HUD mounts
+if (start > 0 && !new URLSearchParams(location.search).has("evals")) { P.boot = false; P.i = start; const id = P.runId; queueMicrotask(() => runBoot(() => P.runId !== id).then(() => go(start)).catch((e) => { if (e !== CANCEL) throw e; })); } // after the HUD mounts
 else go(start);
+// Browsers hold audio until the first tap. On a fresh page that skipped the start screen, the first tap or key
+// turns the voice on where the scene already is, instead of leaving it on captions only.
+const unlockVoice = () => {
+  if (!narrator.sound || !narrator.failed || !narrator.track || !narrator.playing) return;
+  narrator.failed = false; narrator.play(narrator.time);
+};
+window.addEventListener("pointerdown", unlockVoice, true);
+window.addEventListener("keydown", unlockVoice, true);
 window.__guide = { go, BEATS, store, director, P, narrator, setPlaying, next, prev, introBed, setLang, getLang: () => LANG };
 if (new URLSearchParams(location.search).has("evals")) import("./evals.js").then((m) => (new URLSearchParams(location.search).get("evals") === "flow" ? m.flow : m.run)(window.__guide));
 
@@ -661,7 +710,8 @@ store.render = (f) => { origRender(f); updateRegion(); updateVisual(); }; // tim
 
 /* ---------- sound controls ---------- */
 function syncSoundChrome() {
-  const cc = $("#btn-cc"), fxb = $("#btn-sfx");
+  const v = $("#btn-voice"), cc = $("#btn-cc"), fxb = $("#btn-sfx");
+  if (v) { v.textContent = narrator.sound ? (narrator.playing ? "Voice on" : "Voice on") : "Voice off"; v.setAttribute("aria-pressed", narrator.sound); }
   if (cc) cc.setAttribute("aria-pressed", narrator.captionsOn);
   if (fxb) fxb.setAttribute("aria-pressed", SFX.on);
   const lb = $("#btn-lang");
@@ -670,7 +720,7 @@ function syncSoundChrome() {
   document.body.dataset.lang = LANG;
   document.querySelectorAll(".g-seg.h-lang").forEach((s) => (s.dataset.pick = LANG === "hi" ? "1" : "0"));
 }
-/* Switching language restarts the current scene so captions and demo stay in step. */
+/* Switching language restarts the current scene so voice, captions and demo stay in step. */
 function setLang(l, restart = true) {
   if (l === LANG) return;
   LANG = l; localStorage.setItem("tmg-lang", l);
@@ -678,7 +728,8 @@ function setLang(l, restart = true) {
   if (restart && BEATS[P.i].kind !== "hero") go(P.i);
 }
 document.querySelectorAll(".h-lang [data-lang]").forEach((b) => (b.onclick = () => setLang(b.dataset.lang, false)));
-$("#btn-lang").onclick = () => { setLang(LANG === "hi" ? "en" : "hi"); toast(LANG === "hi" ? "Captions in Hindi." : "Captions in English."); };
+$("#btn-lang").onclick = () => { setLang(LANG === "hi" ? "en" : "hi"); toast(LANG === "hi" ? "Narration in Hindi." : "Narration in English."); };
+$("#btn-voice").onclick = () => { gestured = true; narrator.setSound(!narrator.sound); syncSoundChrome(); toast(narrator.sound ? "Voice on." : "Voice off. Captions continue."); };
 $("#btn-cc").onclick = () => { narrator.setCaptions(!narrator.captionsOn); syncSoundChrome(); };
 $("#btn-sfx").onclick = () => { SFX.set(!SFX.on); if (!SFX.on) bedStop(); syncSoundChrome(); if (SFX.on) SFX.tick(); };
 narrator.on(() => syncSoundChrome());
@@ -688,8 +739,9 @@ syncSoundChrome();
 mountHUD(stage);
 function syncHUD() {
   const b = BEATS[P.i];
-  if (b.ch) setHUDState({ chapter: b.ci + 1, total: CHAPTERS.length, scene: b.bi + 1, scenes: b.ch.beats.filter((x) => x.kind !== "try").length });
-  else setHUDState({ chapter: null, label: b.kind === "end" ? "Wrap-up" : b.kind === "contact" ? "Queries" : "Intro", scene: null, scenes: null });
+  const voice = !narrator.sound ? "off" : !narrator.track ? "on" : narrator.playing ? "speaking" : "paused";
+  if (b.ch) setHUDState({ chapter: b.ci + 1, total: CHAPTERS.length, scene: b.bi + 1, scenes: b.ch.beats.filter((x) => x.kind !== "try").length, voice });
+  else setHUDState({ chapter: null, label: b.kind === "end" ? "Wrap-up" : b.kind === "contact" ? "Queries" : "Intro", scene: null, scenes: null, voice });
 }
 narrator.on(() => syncHUD());
 const _updateChrome = updateChrome;

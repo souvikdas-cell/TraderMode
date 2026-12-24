@@ -1,0 +1,27 @@
+{
+ "id": "v1/basket-0",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 9.033,
+ "cues": [
+  {
+   "id": "n",
+   "text": "This is Basket Order, for trades with more than one leg.",
+   "start": 0.231,
+   "end": 2.865
+  },
+  {
+   "id": "m",
+   "text": "All the legs are ready. Place them together.",
+   "start": 3.59,
+   "end": 6.099
+  },
+  {
+   "id": "f",
+   "text": "Legs placed one by one can fill unevenly.",
+   "start": 6.465,
+   "end": 8.647
+  }
+ ]
+}

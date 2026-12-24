@@ -1,0 +1,27 @@
+{
+ "id": "v1/tools-1",
+ "voice": "hf_beta",
+ "lang": "h",
+ "speed": 0.88,
+ "duration": 10.434,
+ "cues": [
+  {
+   "id": "s1",
+   "text": "Tap plus. Six tools, and each one opens as a tab.",
+   "start": 0.231,
+   "end": 3.214
+  },
+  {
+   "id": "s2",
+   "text": "A new tab opens. Your chart stays exactly where it was.",
+   "start": 3.575,
+   "end": 6.709
+  },
+  {
+   "id": "s3",
+   "text": "Tap the three dots. Every open tab, one tap away.",
+   "start": 7.074,
+   "end": 10.059
+  }
+ ]
+}

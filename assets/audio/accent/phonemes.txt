@@ -1,0 +1,27 @@
+en1-now: ʈˈap ðə ʈˈɑːɡɪʈ anɖ sʈˈɒp lˈɒs bˈʌʈən
+en1-now: sˈɛʈ ðˌɛm wˈʌns
+en1-now: ˈɛvɹɪ ˈɔːɖə ðˈɛn kˈaɹiz bˈQθ
+en1-dev: ʈˈɛːp dˈə ʈˈaːɾɡeːʈ ˈɛ̃ɖ sʈˈɔp lˈɔs bˈʌʈən.
+en1-dev: sˈeːʈ dˈeːm ʋˈʌns.
+en1-dev: ˈeːʋɾˌi ˈɔɾɖəɾ dˈeːn kɛːɾˈiːz bˈoːtʰ.
+en1-map: ʈˈɛːp d̪ə ʈˈaːɾɡəʈ ɛːnɖ sʈˈaːp lˈɔːs bˈəʈn   NOT IN VOICE: ['̪']
+en1-map: sˈɛʈ d̪ˌɛm ʋˈəns   NOT IN VOICE: ['̪']
+en1-map: ˈɛʋəɾiː ˈɔːɾɖəɾ d̪ˈɛn kˈɛɾiːz bˈoːt̪ʰ   NOT IN VOICE: ['̪']
+en2-now: ðɪs ɪz ɡɹˈɒʈ, jɔːɹ ˈɔːʈQ ʈɹˈAɖə
+en2-now: ɪʈ bˈIz ɒnðə ɖˈɪps, anɖ bˈʊks pɹˈɒfɪʈ ɒnðə bˈWns
+en2-dev: dˈɪs ˈɪz ɡɾˈɔʈ, jˈoːɾ ˈɔʈoː ʈɾˈeːɖəɾ.
+en2-dev: ˈɪʈ bˈaːɪz ˈɔn dˈə ɖˈɪps, ˈɛ̃ɖ bˈʊks pɾˈɔfɪʈ ˈɔn dˈə baːˈʊns.
+en2-map: d̪ˌɪs ɪz ɡɾˈaːʈ, jʊɾ ˈɔːʈoː ʈɾˈeːɖəɾ   NOT IN VOICE: ['̪']
+en2-map: ˌɪʈ bˈaːɪz ˌɔːn d̪ə ɖˈɪps, ɛːnɖ bˈʊks pɾˈaːfəʈ ˌɔːn d̪ə bˈaːʊns   NOT IN VOICE: ['̪']
+hi1-now: nˈɪfʈi ʧˈAnʤ kˈʌɾɪˌeː
+hi1-now: pˈiː anɖ ˈɛl sˈaːtʰ mẽː cˈʌltˌaː hɛː
+hi1-dev: nˈɪfʈi cˈẽːɟ kˈʌɾɪˌeː
+hi1-dev: pˈi ˈɛ̃ɖ ˈeːl sˈaːtʰ mẽː cˈʌltˌaː hɛː
+hi1-map: nˈɪfʈiː ʧˈeːnʤ kˈʌɾɪˌeː
+hi1-map: pˈiː ɛːnɖ ˈɛl sˈaːtʰ mẽː cˈʌltˌaː hɛː
+hi2-now: ˈeːk tɛːjˈaːɾ sʈɹˈaʈəʤi pˈʌɾ ʈˈap kˈiːɟɪˌeː
+hi2-now: ʈˈɑːɡɪʈ ɔːɾ sʈˈɒp lˈɒs pˈʌhəlˌeː seː sˈɛʈ hɛ̃
+hi2-dev: ˈeːk tɛːjˈaːɾ sʈɾɛːʈˈeːɟi pˈʌɾ ʈˈɛːp kˈiːɟɪˌeː
+hi2-dev: ʈˈaːɾɡeːʈ ɔːɾ sʈˈɔp lˈɔs pˈʌhəlˌeː seː sˈeːʈ hɛ̃
+hi2-map: ˈeːk tɛːjˈaːɾ sʈɾˈɛːʈəʤiː pˈʌɾ ʈˈɛːp kˈiːɟɪˌeː
+hi2-map: ʈˈaːɾɡəʈ ɔːɾ sʈˈaːp lˈɔːs pˈʌhəlˌeː seː sˈɛʈ hɛ̃

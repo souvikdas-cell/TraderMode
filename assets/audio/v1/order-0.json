@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.421,
+ "duration": 11.584,
  "cues": [
   {
-   "id": "m",
-   "text": "How much, at what price, and for how long?",
+   "id": "n",
+   "text": "These are the order controls, in the trade panel.",
    "start": 0.3,
-   "end": 2.637
+   "end": 3.038
+  },
+  {
+   "id": "m",
+   "text": "You decide how much, at what price, and for how long.",
+   "start": 3.788,
+   "end": 6.8
   },
   {
    "id": "f",
    "text": "A blind price, or the wrong product, means the wrong order.",
-   "start": 3.387,
-   "end": 6.771
+   "start": 7.55,
+   "end": 10.934
   }
  ]
 }

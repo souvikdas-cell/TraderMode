@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.448,
+ "duration": 11.747,
  "cues": [
   {
-   "id": "m",
-   "text": "Many customers start from the option chain.",
+   "id": "n",
+   "text": "This is the Option Chain. You can build your order right on it.",
    "start": 0.3,
-   "end": 2.881
+   "end": 4.589
+  },
+  {
+   "id": "m",
+   "text": "Many customers start here.",
+   "start": 5.339,
+   "end": 7.18
   },
   {
    "id": "f",
    "text": "Rebuilding each leg on another screen doubles the work.",
-   "start": 3.631,
-   "end": 6.798
+   "start": 7.93,
+   "end": 11.097
   }
  ]
 }

@@ -1,0 +1,29 @@
+  super().__init__("LSTM", *args, **kwargs)
+  WeightNorm.apply(module, name, dim)
+v1/auto-tgsl-0: 13.3s, 3 cues, 7.8s CPU
+v1/auto-tgsl-2: 29.7s, 7 cues, 6.8s CPU
+v1/enter-0: 20.7s, 4 cues, 4.9s CPU
+v1/rising-fast-0: 13.9s, 3 cues, 3.3s CPU
+v1/tools-0: 11.9s, 3 cues, 2.6s CPU
+v1/dual-0: 14.3s, 3 cues, 3.3s CPU
+v1/dual-1: 20.0s, 6 cues, 4.4s CPU
+v1/switch-0: 11.7s, 3 cues, 2.7s CPU
+v1/contract-0: 11.0s, 3 cues, 2.5s CPU
+v1/contract-1: 19.3s, 5 cues, 4.9s CPU
+v1/order-0: 11.6s, 3 cues, 2.4s CPU
+v1/order-1: 18.1s, 5 cues, 4.1s CPU
+v1/margin-0: 11.8s, 3 cues, 2.8s CPU
+v1/manage-0: 14.0s, 3 cues, 3.2s CPU
+v1/manage-1: 41.5s, 10 cues, 9.9s CPU
+v1/positions-0: 12.0s, 3 cues, 2.7s CPU
+v1/builder-0: 14.0s, 3 cues, 3.1s CPU
+v1/builder-1: 24.7s, 7 cues, 5.6s CPU
+v1/finder-0: 12.0s, 3 cues, 2.8s CPU
+v1/finder-1: 19.5s, 5 cues, 4.5s CPU
+v1/chain-0: 11.7s, 3 cues, 2.7s CPU
+v1/chain-2: 10.1s, 3 cues, 2.3s CPU
+v1/basket-0: 12.2s, 3 cues, 2.7s CPU
+v1/grot-0: 14.5s, 3 cues, 3.8s CPU
+v1/grot-1: 14.5s, 4 cues, 3.2s CPU
+v1/grot-2: 11.8s, 3 cues, 2.7s CPU
+v1/end: 11.6s, 2 cues, 2.7s CPU

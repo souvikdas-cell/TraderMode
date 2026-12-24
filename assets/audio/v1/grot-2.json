@@ -3,25 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 11.213,
+ "duration": 11.755,
  "cues": [
   {
    "id": "s1",
    "text": "Start it. As the price falls, Grot buys each step.",
    "start": 0.3,
-   "end": 4.208
+   "end": 4.207
   },
   {
    "id": "s2",
-   "text": "As the price bounces, Grot books each piece.",
-   "start": 4.958,
-   "end": 7.559
+   "text": "As the price bounces, Grot books profit at each step.",
+   "start": 4.957,
+   "end": 8.101
   },
   {
    "id": "s3",
    "text": "Grot P&L counts this session only.",
-   "start": 8.309,
-   "end": 10.563
+   "start": 8.851,
+   "end": 11.105
   }
  ]
 }

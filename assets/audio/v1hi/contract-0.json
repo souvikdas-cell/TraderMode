@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.22,
+ "duration": 13.44,
  "cues": [
   {
-   "id": "m",
-   "text": "\u090f\u0915 strike \u090a\u092a\u0930, budget \u092e\u0947\u0902 \u092c\u0947\u0939\u0924\u0930 \u092c\u0948\u0920\u0947\u0917\u093e\u0964",
+   "id": "n",
+   "text": "\u092f\u0939\u093e\u0901 \u0938\u0947 \u0906\u092a strike \u0914\u0930 expiry \u092c\u0926\u0932\u0924\u0947 \u0939\u0948\u0902\u0964",
    "start": 0.3,
-   "end": 3.366
+   "end": 3.058
+  },
+  {
+   "id": "m",
+   "text": "\u092e\u093e\u0928 \u0932\u0940\u091c\u093f\u090f, \u090f\u0915 strike \u090a\u092a\u0930 \u0935\u093e\u0932\u093e option \u0906\u092a\u0915\u0947 budget \u092e\u0947\u0902 fit \u0939\u094b\u0924\u093e \u0939\u0948\u0964",
+   "start": 3.808,
+   "end": 8.351
   },
   {
    "id": "f",
-   "text": "Strike type \u0915\u0930\u0928\u093e \u0914\u0930 expiry \u091a\u0941\u0928\u0928\u093e, decision \u0915\u094b slow \u0915\u0930 \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
-   "start": 4.116,
-   "end": 8.57
+   "text": "Search \u092e\u0947\u0902 \u091c\u093e\u0915\u0930 strike type \u0915\u0930\u0947\u0902\u0917\u0947, \u0924\u094b time \u0928\u093f\u0915\u0932 \u091c\u093e\u090f\u0917\u093e\u0964",
+   "start": 9.101,
+   "end": 12.79
   }
  ]
 }

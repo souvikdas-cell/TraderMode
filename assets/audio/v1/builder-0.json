@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.284,
+ "duration": 14.021,
  "cues": [
   {
-   "id": "m",
-   "text": "Same view on Nifty, but with the worst case capped.",
+   "id": "n",
+   "text": "This is Strategy Builder. Ready made strategies, with the risk shown before you order.",
    "start": 0.3,
-   "end": 3.111
+   "end": 5.774
+  },
+  {
+   "id": "m",
+   "text": "You expect Nifty to rise, but want the worst case capped.",
+   "start": 6.524,
+   "end": 9.874
   },
   {
    "id": "f",
    "text": "Working out the maximum loss by hand is slow.",
-   "start": 3.861,
-   "end": 6.634
+   "start": 10.624,
+   "end": 13.371
   }
  ]
 }

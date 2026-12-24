@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.552,
+ "duration": 11.05,
  "cues": [
   {
-   "id": "m",
-   "text": "One strike higher would fit the budget better.",
+   "id": "n",
+   "text": "This is where you change the strike and the expiry.",
    "start": 0.3,
-   "end": 2.862
+   "end": 3.049
+  },
+  {
+   "id": "m",
+   "text": "Say one strike higher fits your budget better.",
+   "start": 3.799,
+   "end": 6.371
   },
   {
    "id": "f",
-   "text": "Typing strikes and picking expiries slows the decision.",
-   "start": 3.612,
-   "end": 6.902
+   "text": "Typing it into a separate search slows the decision.",
+   "start": 7.121,
+   "end": 10.4
   }
  ]
 }

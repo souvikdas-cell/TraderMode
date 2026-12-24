@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.934,
+ "duration": 13.965,
  "cues": [
   {
-   "id": "m",
-   "text": "The order is filled. Now you watch, and adjust.",
+   "id": "n",
+   "text": "This is where you manage your trade, right on the chart.",
    "start": 0.3,
-   "end": 3.746
+   "end": 3.052
+  },
+  {
+   "id": "m",
+   "text": "Your order is filled. Now you watch the price, and move your exit if you need to.",
+   "start": 3.802,
+   "end": 8.778
   },
   {
    "id": "f",
    "text": "Usually, P&L is on one screen, and the exits are on another.",
-   "start": 4.496,
-   "end": 8.284
+   "start": 9.528,
+   "end": 13.315
   }
  ]
 }

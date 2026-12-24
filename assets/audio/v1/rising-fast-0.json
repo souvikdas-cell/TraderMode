@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.697,
+ "duration": 13.852,
  "cues": [
   {
-   "id": "m",
-   "text": "Which option is moving, right now?",
+   "id": "n",
+   "text": "This is Rising Fast, the Movers card on your F&O tab.",
    "start": 0.3,
-   "end": 2.325
+   "end": 4.165
+  },
+  {
+   "id": "m",
+   "text": "It shows which options are moving up, right now.",
+   "start": 4.915,
+   "end": 7.476
   },
   {
    "id": "f",
    "text": "Scanning the chain strike by strike is too slow. The move is gone by then.",
-   "start": 3.075,
-   "end": 8.047
+   "start": 8.226,
+   "end": 13.202
   }
  ]
 }

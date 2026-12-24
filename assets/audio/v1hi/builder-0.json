@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.215,
+ "duration": 16.252,
  "cues": [
   {
-   "id": "m",
-   "text": "NIFTY \u092a\u0930 \u0935\u0939\u0940 view, \u0932\u0947\u0915\u093f\u0928 worst case limit \u0915\u0930\u0915\u0947\u0964",
+   "id": "n",
+   "text": "\u092f\u0939 \u0939\u0948 Strategy Builder\u0964 Ready made strategy, \u0914\u0930 order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940 risk \u0926\u093f\u0916 \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
    "start": 0.3,
-   "end": 3.678
+   "end": 6.538
+  },
+  {
+   "id": "m",
+   "text": "\u0906\u092a\u0915\u094b \u0932\u0917\u0924\u093e \u0939\u0948 NIFTY \u090a\u092a\u0930 \u091c\u093e\u090f\u0917\u093e, \u092a\u0930 loss limited \u091a\u093e\u0939\u093f\u090f\u0964",
+   "start": 7.288,
+   "end": 11.334
   },
   {
    "id": "f",
-   "text": "Maximum loss \u0939\u093e\u0925 \u0938\u0947 calculate \u0915\u0930\u0928\u093e slow \u0939\u0948\u0964",
-   "start": 4.428,
-   "end": 7.565
+   "text": "Maximum loss \u0916\u0941\u0926 calculate \u0915\u0930\u0928\u0947 \u092e\u0947\u0902 time \u0932\u0917\u0924\u093e \u0939\u0948\u0964",
+   "start": 12.084,
+   "end": 15.602
   }
  ]
 }

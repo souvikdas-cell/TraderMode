@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 6.66,
+ "duration": 11.958,
  "cues": [
   {
-   "id": "m",
-   "text": "Time to check everything, and get out.",
+   "id": "n",
+   "text": "This is your Positions list. It opens right over your chart.",
    "start": 0.3,
-   "end": 2.487
+   "end": 4.551
+  },
+  {
+   "id": "m",
+   "text": "Say you want to check everything, and exit.",
+   "start": 5.301,
+   "end": 7.783
   },
   {
    "id": "f",
    "text": "Leaving for Portfolio means losing the chart.",
-   "start": 3.237,
-   "end": 6.01
+   "start": 8.533,
+   "end": 11.308
   }
  ]
 }

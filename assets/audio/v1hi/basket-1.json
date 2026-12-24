@@ -3,31 +3,31 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 15.11,
+ "duration": 16.199,
  "cues": [
   {
    "id": "s1",
-   "text": "\u0939\u0930 leg, \u090f\u0915 screen \u092a\u0930\u0964",
+   "text": "\u0938\u093e\u0930\u0940 legs, \u090f\u0915 \u0939\u0940 screen \u092a\u0930\u0964",
    "start": 0.3,
-   "end": 2.042
+   "end": 2.424
   },
   {
    "id": "s2",
-   "text": "\u091c\u093c\u0930\u0942\u0930\u0940 funds, available funds \u0915\u0947 \u0920\u0940\u0915 \u092c\u0917\u0932 \u092e\u0947\u0902\u0964",
-   "start": 2.792,
-   "end": 6.223
+   "text": "\u0915\u093f\u0924\u0928\u093e fund \u091a\u093e\u0939\u093f\u090f, \u0914\u0930 \u0915\u093f\u0924\u0928\u093e available \u0939\u0948, \u0926\u094b\u0928\u094b\u0902 \u0938\u093e\u0925 \u092e\u0947\u0902\u0964",
+   "start": 3.174,
+   "end": 7.022
   },
   {
    "id": "s3",
-   "text": "\u091c\u093c\u094d\u092f\u093e\u0926\u093e lots \u091c\u094b\u0921\u093c\u093f\u090f, \u0924\u094b order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940 warning \u0906 \u091c\u093e\u0924\u0940 \u0939\u0948\u0964",
-   "start": 6.973,
-   "end": 11.001
+   "text": "Lots \u091c\u093c\u094d\u092f\u093e\u0926\u093e \u0939\u094b \u091c\u093e\u090f\u0901, \u0924\u094b order \u0938\u0947 \u092a\u0939\u0932\u0947 \u0939\u0940 warning \u0906 \u091c\u093e\u0924\u0940 \u0939\u0948\u0964",
+   "start": 7.772,
+   "end": 11.767
   },
   {
    "id": "s4",
-   "text": "Place All\u0964 \u0939\u0930 leg, \u090f\u0915 tap \u092e\u0947\u0902\u0964",
-   "start": 11.751,
-   "end": 14.46
+   "text": "Place All\u0964 \u0938\u093e\u0930\u0940 legs, \u090f\u0915 \u0939\u0940 tap \u092e\u0947\u0902\u0964",
+   "start": 12.517,
+   "end": 15.549
   }
  ]
 }

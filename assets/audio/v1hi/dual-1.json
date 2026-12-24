@@ -3,43 +3,43 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.915,
+ "duration": 20.909,
  "cues": [
   {
    "id": "s1",
    "text": "\u090a\u092a\u0930, option\u0964",
    "start": 0.3,
-   "end": 1.459
+   "end": 1.46
   },
   {
    "id": "s2",
-   "text": "\u0909\u0938\u0915\u0947 \u0928\u0940\u091a\u0947, NIFTY \u0916\u0941\u0926, \u0909\u0938\u0940 time axis \u092a\u0930\u0964",
-   "start": 2.109,
-   "end": 5.113
+   "text": "\u0909\u0938\u0915\u0947 \u0928\u0940\u091a\u0947 NIFTY, \u0909\u0938\u0940 time axis \u092a\u0930\u0964",
+   "start": 2.11,
+   "end": 4.918
   },
   {
    "id": "s3",
-   "text": "\u090f\u0915 \u092c\u0921\u093c\u0947 chart \u0915\u0947 \u0932\u093f\u090f split \u092a\u0930 tap \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 5.863,
-   "end": 8.627
+   "text": "\u090f\u0915 \u0939\u0940 \u092c\u0921\u093c\u093e chart \u091a\u093e\u0939\u093f\u090f? Split button \u0938\u0947 \u0926\u0942\u0938\u0930\u093e chart \u0939\u091f\u093e\u0907\u090f\u0964",
+   "start": 5.668,
+   "end": 10.487
   },
   {
    "id": "s4",
    "text": "Full height charts \u0915\u0947 \u0932\u093f\u090f panel fold \u0915\u0940\u091c\u093f\u090f\u0964",
-   "start": 9.377,
-   "end": 12.04
+   "start": 11.237,
+   "end": 13.901
   },
   {
    "id": "s5",
    "text": "\u092a\u0942\u0930\u093e chart toolkit \u092f\u0939\u0940\u0902 \u0939\u0948\u0964",
-   "start": 12.79,
-   "end": 14.715
+   "start": 14.651,
+   "end": 16.576
   },
   {
    "id": "s6",
-   "text": "\u0914\u0930 Dark, \u092a\u0942\u0930\u0947 workspace \u0915\u094b dark \u0915\u0930 \u0926\u0947\u0924\u093e \u0939\u0948\u0964",
-   "start": 15.465,
-   "end": 18.265
+   "text": "\u0914\u0930 Dark \u0938\u0947, \u092a\u0942\u0930\u093e workspace dark \u0939\u094b \u091c\u093e\u0924\u093e \u0939\u0948\u0964",
+   "start": 17.326,
+   "end": 20.259
   }
  ]
 }

@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 7.719,
+ "duration": 13.304,
  "cues": [
+  {
+   "id": "n",
+   "text": "This is Auto Target and Stop Loss. Your exits go in with your order.",
+   "start": 0.4,
+   "end": 5.231
+  },
   {
    "id": "m",
    "text": "Before you buy, decide where you will get out.",
-   "start": 0.4,
-   "end": 2.844
+   "start": 5.981,
+   "end": 8.425
   },
   {
    "id": "f",
    "text": "Most traders place the order, and forget the exits.",
-   "start": 3.594,
-   "end": 6.669
+   "start": 9.175,
+   "end": 12.254
   }
  ]
 }

@@ -3,19 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 8.422,
+ "duration": 14.486,
  "cues": [
   {
-   "id": "m",
-   "text": "Buy a little now, more on the dips, and book each bounce.",
+   "id": "n",
+   "text": "This is Grot. An auto trader that works in steps.",
    "start": 0.3,
-   "end": 3.526
+   "end": 4.132
+  },
+  {
+   "id": "m",
+   "text": "It buys a little first, more on the dips, and books profit on every bounce.",
+   "start": 4.882,
+   "end": 9.374
   },
   {
    "id": "f",
-   "text": "Doing every step by hand means watching the screen all day.",
-   "start": 4.276,
-   "end": 7.772
+   "text": "Placing every step yourself means watching the market all day.",
+   "start": 10.124,
+   "end": 13.836
   }
  ]
 }

@@ -3,25 +3,25 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 9.52,
+ "duration": 10.135,
  "cues": [
   {
    "id": "s1",
    "text": "With Strategy off, tap a strike to open it.",
    "start": 0.3,
-   "end": 3.013
+   "end": 3.014
   },
   {
    "id": "s2",
-   "text": "Choose the chart, or the Grot ladder.",
-   "start": 3.763,
-   "end": 5.919
+   "text": "Choose the chart, or Grot, the auto trader ladder.",
+   "start": 3.764,
+   "end": 6.537
   },
   {
    "id": "s3",
    "text": "And it's on the chart, ready to trade.",
-   "start": 6.669,
-   "end": 8.87
+   "start": 7.287,
+   "end": 9.485
   }
  ]
 }

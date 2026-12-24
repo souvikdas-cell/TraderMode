@@ -3,7 +3,7 @@
  "voice": "hf_beta",
  "lang": "h",
  "speed": 0.88,
- "duration": 18.931,
+ "duration": 19.48,
  "cues": [
   {
    "id": "s1",
@@ -21,19 +21,19 @@
    "id": "s3",
    "text": "Sort them by what matters to you.",
    "start": 7.382,
-   "end": 9.346
+   "end": 9.348
   },
   {
    "id": "s4",
    "text": "Switch to a neutral view. The list changes.",
-   "start": 10.096,
-   "end": 13.591
+   "start": 10.098,
+   "end": 13.599
   },
   {
    "id": "s5",
-   "text": "Open any card. It arrives priced, in the builder.",
-   "start": 14.341,
-   "end": 18.281
+   "text": "Open any card. The builder shows it with prices filled in.",
+   "start": 14.349,
+   "end": 18.83
   }
  ]
 }
